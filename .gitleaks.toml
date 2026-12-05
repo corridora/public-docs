@@ -1,0 +1,14 @@
+title = "Corridora public documentation"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "curl-auth-header"
+
+[[rules.allowlists]]
+description = "Freebin sample commands identify the literal YOUR_API_KEY as a replacement placeholder."
+condition = "AND"
+regexTarget = "secret"
+regexes = ["^YOUR_API_KEY$"]
+paths = ["(^|/)docs/freebin/(capture|configuration|quickstart)[.]md$"]
