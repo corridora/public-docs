@@ -1,0 +1,17 @@
+{
+  "name": "@corridora/public-docs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "^24.22.1 || >=26.12.1" },
+  "scripts": {
+    "check": "node site/src/build.mjs check",
+    "build": "node site/src/build.mjs build",
+    "export": "node site/src/build.mjs export",
+    "sync:integrations": "python3 site/src/sync-integrations.py"
+  },
+  "dependencies": {
+    "marked": "18.1.2",
+    "sanitize-html": "2.18.1"
+  }
+}

@@ -1,0 +1,45 @@
+# Standalone HTTP check pipeline for OpenTelemetry Collector Contrib 0.165.0.
+receivers:
+  http_check:
+    collection_interval: 30s
+    targets:
+      - method: GET
+        endpoint: ${env:CORRIDORA_PROBE_URL}
+        timeout: 5s
+    metrics:
+      httpcheck.dns.lookup.duration:
+        enabled: true
+      httpcheck.tls.handshake.duration:
+        enabled: true
+processors:
+  resource/probe:
+    attributes:
+      - key: service.name
+        value: http-probe
+        action: upsert
+      - key: service.instance.id
+        value: ${env:CORRIDORA_PROBE_INSTANCE_ID}
+        action: upsert
+      - key: deployment.environment.name
+        value: ${env:CORRIDORA_PROBE_ENVIRONMENT}
+        action: upsert
+      - key: corridora.probe.name
+        value: ${env:CORRIDORA_PROBE_NAME}
+        action: upsert
+      - key: corridora.probe.vantage
+        value: ${env:CORRIDORA_PROBE_VANTAGE}
+        action: upsert
+  batch:
+    timeout: 5s
+exporters:
+  otlp_http/corridora:
+    endpoint: ${env:CORRIDORA_OTLP_ENDPOINT}
+    headers:
+      X-CORRIDORA-KEY: ${env:CORRIDORA_INGEST_KEY}
+    timeout: 30s
+service:
+  pipelines:
+    metrics/probe:
+      receivers: [http_check]
+      processors: [resource/probe, batch]
+      exporters: [otlp_http/corridora]

@@ -1,0 +1,40 @@
+# Collector Contrib 0.165.0. AWS credentials come from the SDK credential chain.
+receivers:
+  awscloudwatch:
+    region: ${env:CORRIDORA_AWS_REGION}
+    metrics:
+      collection_interval: 5m
+      period: 5m
+      delay: 10m
+      queries:
+        - namespace: AWS/EC2
+          metric_name: CPUUtilization
+          dimensions:
+            InstanceId: ${env:CORRIDORA_EC2_INSTANCE_ID}
+          stats: [Average]
+processors:
+  resource/source:
+    attributes:
+      - key: service.name
+        value: aws-ec2-cloudwatch
+        action: insert
+      - key: cloud.account.id
+        value: ${env:CORRIDORA_AWS_ACCOUNT_ID}
+        action: insert
+      - key: corridora.cloudwatch.period.seconds
+        value: '300'
+        action: upsert
+      - key: corridora.cloudwatch.delay.seconds
+        value: '600'
+        action: upsert
+exporters:
+  otlp_http/corridora:
+    endpoint: ${env:CORRIDORA_OTLP_ENDPOINT}
+    headers:
+      X-CORRIDORA-KEY: ${env:CORRIDORA_INGEST_KEY}
+service:
+  pipelines:
+    metrics/ec2:
+      receivers: [awscloudwatch]
+      processors: [resource/source]
+      exporters: [otlp_http/corridora]

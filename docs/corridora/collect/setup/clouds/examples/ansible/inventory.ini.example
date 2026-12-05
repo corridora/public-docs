@@ -1,0 +1,2 @@
+[telemetry_hosts]
+api-1.example.com ansible_user=YOUR_SSH_USER

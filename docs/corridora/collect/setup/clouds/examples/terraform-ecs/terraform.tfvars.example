@@ -1,0 +1,8 @@
+aws_region              = "us-east-1"
+release                 = "YOUR_RELEASE"
+image                   = "123456789012.dkr.ecr.us-east-1.amazonaws.com/shop-api:YOUR_RELEASE"
+execution_role_arn      = "arn:aws:iam::123456789012:role/YOUR_ECS_EXECUTION_ROLE"
+otlp_headers_secret_arn = "arn:aws:secretsmanager:us-east-1:123456789012:secret:YOUR_SECRET_NAME-SUFFIX"
+application_environment = {
+  APP_ORIGIN = "https://www.example.com"
+}

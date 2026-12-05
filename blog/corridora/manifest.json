@@ -1,0 +1,14 @@
+{
+  "product": "corridora",
+  "posts": [
+    {
+      "slug": "hello",
+      "title": "Hello world and welcome to Corridora",
+      "summary": "Why OpenTelemetry is central to our mission and why it can make your life easier.",
+      "author": "Mike Kozicki",
+      "publishedAt": "2026-11-21T23:32:01.612Z",
+      "updatedAt": null,
+      "path": "hello.md"
+    }
+  ]
+}

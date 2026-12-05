@@ -1,0 +1,106 @@
+# OpenTelemetry Collector chart 0.173.1, Contrib image 0.160.0.
+mode: daemonset
+fullnameOverride: corridora-otel
+image:
+  repository: otel/opentelemetry-collector-contrib
+  tag: 0.160.0
+command:
+  name: otelcol-contrib
+presets:
+  kubernetesAttributes:
+    enabled: true
+  kubeletMetrics:
+    enabled: true
+  logsCollection:
+    enabled: true
+    includeCollectorLogs: false
+    storeCheckpoints: false
+  hostMetrics:
+    enabled: false
+  clusterMetrics:
+    enabled: false
+nodeSelector:
+  kubernetes.io/os: linux
+service:
+  enabled: true
+  type: ClusterIP
+  internalTrafficPolicy: Local
+ports:
+  otlp:
+    hostPort: null
+  otlp-http:
+    hostPort: null
+  jaeger-compact:
+    enabled: false
+  jaeger-thrift:
+    enabled: false
+  jaeger-grpc:
+    enabled: false
+  zipkin:
+    enabled: false
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    memory: 512Mi
+useGOMEMLIMIT: true
+terminationGracePeriodSeconds: 60
+extraEnvs:
+  - name: CORRIDORA_OTLP_ENDPOINT
+    valueFrom:
+      secretKeyRef:
+        name: corridora-otel
+        key: endpoint
+  - name: CORRIDORA_INGEST_KEY
+    valueFrom:
+      secretKeyRef:
+        name: corridora-otel
+        key: ingest-key
+  - name: CORRIDORA_CLUSTER_NAME
+    value: replace-with-your-cluster-name
+config:
+  receivers:
+    jaeger: null
+    zipkin: null
+    prometheus: null
+    # Chart preset uses this key before rewriting deprecated component names.
+    kubeletstats:
+      insecure_skip_verify: false
+      ca_file: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+  processors:
+    batch:
+      timeout: 5s
+      send_batch_size: 1024
+      send_batch_max_size: 2048
+    resource/cluster:
+      attributes:
+        - key: k8s.cluster.name
+          value: ${env:CORRIDORA_CLUSTER_NAME}
+          action: upsert
+  exporters:
+    debug: null
+    otlp_http/corridora:
+      endpoint: ${env:CORRIDORA_OTLP_ENDPOINT}
+      headers:
+        X-CORRIDORA-KEY: ${env:CORRIDORA_INGEST_KEY}
+      timeout: 30s
+      sending_queue:
+        queue_size: 128
+        num_consumers: 2
+      retry_on_failure:
+        max_elapsed_time: 300s
+  service:
+    pipelines:
+      traces:
+        receivers: [otlp]
+        processors: [memory_limiter, resource/cluster, batch]
+        exporters: [otlp_http/corridora]
+      metrics:
+        receivers: [otlp]
+        processors: [memory_limiter, resource/cluster, batch]
+        exporters: [otlp_http/corridora]
+      logs:
+        receivers: [otlp]
+        processors: [memory_limiter, resource/cluster, batch]
+        exporters: [otlp_http/corridora]

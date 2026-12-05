@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "files": [
+    "ai/skills/corridora-instrumentation/SKILL.md",
+    "integrations/python-fastapi/README.md",
+    "integrations/lib/collection.py",
+    "integrations/lib/collector-releases.json",
+    "integrations/node-express/setup.sh",
+    "integrations/node-express/env.example",
+    "integrations/node-express/agent/preload.cjs",
+    "integrations/node-express/agent/package.json",
+    "integrations/node-express/agent/package-lock.json",
+    "integrations/python-fastapi/setup.sh",
+    "integrations/python-fastapi/env.example",
+    "integrations/python-fastapi/agent/sitecustomize.py",
+    "integrations/python-fastapi/agent/requirements.txt",
+    "integrations/wordpress-php-apache/setup.sh",
+    "integrations/wordpress-php-apache/env.example",
+    "integrations/wordpress-php-apache/agent/bootstrap.php",
+    "integrations/wordpress-php-apache/agent/composer.json",
+    "integrations/wordpress-php-apache/agent/composer.lock"
+  ]
+}

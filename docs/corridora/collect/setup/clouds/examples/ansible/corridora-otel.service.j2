@@ -1,0 +1,21 @@
+[Unit]
+Description=OpenTelemetry Collector for Corridora
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=corridora-otel
+Group=corridora-otel
+EnvironmentFile=/etc/corridora-otel/collector.env
+ExecStart={{ collector_binary }} --config=/etc/corridora-otel/collector.yaml
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=30s
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
