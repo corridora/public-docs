@@ -2,8 +2,8 @@
 
 Open Cross Browser Test (CBT) from the landing page or any landing alias. Use **Run Test** to choose a location before configuring a browser test.
 
-Only Corridora-managed locations execute new tests. API keys schedule work on
-those locations; external-agent enrollment and customer-run UIs are postponed.
+Choose an available execution location in CBT. An authorized API key can schedule
+work at one of those locations.
 
 CBT pages and APIs use `cbt` in their paths. Previous `telescope` paths are removed and return HTTP 404; they do not redirect. Update saved links and API clients to the URLs in this guide.
 
@@ -16,11 +16,11 @@ CBT pages and APIs use `cbt` in their paths. Previous `telescope` paths are remo
 - **Run Test and Results while signed out** show a CBT account message with **Log in** and **Create account** links. These open the existing Corridora account pages and return you to the requested CBT page. Private history and run forms require sign-in; published public reports remain viewable by URL.
 - **Shared report** opens `/cbt/results/<captureId>` when the person who ran the test selected **Make test public** and the report has been published. Use the URL they shared. [Share a public result](../README.md#share-a-public-result)
 - **Docs** explains how to run tests from the browser or managed API and read reports. [Read the Cross Browser Test (CBT) guide](https://corridora.ai/cbt/docs) · [Download Markdown](https://corridora.ai/docs-files/public/cbt/README.md)
-- **Architecture** shows central and location services, Cloudflare connections, and the result and telemetry stores. [View the architecture diagram](https://corridora.ai/docs/cbt/architecture)
+- **Test workflow** explains configuration, execution locations, saved results, and report access. [Read the test workflow](https://corridora.ai/docs/cbt/architecture)
 - **WebPageTest API migration** explains how to move automated tests to the CBT API and review their results in CBT. [Read the migration guide](https://corridora.ai/docs/cbt/migrate-from-webpagetest)
 - **Plans** shows run allowances. [View Cross Browser Test (CBT) plans](https://corridora.ai/cbt/plans)
 - **3rd Party Notices** links to the maintained copyright and license acknowledgements in the Cross Browser Test (CBT) repository. [Read 3rd Party Notices](https://corridora.ai/docs/cbt/3rd-party)
-- **Features** compares CBT and WebPageTest test setup and reports. The result comparison distinguishes available reports from planned CBT insights. [Compare agents](https://corridora.ai/cbt/features#agent-comparison) · [Compare results](https://corridora.ai/cbt/features#result-comparison)
+- **Features** compares CBT and WebPageTest test setup and reports. The result comparison describes available reports and diagnostics. [Compare agents](https://corridora.ai/cbt/features#agent-comparison) · [Compare results](https://corridora.ai/cbt/features#result-comparison)
 
 ## Run, progress, and results
 

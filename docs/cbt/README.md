@@ -6,16 +6,15 @@ CBT measures a synthetic controlled run. [Browser RUM](https://corridora.ai/docs
 
 Copyright attributions and license acknowledgements are available in [3rd Party Notices](3rd-party.md).
 
-The [architecture diagram](architecture.md) shows the centralized UI, location
-agents, Cloudflare connectivity and storage, and Corridora databases.
+The [test workflow](architecture.md) explains configuration, execution locations,
+saved results, and report access.
 
 Start at the CBT landing page. The public route guide lists the landing aliases, location selector, and reference pages. [Open CBT](https://app.corridora.ai/cbt) · [Public Cross Browser Test (CBT) routes](public/README.md)
 
 Create and verify a Corridora account to run hosted tests. To explore an illustrative report, open the shared read-only demo and select **Try demo**. [Create an account](https://app.corridora.ai/signup?product=cbt) · [Try the CBT demo](https://app.corridora.ai/cbt/demo)
 
-New tests run only at Corridora-managed locations. Self-managed/external agents
-and customer-run test UIs are postponed. Use the browser workflow or the
-[managed API](#run-a-test-with-the-api) to schedule a test.
+New tests run at the available locations listed in CBT. Use the browser workflow
+or the [managed API](#run-a-test-with-the-api) to schedule a test.
 
 If you open **Run Test** or **Results** while signed out, CBT explains that an
 account is required and offers **Log in** and **Create account**. The existing
@@ -145,7 +144,7 @@ Public reports can include timing metrics, resource and waterfall details, scree
 
 The available metrics and artifacts depend on what the browser recorded for that test. If a report includes a scripted journey, select a recorded step to inspect its measurements. Reports labeled **Illustrative sample artifacts** show example data.
 
-Compare CBT and WebPageTest reports for waterfalls, visual diagnostics, and optional audits. The comparison distinguishes the implemented first insight reports from further planned integrations. [Compare CBT and WebPageTest reports](https://corridora.ai/cbt/features#result-comparison)
+Compare CBT and WebPageTest reports for waterfalls, visual diagnostics, and optional audits. Review the reports and diagnostics currently available for your workflow. [Compare CBT and WebPageTest reports](https://corridora.ai/cbt/features#result-comparison)
 
 ## Check the effect of a change
 
@@ -159,8 +158,7 @@ maintain the location's browsers, controller and upload credentials. A Corridora
 API key schedules managed work; it does not register an agent or authorize
 native capture uploads from another host.
 
-Self-managed agents, customer-run UIs/controllers and direct native-agent uploads
-to Corridora are postponed. You do not need to install an agent to use CBT.
+You do not need to install an agent to use the hosted CBT service.
 The underlying [Telescope CLI and library](https://github.com/corridora/telescope/tree/main/packages/telescope)
 can run independently; that does not connect them to the managed CBT service.
 [Importing existing WebPageTest results](import-webpagetest.md) is a separate,
