@@ -21,8 +21,8 @@ reports in one UI. [Try CBT](https://app.corridora.ai/cbt) ·
 - Submit batches of URLs with up to 20 total runs and track or cancel their work.
 
 Use the [feature comparison](https://corridora.ai/cbt/features#comparison)
-to check browser and device coverage, specialized diagnostics, and planned
-capabilities for the workflows you are moving.
+to check the currently available browser and device coverage and diagnostics
+for the workflows you are moving.
 
 ## Update your integration
 
