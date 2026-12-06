@@ -25,13 +25,17 @@ The static site is written to `dist/`. `PUBLIC_DOCS_BASE_PATH` controls a projec
 npm run export -- corridora /tmp/corridora-public-content
 ```
 
-Run this from a committed source revision. The export creates `docs/`, `blog/`, and `manifest.json`. The manifest identifies the product and Git revision and lists each exported file and its SHA-256 digest. Consumers pin that revision and validate the manifest before rendering. For hosted delivery, link directly to the matching `/docs/<product>/` and `/blog/<product>/` URLs. Keep authenticated documentation in the application that owns it.
+Run this from a committed source revision. The export creates `docs/`, `blog/`, and `manifest.json`. The manifest identifies the product and Git revision and lists each exported file and its SHA-256 digest. The export includes `docs/LICENSE.txt`, with any third-party notices retained in their respective product files. Consumers pin that revision and validate the manifest before rendering. For hosted delivery, link directly to the matching `/docs/<product>/` and `/blog/<product>/` URLs. Keep authenticated documentation in the application that owns it.
 
 ## Publish content
 
 `docs/<product>/navigation.json` identifies the product and guide entry point. Keep downloads and example assets in that product's folder. Cross-product references use published links. `blog/<product>/manifest.json` lists approved posts by slug, title, summary, author display name, publication date, optional update date, and Markdown path. Drafts, internal reviews, customer data, and private author metadata belong in the private editing workflow. Use synthetic data in runnable examples. The renderer handles Markdown and escapes inline HTML.
 
 The Pages workflow builds pull requests with read-only permissions. After a remote and Pages environment are configured, dispatch publication from `main` with the correct origin and project path. Deployment uploads only the validated static artifact. Keep the prior commit or published artifact for rollback.
+
+## License
+
+Corridora-owned documentation, blog posts, examples, and site tooling are available under the MIT License. Third-party materials retain their respective license terms and attribution. The product notices and integration sources provide details. [MIT license](LICENSE)
 
 ## Provenance
 

@@ -114,11 +114,13 @@ export async function createOutput(root, files) {
   }
 }
 
-export async function exportProduct(content, revision, output) {
+export async function exportProduct(content, revision, output, license) {
   const files = new Map();
   for (const section of ['docs', 'blog']) {
     for (const [path, data] of content[section]) files.set(`${section}/${path}`, data);
   }
+  if (files.has('docs/LICENSE.txt')) throw new Error('docs/LICENSE.txt is reserved for the Corridora license');
+  files.set('docs/LICENSE.txt', license);
   const manifest = {
     schemaVersion: 1,
     product: content.product,

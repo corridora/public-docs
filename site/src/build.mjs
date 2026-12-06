@@ -36,6 +36,7 @@ async function renderSite(config) {
     canonical: config.origin && `${config.origin}${config.base}/`,
     body: `<h1>Corridora public documentation</h1><ul>${landing.join('')}</ul>` }));
   files.set('site.css', await readFile(joined('site/src/site.css')));
+  files.set('LICENSE.txt', await readFile(joined('LICENSE')));
   files.set('.nojekyll', '');
   return files;
 }
@@ -44,12 +45,13 @@ const joined = (path) => resolve(root, path);
 if (command === 'export') {
   const [product, output] = process.argv.slice(3);
   if (!products.includes(product) || !output) throw new Error('Usage: npm run export -- <product> <new-output-directory>');
-  if (git(['status', '--short', '--untracked-files=all', '--', `docs/${product}`, `blog/${product}`])) {
+  if (git(['status', '--short', '--untracked-files=all', '--', 'LICENSE', `docs/${product}`, `blog/${product}`])) {
     throw new Error('Commit the selected product sources before creating a revision-pinned export');
   }
   const content = await readProduct(root, product);
   renderProduct(content, siteConfig());
-  await exportProduct(content, git(['rev-parse', 'HEAD']), resolve(output));
+  const license = await readFile(joined('LICENSE'));
+  await exportProduct(content, git(['rev-parse', 'HEAD']), resolve(output), license);
   console.log(`Exported ${product} to ${resolve(output)}`);
 } else if (command === 'check' || command === 'build') {
   const files = await renderSite(siteConfig());

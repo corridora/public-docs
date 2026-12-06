@@ -95,7 +95,7 @@ ${canonical ? `<link rel="canonical" href="${escapeHtml(canonical)}">` : ''}
 <body>
 <header><a href="${base}/">Corridora public documentation</a>${nav}</header>
 <main>${body}</main>
-<footer>Documentation and release notes for Corridora products.</footer>
+<footer>Documentation and release notes for Corridora products. <a href="${base}/LICENSE.txt">License</a></footer>
 </body>
 </html>
 `;
