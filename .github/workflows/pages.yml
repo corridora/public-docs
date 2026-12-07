@@ -1,24 +1,43 @@
 name: Public documentation
 
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
-  pull_request_target:
-    branches: [main]
-    types: [closed]
 
 permissions:
   contents: read
 
 jobs:
   build:
-    if: github.event_name == 'pull_request' || github.event.pull_request.merged == true
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
     env:
       PUBLIC_DOCS_ORIGIN: https://docs.corridora.ai
       PUBLIC_DOCS_BASE_PATH: ''
     steps:
-      # On merged PRs, checkout uses trusted main; never check out the PR head here.
+      - name: Verify main commit came from a merged pull request
+        if: github.event_name == 'push'
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const pulls = await github.paginate(
+              github.rest.repos.listPullRequestsAssociatedWithCommit,
+              { owner, repo, commit_sha: context.sha, per_page: 100 }
+            );
+            const merged = pulls.some(pr =>
+              pr.merged_at &&
+              pr.merge_commit_sha === context.sha &&
+              pr.base.ref === 'main' &&
+              pr.base.repo.full_name === `${owner}/${repo}`
+            );
+            if (!merged) {
+              throw new Error('Deployment requires a pull request merged into main at this exact commit.');
+            }
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
@@ -28,13 +47,13 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: npm run build
-      - if: github.event_name == 'pull_request_target' && github.event.pull_request.merged == true
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v4
         with:
           path: dist
 
   deploy:
-    if: github.event_name == 'pull_request_target' && github.event.pull_request.merged == true
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     concurrency: public-docs-pages
