@@ -20,7 +20,7 @@ npm run build
 
 The static site is written to `dist/`. `PUBLIC_DOCS_BASE_PATH` controls a project path such as `/public-docs`. `PUBLIC_DOCS_ORIGIN` controls the HTTPS host for canonical links, sitemaps, and feeds. Use the actual hosting values for deployment. The site has docs under `/docs/<product>/`, raw guide/example downloads under `/docs-files/<product>/`, and blogs under `/blog/<product>/`. The root page links to each product. Each product has a scoped search index, feed, and sitemap.
 
-The GitHub Pages workflow defaults to `https://docs.corridora.ai` and an empty base path. Dispatch **Public documentation** from `main` with those values for the custom domain. For a local preview, build to a new directory and serve it with an HTTP server; search loads the generated indexes over HTTP. `npm test` checks every generated page link, heading anchor, search route, and stylesheet asset for both root and `/public-docs` deployments.
+The GitHub Pages workflow deploys automatically after changes merge into `main`, using `https://docs.corridora.ai` and an empty base path. You can also dispatch **Public documentation** from `main` with those values for the custom domain. For a local preview, build to a new directory and serve it with an HTTP server; search loads the generated indexes over HTTP. `npm test` checks every generated page link, heading anchor, search route, and stylesheet asset for both root and `/public-docs` deployments.
 
 The static site uses Corridora's Brand Pack V4 palette with system fonts, a product directory, responsive guide navigation, heading contents, and search across all four products. Existing Corridora, CBT, and Freebin brand artwork is vendored in `site/assets/` so publication does not require another repository. The site does not bundle or load third-party fonts. Guide content remains readable without JavaScript.
 
@@ -36,7 +36,7 @@ Run this from a committed source revision. The export creates `docs/`, `blog/`, 
 
 `docs/<product>/navigation.json` identifies the product and guide entry point. Keep downloads and example assets in that product's folder. Cross-product references use published links. `blog/<product>/manifest.json` lists approved posts by slug, title, summary, author display name, publication date, optional update date, and Markdown path. Drafts, internal reviews, customer data, and private author metadata belong in the private editing workflow. Use synthetic data in runnable examples. The renderer handles Markdown and escapes inline HTML.
 
-The Pages workflow builds pull requests with read-only permissions. After a remote and Pages environment are configured, dispatch publication from `main` with the correct origin and project path. Deployment uploads only the validated static artifact. Keep the prior commit or published artifact for rollback.
+The Pages workflow builds pull requests with read-only permissions and deploys validated changes after they merge into `main`. Manual publication from `main` is also available with the correct origin and project path. Deployment uploads only the validated static artifact. Keep the prior commit or published artifact for rollback.
 
 ## License
 
