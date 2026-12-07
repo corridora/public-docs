@@ -8,6 +8,7 @@ on:
         description: HTTPS origin, without the project path
         required: true
         type: string
+        default: https://docs.corridora.ai
       base_path:
         description: Project path such as /public-docs, or empty for a custom domain
         required: false
@@ -20,8 +21,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      PUBLIC_DOCS_ORIGIN: ${{ inputs.origin || 'https://docs.example.com' }}
-      PUBLIC_DOCS_BASE_PATH: ${{ inputs.base_path || (github.event_name == 'pull_request' && '/public-docs') || '' }}
+      PUBLIC_DOCS_ORIGIN: ${{ inputs.origin || 'https://docs.corridora.ai' }}
+      PUBLIC_DOCS_BASE_PATH: ${{ inputs.base_path || '' }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -30,6 +31,7 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm run check
+      - run: npm test
       - run: npm run build
       - if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v4
