@@ -1,31 +1,24 @@
 name: Public documentation
 
 on:
-  push:
-    branches: [main]
   pull_request:
-  workflow_dispatch:
-    inputs:
-      origin:
-        description: HTTPS origin, without the project path
-        required: true
-        type: string
-        default: https://docs.corridora.ai
-      base_path:
-        description: Project path such as /public-docs, or empty for a custom domain
-        required: false
-        type: string
+    branches: [main]
+  pull_request_target:
+    branches: [main]
+    types: [closed]
 
 permissions:
   contents: read
 
 jobs:
   build:
+    if: github.event_name == 'pull_request' || github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     env:
-      PUBLIC_DOCS_ORIGIN: ${{ inputs.origin || 'https://docs.corridora.ai' }}
-      PUBLIC_DOCS_BASE_PATH: ${{ inputs.base_path || '' }}
+      PUBLIC_DOCS_ORIGIN: https://docs.corridora.ai
+      PUBLIC_DOCS_BASE_PATH: ''
     steps:
+      # On merged PRs, checkout uses trusted main; never check out the PR head here.
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
@@ -35,13 +28,13 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: npm run build
-      - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+      - if: github.event_name == 'pull_request_target' && github.event.pull_request.merged == true
         uses: actions/upload-pages-artifact@v4
         with:
           path: dist
 
   deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'pull_request_target' && github.event.pull_request.merged == true
     needs: build
     runs-on: ubuntu-latest
     concurrency: public-docs-pages
