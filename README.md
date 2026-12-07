@@ -14,10 +14,15 @@ Use Node.js 24.22.1 or a supported newer release. Install from the lockfile and 
 ```sh
 npm ci --ignore-scripts
 npm run check
+npm test
 npm run build
 ```
 
 The static site is written to `dist/`. `PUBLIC_DOCS_BASE_PATH` controls a project path such as `/public-docs`. `PUBLIC_DOCS_ORIGIN` controls the HTTPS host for canonical links, sitemaps, and feeds. Use the actual hosting values for deployment. The site has docs under `/docs/<product>/`, raw guide/example downloads under `/docs-files/<product>/`, and blogs under `/blog/<product>/`. The root page links to each product. Each product has a scoped search index, feed, and sitemap.
+
+The GitHub Pages workflow defaults to `https://docs.corridora.ai` and an empty base path. Dispatch **Public documentation** from `main` with those values for the custom domain. For a local preview, build to a new directory and serve it with an HTTP server; search loads the generated indexes over HTTP. `npm test` checks every generated page link, heading anchor, search route, and stylesheet asset for both root and `/public-docs` deployments.
+
+The static site uses Corridora's Brand Pack V4 palette with system fonts, a product directory, responsive guide navigation, heading contents, and search across all four products. Existing Corridora, CBT, and Freebin brand artwork is vendored in `site/assets/` so publication does not require another repository. The site does not bundle or load third-party fonts. Guide content remains readable without JavaScript.
 
 ## Consume one product
 

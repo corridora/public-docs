@@ -1,9 +1,9 @@
 import { execFileSync } from 'node:child_process';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createOutput, exportProduct, products, readProduct } from './content.mjs';
-import { escapeHtml, pageShell, renderProduct } from './render.mjs';
+import { renderLanding, renderProduct } from './render.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const command = process.argv[2];
@@ -26,16 +26,23 @@ function siteConfig() {
 
 async function renderSite(config) {
   const files = new Map();
-  const landing = [];
+  const catalogs = [];
   for (const product of products) {
     const content = await readProduct(root, product);
     for (const [path, value] of renderProduct(content, config)) files.set(path, value);
-    landing.push(`<li><a href="${config.base}/docs/${product}/">${escapeHtml(content.nav.title)} docs</a> · <a href="${config.base}/blog/${product}/">Blog</a></li>`);
+    catalogs.push(content);
   }
-  files.set('index.html', pageShell({ title: 'Corridora public documentation', base: config.base,
-    canonical: config.origin && `${config.origin}${config.base}/`,
-    body: `<h1>Corridora public documentation</h1><ul>${landing.join('')}</ul>` }));
+  files.set('index.html', renderLanding(catalogs, config));
   files.set('site.css', await readFile(joined('site/src/site.css')));
+  files.set('site.js', await readFile(joined('site/src/site.js')));
+  async function assets(directory = '') {
+    for (const entry of await readdir(joined(`site/assets/${directory}`), { withFileTypes: true })) {
+      const path = directory ? `${directory}/${entry.name}` : entry.name;
+      if (entry.isDirectory()) await assets(path);
+      else files.set(`assets/${path}`, await readFile(joined(`site/assets/${path}`)));
+    }
+  }
+  await assets();
   files.set('LICENSE.txt', await readFile(joined('LICENSE')));
   files.set('.nojekyll', '');
   return files;
