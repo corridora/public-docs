@@ -36,7 +36,7 @@ Run this from a committed source revision. The export creates `docs/`, `blog/`, 
 
 `docs/<product>/navigation.json` identifies the product and guide entry point. Keep downloads and example assets in that product's folder. Cross-product references use published links. `blog/<product>/manifest.json` lists approved posts by slug, title, summary, author display name, publication date, optional update date, and Markdown path. Drafts, internal reviews, customer data, and private author metadata belong in the private editing workflow. Use synthetic data in runnable examples. The renderer handles Markdown and escapes inline HTML.
 
-The Pages workflow builds pull requests targeting `main` with read-only permissions. A merged pull request triggers a fresh build of trusted `main` and deployment of the validated static artifact. Direct pushes, unmerged closed pull requests, and manual dispatches do not publish the site. To roll back, open a pull request reverting to the prior source revision.
+The Pages workflow builds pull requests targeting `main` with read-only permissions. On a push to `main`, it first verifies through the GitHub API that the exact commit is the merge result of a pull request into this repository's `main` branch. Only then does it build and deploy the validated static artifact. Direct pushes without a matching merged pull request fail this gate; unmerged closed pull requests and manual dispatches do not publish the site. To roll back, open a pull request reverting to the prior source revision.
 
 ## License
 
