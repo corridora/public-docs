@@ -146,6 +146,26 @@ The available metrics and artifacts depend on what the browser recorded for that
 
 Compare CBT and WebPageTest reports for waterfalls, visual diagnostics, and optional audits. Review the reports and diagnostics currently available for your workflow. [Compare CBT and WebPageTest reports](https://corridora.ai/cbt/features#result-comparison)
 
+### Inspect an individual request
+
+In **Waterfall**, use the caret beside a request to expand its details inline.
+Use the browser icon to open a separate request panel. Multiple panels can stay
+open for comparison. Panels start on **General**, with **Network timing**,
+**Request**, and **Response** tabs. The timing colors match the expanded row;
+the request and response tabs show headers before their captured bodies.
+
+On desktop, drag a panel by its header or focus its title and use arrow keys to
+move it. Hover or focus the shortened path to see the full URL. Panels fill the
+screen on mobile. Close a panel with its top-right X.
+
+Details depend on the captured evidence and your access. Public reports omit
+headers, cookies, bodies, and URL query strings and fragments as described in
+[public result sharing](#share-a-public-result).
+
+To render your own HAR outside CBT, use the published
+[`@corridora/waterfall` package](waterfall.md). Svelte applications can use the
+design system's [`HarWaterfall` component](https://docs.corridora.ai/docs/design-system/#inspect-har-requests).
+
 ## Check the effect of a change
 
 Open a baseline report and a report captured after the change. Use runs with the same browser, location, and viewport, and match network and cache settings where recorded. If you’re reviewing a scripted journey, compare the same step. Start with the same measured metric in both reports, then use the waterfall or filmstrip to see what changed.

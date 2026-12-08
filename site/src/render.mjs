@@ -25,10 +25,18 @@ export function pageTitle(source, fallback) {
   return title.replace(/\s+#+\s*$/, '').replace(/[`*_]/g, '').trim();
 }
 
-function resolveLink(href, { content, kind, path, base }) {
+function resolveLink(href, { content, kind, path, base, origin }) {
   if (href.startsWith('#')) return href;
   if (/^\/\/|[\\\u0000-\u001f]/u.test(href)) throw new Error(`Unsafe link in ${content.product}/${path}`);
   if (/^[a-z][\da-z+.-]*:/i.test(href)) {
+    if (origin && /^https?:/i.test(href)) {
+      const url = new URL(href);
+      if (url.origin === origin) {
+        const pathname = base && (url.pathname === base || url.pathname.startsWith(`${base}/`))
+          ? url.pathname : `${base}${url.pathname}`;
+        return `${pathname}${url.search}${url.hash}`;
+      }
+    }
     if (/^(https?:|mailto:)/i.test(href)) return href;
     throw new Error(`Unsupported link scheme in ${content.product}/${path}`);
   }
@@ -83,13 +91,14 @@ export function renderMarkdown(source, options) {
 }
 
 const productInfo = {
-  corridora: { name: 'Corridora', label: 'OpenTelemetry', description: 'Connect your stack. Collect traces, logs, and metrics, and follow them from browser to backend.', start: 'start/quick-start', favicon: 'favicon.svg' },
-  cbt: { name: 'Cross Browser Test', label: 'Browser performance', description: 'Run a real browser test. Understand rendering, network requests, and the full page journey.', start: '', favicon: 'cbt.svg' },
-  freebin: { name: 'Freebin', label: 'HTTP request inspector', description: 'Capture webhooks, inspect HTTP requests, and debug integrations with replay and forwarding.', start: 'quickstart', favicon: 'freebin.svg' },
+  corridora: { name: 'Corridora', status: 'coming soon', label: 'OpenTelemetry', description: 'Connect your stack. Collect traces, logs, and metrics, and follow them from browser to backend.', start: 'start/quick-start', favicon: 'favicon.svg' },
+  cbt: { name: 'Cross Browser Test', status: 'In beta now', label: 'Browser performance', description: 'Run a real browser test. Understand rendering, network requests, and the full page journey.', start: '', favicon: 'cbt.svg' },
+  freebin: { name: 'Freebin', status: 'coming soon', label: 'HTTP request inspector', description: 'Capture webhooks, inspect HTTP requests, and debug integrations with replay and forwarding.', start: 'quickstart', favicon: 'freebin.svg' },
   'design-system': { name: 'Design System', label: 'Interface foundations', description: 'Build with the components, typography, and design tokens shared across Corridora products.', start: '', icon: '⊞' },
 };
 const productOrder = ['corridora', 'cbt', 'freebin', 'design-system'];
 const arrow = '<span aria-hidden="true">↗</span>';
+const statusNote = (info) => info?.status ? `<p class="product-status">${escapeHtml(info.status)}</p>` : '';
 
 export function pageShell({ title, body, base, canonical = '', sidebar = '', toc = '', product = '', kind = 'docs', description = '', home = false }) {
   const info = productInfo[product];
@@ -116,7 +125,7 @@ ${canonical ? `<link rel="canonical" href="${escapeHtml(canonical)}">` : ''}
 </div></header>
 ${home ? `<main id="main" class="home-main">${body}</main>` : `<div class="docs-layout">
 <aside class="sidebar"><details class="sidebar-menu" open><summary>Documentation menu</summary><div class="sidebar-content"><a class="back-link" href="${base}/">← All documentation</a><p class="nav-label">Products</p><nav class="product-nav" aria-label="Products">${productLinks}</nav>${sidebar}</div></details></aside>
-<main id="main" class="doc-main"><div class="breadcrumbs"><a href="${base}/">Docs</a><span aria-hidden="true">/</span><a href="${base}/${kind}/${product}/">${escapeHtml(info?.name || title)}</a>${kind === 'blog' ? '<span aria-hidden="true">/</span><span>Blog</span>' : ''}</div><article class="prose">${body}</article></main>${toc}
+<main id="main" class="doc-main"><div class="breadcrumbs"><a href="${base}/">Docs</a><span aria-hidden="true">/</span><a href="${base}/${kind}/${product}/">${escapeHtml(info?.name || title)}</a>${kind === 'blog' ? '<span aria-hidden="true">/</span><span>Blog</span>' : ''}</div>${statusNote(info)}<article class="prose">${body}</article></main>${toc}
 </div>`}
 <footer class="site-footer"><div class="footer-inner"><div><a class="brand" href="https://corridora.ai" aria-label="Corridora home"><img src="${base}/assets/wordmark.svg" alt="Corridora" width="356" height="64"></a><p>Full Stack Open Telemetry</p></div><nav aria-label="Footer"><a href="https://corridora.ai">Corridora ${arrow}</a><a href="https://github.com/corridora/public-docs">Source ${arrow}</a><a href="${base}/LICENSE.txt">License</a></nav></div></footer>
 <dialog class="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">Search documentation</h2><button type="button" data-search-close aria-label="Close search">Close <kbd>Esc</kbd></button></div><label class="sr-only" for="docs-search">Search all product guides</label><input id="docs-search" type="search" placeholder="Search guides, APIs, and integrations…" autocomplete="off"><p class="search-status" role="status">Search across all four products.</p><ul class="search-results"></ul></dialog>
@@ -129,7 +138,7 @@ export function renderLanding(catalogs, { base, origin }) {
   const cards = productOrder.map((product) => {
     const info = productInfo[product];
     const count = [...catalogs.find((content) => content.product === product).docs.keys()].filter((path) => path.endsWith('.md') && !path.endsWith('/SKILL.md')).length;
-    return `<a class="product-card" href="${base}/docs/${product}/"><div class="card-top"><span class="product-icon product-icon-${product}" aria-hidden="true">${info.favicon ? `<img src="${base}/assets/${info.favicon}" alt="" width="38" height="38">` : info.icon}</span><span class="card-label">${info.label}</span>${arrow}</div><h3>${info.name}</h3><p>${info.description}</p><span class="card-bottom">Explore documentation <span class="guide-count">${count} ${count === 1 ? 'guide' : 'guides'}</span></span></a>`;
+    return `<a class="product-card" href="${base}/docs/${product}/"><div class="card-top"><span class="product-icon product-icon-${product}" aria-hidden="true">${info.favicon ? `<img src="${base}/assets/${info.favicon}" alt="" width="38" height="38">` : info.icon}</span><span class="card-label">${info.label}</span>${arrow}</div><h3>${info.name}</h3>${statusNote(info)}<p>${info.description}</p><span class="card-bottom">Explore documentation <span class="guide-count">${count} ${count === 1 ? 'guide' : 'guides'}</span></span></a>`;
   }).join('');
   return pageShell({ title: 'Corridora Documentation', base, canonical: origin ? `${origin}${base}/` : '', home: true,
     description: 'Guides, integration examples, and API reference for Corridora, Cross Browser Test, Freebin, and the Corridora Design System.',
@@ -191,7 +200,7 @@ export function renderProduct(content, { base, origin }) {
     const source = data.toString('utf8');
     const title = pageTitle(source, nav.title);
     const route = productUrl(base, 'docs', product, sourceSlug(path));
-    const html = renderMarkdown(source, { content, kind: 'docs', path, base });
+    const html = renderMarkdown(source, { content, kind: 'docs', path, base, origin });
     const download = `${base}/docs-files/${product}/${encodePath(path)}`;
     writePage(`docs/${product}/${doctype(path)}`, route, title,
       `<div class="article-meta"><span>${escapeHtml(productInfo[product].label)} / Guide</span><a href="${download}" download>Read as Markdown ${arrow}</a></div>${html}<div class="article-footer"><span>Help improve this guide.</span><a href="https://github.com/corridora/public-docs/blob/main/docs/${product}/${encodePath(path)}">View source ${arrow}</a></div>`);
@@ -206,7 +215,7 @@ export function renderProduct(content, { base, origin }) {
   }
   for (const post of newestPosts) {
     const route = productUrl(base, 'blog', product, post.slug);
-    const html = renderMarkdown(blog.get(post.path).toString('utf8'), { content, kind: 'blog', path: post.path, base });
+    const html = renderMarkdown(blog.get(post.path).toString('utf8'), { content, kind: 'blog', path: post.path, base, origin });
     const published = escapeHtml(post.publishedAt.slice(0, 10));
     writePage(`blog/${product}/${post.slug}/index.html`, route, post.title,
       `<p><a href="${blogHome}">${escapeHtml(nav.title)} blog</a></p><h1>${escapeHtml(post.title)}</h1><p>${escapeHtml(post.author)} · <time datetime="${post.publishedAt}">${published}</time></p>${html}`);
