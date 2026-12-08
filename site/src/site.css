@@ -392,6 +392,18 @@ kbd {
   margin-bottom: 24px;
 }
 
+.product-status,.product-card .product-status {
+  display: inline-block;
+  margin: 0 0 16px;
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
 .card-bottom {
   display: flex;
   align-items: center;
