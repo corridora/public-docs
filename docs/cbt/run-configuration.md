@@ -23,7 +23,8 @@ The collapsed advanced panel has these tabs:
   CPU slowdown above 1 and network profiles require Chromium. Profiles are
   cable, DSL, 4G, 3G, fast/slow 3G, 2G and FiOS. They emulate browser network
   conditions; host CPU/RAM budgets remain managed by the location.
-- **Requests:** JSON request headers and cookies, HTTP basic authentication,
+- **Requests:** request headers with per-header sensitivity controls, cookies, HTTP basic authentication,
+  separate request-body and response-body capture options (both off by default),
   domain and URL-substring blocking, bounded response-delay patterns/methods,
   and public DNS hostname overrides. Leave authentication origin and cookie
   scope blank to use each target’s origin/URL independently in a bulk test.
@@ -41,12 +42,30 @@ compatible browser or change the setting.
 
 ## Request and browser settings
 
-Headers use an object such as `{"Accept-Language":"en-US"}`. Host, proxy,
+The form uses header name/value rows. Mark a header **Sensitive** to use its
+value during the test while excluding that header from saved capture configuration
+and request/response headers in the HAR. Header matching is case-insensitive.
+Sensitive values must be entered again for a new test; they are excluded from
+reusable settings. This does not mask content that the tested page displays in
+screenshots or video.
+
+API headers use an object such as `{"Accept-Language":"en-US"}`. Set
+`sensitiveHeaders` to the names to exclude, for example `["Authorization"]`.
+Names can also identify response headers that are not custom request headers.
+Host, proxy,
 connection-management and Corridora management headers cannot be overridden.
 Cookies accept one object or an array, including name/value, URL or domain/path,
 expiry, secure, HttpOnly and SameSite attributes. Passwords are masked; private
 request configuration is excluded from ordinary status, public configuration,
 browser-local preview storage and debug logs.
+
+**Capture request bodies** and **Capture response bodies** are independent
+opt-ins in the Requests tab. Both are off by default; request payloads and
+response content are omitted from saved HAR files unless their corresponding
+option is enabled. Request/response timings, status, MIME type, and byte sizes
+remain available. API clients use `captureRequestBodies: true` and
+`captureResponseBodies: true`. Public reports omit bodies even when a private
+capture includes them.
 
 Block domains are exact public hostnames. URL blocks are substring matches.
 Response delays map patterns to milliseconds, for example
