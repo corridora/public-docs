@@ -1,8 +1,6 @@
 # Cross Browser Test (CBT)
 
-Cross Browser Test (CBT) is built on Telescope by Cloudflare. It loads a page in a real browser and records the full session. Use our report to see when the page rendered, which requests took the longest, and what the browser logged.
-
-CBT measures a synthetic controlled run. [Browser RUM](https://corridora.ai/docs/collect/browser-rum) measures visits from real users.
+Cross Browser Test (CBT) is built on Telescope by Cloudflare. It loads your test in a real browser and records the full session. Use our report to see when the page rendered, which requests took the longest, and what the browser logged.
 
 Copyright attributions and license acknowledgements are available in [3rd Party Notices](3rd-party.md).
 
