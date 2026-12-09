@@ -84,6 +84,9 @@ scrollbars, preferred reduced motion, color profile and language. Process,
 sandbox, proxy and filesystem overrides are rejected. Firefox preferences cover
 TRR mode, tracking protection, disk/memory cache, accepted languages and color
 scheme; `{"network.trr.mode":2}` is accepted. The form lists the supported values.
+Select Chrome flags from the searchable combobox to add removable configuration
+pills. Selecting a different language or color profile replaces the previous
+choice for that flag.
 
 Lighthouse runs separately with its desktop audit configuration. It requires an
 unauthenticated starting page without request modifications. It adds one run unit
