@@ -2,13 +2,13 @@
 
 ## Connect an MCP client
 
-Configure a remote MCP connection to `https://freebin.org/mcp`. The following example applies to clients that accept an `mcpServers` object; configuration syntax varies by client.
+Configure a remote MCP connection to `https://corridora.ai/freebin/mcp`. The following example applies to clients that accept an `mcpServers` object; configuration syntax varies by client.
 
 ```json
 {
   "mcpServers": {
     "freebin": {
-      "url": "https://freebin.org/mcp"
+      "url": "https://corridora.ai/freebin/mcp"
     }
   }
 }
