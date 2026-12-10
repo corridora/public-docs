@@ -25,7 +25,7 @@ CBT pages and APIs use `cbt` in their paths. Previous `telescope` paths are remo
 ## Run, progress, and results
 
 - Hosted tests require a registered Corridora account. Create and verify your account, then follow **Run Test** to review locations and use **Configure test**. The form opens `/cbt/locations/<slug>/run` on `app.corridora.ai`. Opening a managed run form while signed out takes you to the location selector's CBT account message, with the requested run path retained for sign-in. [Create an account](https://app.corridora.ai/signup?product=cbt) · [Select a location](https://app.corridora.ai/cbt/locations)
-- After submission, shared routing opens `/cbt/locations/<slug>/runs/<runId>` for progress and cancellation. For a multi-run test, the page lists each run. Return to that URL using the same Corridora account. A published capture shows **Uploaded**. If the run has a result linked to your account, **View saved result** opens the report.
+- After submission, shared routing opens `/cbt/locations/<slug>/runs/<runId>` for progress and cancellation. For a multi-run test, the page lists each run. Return to that URL using the same Corridora account. A published capture shows **Uploaded**. If the run has a result linked to your account, **View result** opens the report.
 - **Results** opens standalone history for the current workspace. Sign in to browse history or open a private report at `/cbt/results/<captureId>`. The Corridora dashboard also has **Experience → Cross Browser Test (CBT)**. [Open Cross Browser Test (CBT) results](https://app.corridora.ai/cbt/results) · [Open the Corridora dashboard](https://app.corridora.ai/)
 
 ## Managed API

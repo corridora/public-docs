@@ -36,7 +36,7 @@ saved results. An empty queue shows **No pending tests**.
 
 Each test runs on the agent at the selected location. When a managed run produces a capture, the agent sends it to Corridora. A failed or cancelled run can still produce a partial capture. The agent keeps its raw files while Corridora verifies the upload and retries automatically if publication is unavailable. It deletes those files after verification.
 
-The progress page shows the test outcome and adds **Uploading to Corridora** while publication is pending. It shows **Uploaded** when Corridora verifies the capture. For a group, the page lists the status and available report for each run. Select **View saved result** when the run has a report linked to your account. Organization-key runs receive a saved receipt through their run status.
+The progress page shows the test outcome and adds **Uploading to Corridora** while publication is pending. It shows **Uploaded** when Corridora verifies the capture. For a group, the page lists the status and available report for each run. Select **View result** when the run has a report linked to your account. Organization-key runs receive a saved receipt through their run status.
 
 The run form offers the browsers configured and verified at that location. Cross Browser Test (CBT) supports `chromium`, `chrome`, `chrome-beta`, `canary`, `edge`, `firefox`, and `safari`. On Linux, `canary` uses the Canary build of Chrome for Testing, and `safari` uses Playwright WebKit.
 
