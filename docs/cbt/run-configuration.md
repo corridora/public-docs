@@ -1,13 +1,15 @@
 # Configure a Cross Browser Test (CBT)
 
-Sign in, choose **Run test**, select an available location, then enter the website
+Choose **Run test**, select an available location, then enter the website
 URL, browser and optional test name. **Chrome** is selected initially and is the
 managed API default. Choose another installed browser explicitly when needed.
 An emulated device does not replace that browser selection.
 Only installed browsers and device profiles can run at a managed location.
 
 Lighthouse, repeat view and public sharing appear beneath the URL. Public sharing
-starts unchecked. Review the run charge and daily/monthly balances before submitting.
+starts unchecked and requires sign-in. Anonymous tests require a security check and
+have 5 daily and 25 monthly run units, limited by browser and network across
+locations. Review the run charge and daily/monthly balances before submitting.
 
 ## Advanced settings
 

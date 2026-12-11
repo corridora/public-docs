@@ -12,8 +12,8 @@ CBT pages and APIs use `cbt` in their paths. Previous `telescope` paths are remo
 - **CBT home** is the main entry point for tests and results. [Open CBT](https://app.corridora.ai/cbt)
 - **Landing aliases** point to the CBT home and preserve query parameters. [cbt.corridora.ai](https://cbt.corridora.ai/) · [corridora.ai/cbt](https://corridora.ai/cbt)
 - **Demo** opens the shared Corridora demo sign-in page. Select **Try demo** to explore an illustrative CBT report in read-only mode. [Try the CBT demo](https://app.corridora.ai/cbt/demo)
-- **Select location** lists the locations and their browsers. The location tiles appear grayed out until you sign in to a Corridora account. [Select a location](https://app.corridora.ai/cbt/locations)
-- **Run Test and Results while signed out** show a CBT account message with **Log in** and **Create account** links. These open the existing Corridora account pages and return you to the requested CBT page. Private history and run forms require sign-in; published public reports remain viewable by URL.
+- **Select location** lists the locations and their browsers. Available managed locations let you configure an anonymous test; operator-only locations require an administrator. [Select a location](https://app.corridora.ai/cbt/locations)
+- **Run Test while signed out** allows 5 daily and 25 monthly run units after a security check, limited by browser and network across all locations. Keep the browser cookies and report URL to reopen private anonymous results. **Results** requires sign-in for account history. Published public reports remain viewable by URL.
 - **Shared report** opens `/cbt/results/<captureId>` when the person who ran the test selected **Make test public** and the report has been published. Use the URL they shared. [Share a public result](../README.md#share-a-public-result)
 - **Docs** explains how to run tests from the browser or managed API and read reports. [Read the Cross Browser Test (CBT) guide](https://corridora.ai/cbt/docs) · [Download Markdown](https://corridora.ai/docs-files/public/cbt/README.md)
 - **Test workflow** explains configuration, execution locations, saved results, and report access. [Read the test workflow](https://corridora.ai/docs/cbt/architecture)
@@ -24,9 +24,9 @@ CBT pages and APIs use `cbt` in their paths. Previous `telescope` paths are remo
 
 ## Run, progress, and results
 
-- Hosted tests require a registered Corridora account. Create and verify your account, then follow **Run Test** to review locations and use **Configure test**. The form opens `/cbt/locations/<slug>/run` on `app.corridora.ai`. Opening a managed run form while signed out takes you to the location selector's CBT account message, with the requested run path retained for sign-in. [Create an account](https://app.corridora.ai/signup?product=cbt) · [Select a location](https://app.corridora.ai/cbt/locations)
-- After submission, shared routing opens `/cbt/locations/<slug>/runs/<runId>` for progress and cancellation. For a multi-run test, the page lists each run. Return to that URL using the same Corridora account. A published capture shows **Uploaded**. If the run has a result linked to your account, **View result** opens the report.
-- **Results** opens standalone history for the current workspace. Sign in to browse history or open a private report at `/cbt/results/<captureId>`. The Corridora dashboard also has **Experience → Cross Browser Test (CBT)**. [Open Cross Browser Test (CBT) results](https://app.corridora.ai/cbt/results) · [Open the Corridora dashboard](https://app.corridora.ai/)
+- Hosted browser tests can run anonymously or with a Corridora account. Follow **Run Test**, select a location, and use **Configure test** at `/cbt/locations/<slug>/run`. Anonymous tests require a security check; sign in for account allowances, history, and public sharing. [Create an account](https://app.corridora.ai/signup?product=cbt) · [Select a location](https://app.corridora.ai/cbt/locations)
+- After submission, shared routing opens `/cbt/locations/<slug>/runs/<runId>` for progress and cancellation. For a multi-run test, the page lists each run. Return using the same Corridora account or, for an anonymous run, the original browser cookie. A published capture shows **Uploaded**. After publication, **View result** opens the private report.
+- **Results** opens standalone history for the current workspace. Sign in to browse account history or open an account-owned private report at `/cbt/results/<captureId>`. The Corridora dashboard also has **Experience → Cross Browser Test (CBT)**. [Open Cross Browser Test (CBT) results](https://app.corridora.ai/cbt/results) · [Open the Corridora dashboard](https://app.corridora.ai/)
 
 ## Managed API
 
