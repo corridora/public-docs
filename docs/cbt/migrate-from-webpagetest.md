@@ -71,7 +71,8 @@ you a measured baseline for future changes.
 
 Personal and Free organization workspaces receive Pro CBT run allowances of
 100 units per day and 1,000 per month through **March 31, 2027, New York time**.
-Standard Free run limits resume at midnight on April 1. See [plans and
+Standard Registered run limits of 25 units per day and 100 per month resume at
+midnight on April 1. See [plans and
 retention](https://corridora.ai/cbt/plans) for the current policy.
 
 ## Keep existing WPT results
