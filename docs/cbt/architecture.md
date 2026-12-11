@@ -4,15 +4,15 @@ Cross Browser Test (CBT) lets you choose a location, configure a browser test, a
 
 ## Configure and run
 
-Sign in at [Cross Browser Test](https://app.corridora.ai/cbt), select an available
-location, and configure the test. The test runs from the location selected with the options set during configuration.
+Open [Cross Browser Test](https://app.corridora.ai/cbt), select an available
+location, and configure the test. You can run anonymously after a security check, or sign in for your account allowance. Anonymous tests have 5 daily and 25 monthly run units, limited by browser and network across locations. The test runs from the selected location with your configured options.
 
 Use the [run configuration guide](run-configuration.md) for browser settings, request customization, and test variables.
 
 ## Results and access
 
 Saved results are available in [Results](https://app.corridora.ai/cbt/results).
-Private results require an authorized workspace account. The report is publicly available only when it has been explicitly marked as public.
+Private account results require an authorized workspace account. Private anonymous reports require the original browser cookie and report URL; clearing cookies loses access. The report is publicly available only when it has been explicitly marked as public.
 
 Mark request headers as **Sensitive** to use their values during the test while
 excluding them from saved configuration and HAR headers for public and private

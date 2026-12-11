@@ -9,15 +9,18 @@ saved results, and report access.
 
 Start at the CBT landing page. The public route guide lists the landing aliases, location selector, and reference pages. [Open CBT](https://app.corridora.ai/cbt) · [Public Cross Browser Test (CBT) routes](public/README.md)
 
-Create and verify a Corridora account to run hosted tests. To explore an illustrative report, open the shared read-only demo and select **Try demo**. [Create an account](https://app.corridora.ai/signup?product=cbt) · [Try the CBT demo](https://app.corridora.ai/cbt/demo)
+Try hosted browser tests anonymously, or create and verify a Corridora account for account-owned results and higher allowances. To explore an illustrative report, open the shared read-only demo and select **Try demo**. [Create an account](https://app.corridora.ai/signup?product=cbt) · [Try the CBT demo](https://app.corridora.ai/cbt/demo)
 
 New tests run at the available locations listed in CBT. Use the browser workflow
 or the [managed API](#run-a-test-with-the-api) to schedule a test.
 
-If you open **Run Test** or **Results** while signed out, CBT explains that an
-account is required and offers **Log in** and **Create account**. The existing
-Corridora account pages return you to the selected test or results page. A
-published public report can still be viewed through its shared URL.
+**Run Test** supports anonymous testing after a security check: 5 run units per
+UTC day and 25 per UTC calendar month. Both this browser and its network share
+those limits across locations; people on the same network may share an allowance.
+Keep your browser cookies and the progress/report URL to reopen private anonymous
+results. Clearing cookies loses that access. Sign in to browse account history,
+use the managed API, or share a report publicly. Published public reports remain
+viewable through their shared URL.
 
 Existing WebPageTest captures can be [imported into private CBT history](import-webpagetest.md) through the authenticated API or the offline operator utility.
 
@@ -29,14 +32,14 @@ saved results. An empty queue shows **No pending tests**.
 ## Run a test
 
 1. Select **Run Test**.
-2. On **Select location**, review the available browsers. Sign in to your Corridora account and choose **Configure test**.
-3. Enter the URL and select a browser. Give the test a name if you want. Select **Make test public** beneath the URL to let anyone with the report link view the published result. The box starts unchecked.
+2. On **Select location**, review the available browsers. Choose **Configure test**. You can run anonymously or sign in for your account allowance.
+3. Enter the URL and select a browser. Give the test a name if you want. When signed in, select **Make test public** beneath the URL to let anyone with the report link view the published result. The box starts unchecked.
 4. Expand **Advanced settings** to open the **# runs**, **Throttling**, **Requests**, **Browser**, **Scripting**, and **Bulk testing** tabs. Leave it collapsed to use the defaults.
-5. Select **Run test** and follow its progress. Use **Cancel run** for a single run or **Cancel unfinished runs** for a group.
+5. If testing anonymously, complete the security check. Select **Run test** and follow its progress. Use **Cancel run** for a single run or **Cancel unfinished runs** for a group.
 
 Each test runs on the agent at the selected location. When a managed run produces a capture, the agent sends it to Corridora. A failed or cancelled run can still produce a partial capture. The agent keeps its raw files while Corridora verifies the upload and retries automatically if publication is unavailable. It deletes those files after verification.
 
-The progress page shows the test outcome and adds **Uploading to Corridora** while publication is pending. It shows **Uploaded** when Corridora verifies the capture. For a group, the page lists the status and available report for each run. Select **View result** when the run has a report linked to your account. Organization-key runs receive a saved receipt through their run status.
+The progress page shows the test outcome and adds **Uploading to Corridora** while publication is pending. It shows **Uploaded** when Corridora verifies the capture. For a group, the page lists the status and available report for each run. Select **View result** when the run has a saved report. Anonymous reports require the original browser cookie. Organization-key runs receive a saved receipt through their run status.
 
 The run form offers the browsers configured and verified at that location. Cross Browser Test (CBT) supports `chromium`, `chrome`, `chrome-beta`, `canary`, `edge`, `firefox`, and `safari`. On Linux, `canary` uses the Canary build of Chrome for Testing, and `safari` uses Playwright WebKit.
 
@@ -103,6 +106,11 @@ cache behavior; it does not measure the agent's electricity consumption. Scripte
 aggregate captures have no headline carbon estimate because views may overlap.
 
 ## Run limits
+
+Anonymous browser tests have 5 daily and 25 monthly run units, limited by both
+browser and network (IPv6 addresses share a `/64` allowance). These limits reset
+in UTC and are shared across all locations. The introductory Pro allowance applies
+to registered accounts.
 
 All registered Personal workspaces and Free organizations use Pro CBT run limits through March 31, 2027, New York time. The normal Free limits take effect at **12:00 a.m. ET on April 1, 2027**. Organizations with active paid subscriptions continue to use their plan limits. The introductory offer applies to CBT run allowances, with billing unchanged.
 
