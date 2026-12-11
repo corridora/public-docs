@@ -120,7 +120,7 @@ ${canonical ? `<link rel="canonical" href="${escapeHtml(canonical)}">` : ''}
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><div class="header-inner">
 <a class="brand" href="https://corridora.ai" aria-label="Corridora home"><img src="${base}/assets/wordmark.svg" alt="Corridora" width="356" height="64"></a>
-<nav class="header-nav" aria-label="Main navigation"><a href="${base}/"${home ? ' aria-current="page"' : ''}>Docs</a><a href="https://github.com/corridora/public-docs">GitHub ${arrow}</a></nav>
+<nav class="header-nav" aria-label="Main navigation"><a href="${base}/"${home ? ' aria-current="page"' : ''}>Docs</a><a href="https://corridora.ai/cbt">CBT</a><a href="https://freebin.org">Freebin</a><a href="https://corridora.ai">Corridora</a><a href="https://github.com/corridora/public-docs">GitHub ${arrow}</a></nav>
 <button class="search-trigger" type="button" data-search-open hidden><span aria-hidden="true">⌕</span> Search docs <kbd>/</kbd></button>
 </div></header>
 ${home ? `<main id="main" class="home-main">${body}</main>` : `<div class="docs-layout">

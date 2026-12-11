@@ -34,7 +34,7 @@ saved results. An empty queue shows **No pending tests**.
 1. Select **Run Test**.
 2. On **Select location**, review the available browsers. Choose **Configure test**. You can run anonymously or sign in for your account allowance.
 3. Enter the URL and select a browser. Give the test a name if you want. When signed in, select **Make test public** beneath the URL to let anyone with the report link view the published result. The box starts unchecked.
-4. Expand **Advanced settings** to open the **# runs**, **Throttling**, **Requests**, **Browser**, **Scripting**, and **Bulk testing** tabs. Leave it collapsed to use the defaults.
+4. Expand **Advanced settings** to open the **General**, **Throttling**, **Requests**, **Browser**, **Scripting**, and **Bulk testing** tabs. Leave it collapsed to use the defaults. Scripting is disabled with **Undergoing internal testing**; Bulk testing is disabled with **In development**. [Settings by tab](run-configuration.md#advanced-settings)
 5. If testing anonymously, complete the security check. Select **Run test** and follow its progress. Use **Cancel run** for a single run or **Cancel unfinished runs** for a group.
 
 Each test runs on the agent at the selected location. When a managed run produces a capture, the agent sends it to Corridora. A failed or cancelled run can still produce a partial capture. The agent keeps its raw files while Corridora verifies the upload and retries automatically if publication is unavailable. It deletes those files after verification.
@@ -45,9 +45,9 @@ The run form offers the browsers configured and verified at that location. Cross
 
 ### Repeat a test or measure a journey
 
-In **Advanced settings → # runs**, set **Number of runs** from 1 to 10 and **Timeout** from 1 to 120 seconds. The defaults are one run and 30 seconds. Each run starts with a fresh browser context and can produce its own report. Turn on **Include a repeat view** to replay the same journey in that run’s warm browser context. Both views open the test URL at the start of the journey.
+In **Advanced settings → General**, set **Number of runs** from 1 to 10 and **Timeout** from 1 to 120 seconds. The defaults are one run and 30 seconds. Each run starts with a fresh browser context and can produce its own report. Turn on **Repeat view** in **Extra** to replay the same journey in that run’s warm browser context. Both views open the test URL at the start of the journey.
 
-In **Advanced settings → Scripting**, add up to 10 actions after the starting URL. Each action takes a value of up to 512 characters. **Navigate** opens a path starting with `/` on the test URL’s origin, or a public HTTP(S) URL on its standard port. **Click** activates the element matched by a CSS selector on the current page. **Wait for an element** waits for a matching element to become visible. The same steps run in order for each view.
+The **Advanced settings → Scripting** tab is currently disabled with **Undergoing internal testing**. The following describes the supported journey configuration for API requests and the editor when available. A journey can contain up to 10 actions after the starting URL. Each action takes a value of up to 512 characters. **Navigate** opens a path starting with `/` on the test URL’s origin, or a public HTTP(S) URL on its standard port. **Click** activates the element matched by a CSS selector on the current page. **Wait for an element** waits for a matching element to become visible. The same steps run in order for each view.
 
 Use the guided controls or enter the steps in **Script text**. Put one command on each line. Blank lines are allowed.
 
@@ -63,11 +63,14 @@ Both editors share the same steps and limits. If an edit in **Script text** is i
 
 Open **Advanced settings → Throttling**. Where custom capture settings are available, override either viewport dimension in whole pixels from 1 to 8,192. Each explicit dimension takes precedence over the selected emulated device and browser default.
 
-For a Chromium-based browser, **CPU slowdown (emulated)** accepts a factor from `1×` to `100×`. The default `1×` uses normal CPU speed. The location manages network shaping and memory limits.
+For a Chromium-based browser, **CPU slowdown** accepts a factor from `1×` to `100×`. The default `1×` uses normal CPU speed. The location manages network shaping and memory limits.
 
 ### Add a Lighthouse audit
 
-Select **Run Lighthouse audit** beneath the URL.
+**Run Lighthouse audit** appears in **Extra** beneath the URL and is available
+when the selected location supports audits. If it is unavailable, choose another
+location. Audits require a starting page without authentication, emulated device
+profiles, custom browser flags, or request modifications.
 CBT audits the starting URL in a separate Chromium browser using Lighthouse's
 desktop preset and simulated throttling. The native capture keeps its selected
 browser and settings. The audit covers the unauthenticated starting page; it does
@@ -82,9 +85,11 @@ JSON is retained as restricted evidence for system administrators.
 
 ### Run a batch of URLs
 
-Select the location and configure the starting URL normally. In **Advanced
-settings → # runs**, enter one extra URL per line in **Additional URLs for bulk
-testing**. Every URL uses the selected browser, location, repetitions, script,
+The **Advanced settings → Bulk testing** tab is currently disabled with **In
+development**. API clients can submit [batches of URLs](#run-a-test-with-the-api).
+When the tab is available, select the location and configure the starting URL,
+then enter one extra URL per line in **Additional URLs for bulk testing**.
+Every URL uses the selected browser, location, repetitions, script,
 viewport, and public/private choice. The batch can contain **20 total runs**
 including repetitions. The run-charge panel totals all URLs, repeat views,
 scripted navigations, and optional Lighthouse audits before submission.
@@ -112,20 +117,21 @@ browser and network (IPv6 addresses share a `/64` allowance). These limits reset
 in UTC and are shared across all locations. The introductory Pro allowance applies
 to registered accounts.
 
-All registered Personal workspaces and Free organizations use Pro CBT run limits through March 31, 2027, New York time. The normal Free limits take effect at **12:00 a.m. ET on April 1, 2027**. Organizations with active paid subscriptions continue to use their plan limits. The introductory offer applies to CBT run allowances, with billing unchanged.
+All registered Personal workspaces and Free organizations use Pro CBT run limits through March 31, 2027, New York time. The normal Registered limits take effect at **12:00 a.m. ET on April 1, 2027**. Organizations with active paid subscriptions continue to use their plan limits. The introductory offer applies to CBT run allowances, with billing unchanged.
 
-| Plan | Per day | Per month | Result retention |
+| Plan | Daily run units | Monthly run units | Result retention |
 | --- | ---: | ---: | --- |
-| Free account | 10 | 50 | 60 days |
+| Free (anonymous) | 5 | 25 | 3 days |
+| Registered | 25 | 100 | 60 days |
 | Pro | 100 | 1,000 | 13 months |
 | Business | 500 | 5,000 | 13 months |
 | Enterprise | Contact us | Contact us | Contact us |
 
-Retention is the commitment for saved results and their artifacts. Paid retention uses calendar months. The introductory Pro run allowance does not change Free retention. Contact us for Enterprise allocations and retention.
+Retention covers saved results and their artifacts. Paid retention uses calendar months. The introductory Pro run allowance does not change retention: anonymous Free results are retained for 3 days and Registered results for 60 days. Contact us for Enterprise allocations and retention. See [CBT plans](https://corridora.ai/cbt/plans) for the current allowances and retention.
 
 The UI and API share the allowance for the Personal or organization workspace you use to run the test. Corridora reserves one unit for each first view, each repeat view, and each explicit **Navigate** step in every view when it accepts the request. Click and wait steps use no additional units. The reservation covers failed or cancelled runs and steps skipped during execution. For example, three runs with repeat view and one **Navigate** step use 12 units, six for the views and six for the scripted navigation. Daily and monthly usage resets at the start of the UTC day and calendar month.
 
-The form shows the breakdown in **Run charge** before you submit the test. An optional Lighthouse audit adds one unit per submitted configuration. For bulk tests, sum the charge for every configuration. Carbon calculation consumes no extra units.
+The form shows the breakdown in **Run charge** before you submit the test. Repeating a saved test reserves units for the new request. An optional Lighthouse audit adds one unit per submitted configuration. For bulk tests, sum the charge for every configuration. Carbon calculation consumes no extra units.
 
 ## View your saved results
 
