@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,6 +27,14 @@ function siteConfig() {
 
 async function renderSite(config) {
   const files = new Map();
+  const assets = {};
+  for (const extension of ['css', 'js']) {
+    const source = await readFile(joined(`site/src/site.${extension}`));
+    const digest = createHash('sha256').update(source).digest('hex').slice(0, 16);
+    assets[extension] = `site.${digest}.${extension}`;
+    files.set(assets[extension], source);
+  }
+  config = { ...config, assets };
   const catalogs = [];
   for (const product of products) {
     const content = await readProduct(root, product);
@@ -33,16 +42,20 @@ async function renderSite(config) {
     catalogs.push(content);
   }
   files.set('index.html', renderLanding(catalogs, config));
-  files.set('site.css', await readFile(joined('site/src/site.css')));
-  files.set('site.js', await readFile(joined('site/src/site.js')));
-  async function assets(directory = '') {
+  async function copyAssets(directory = '') {
     for (const entry of await readdir(joined(`site/assets/${directory}`), { withFileTypes: true })) {
       const path = directory ? `${directory}/${entry.name}` : entry.name;
-      if (entry.isDirectory()) await assets(path);
+      if (entry.isDirectory()) await copyAssets(path);
       else files.set(`assets/${path}`, await readFile(joined(`site/assets/${path}`)));
     }
   }
-  await assets();
+  await copyAssets();
+  // Hosts supporting _headers can retain bundles indefinitely. GitHub Pages
+  // sets its own TTLs; content-addressed URLs are safe with either policy.
+  files.set('_headers', [
+    `${config.base}/*`, '  Cache-Control: public, max-age=60, s-maxage=300', '',
+    ...Object.values(assets).flatMap(path => [`${config.base}/${path}`, '  ! Cache-Control', '  Cache-Control: public, max-age=31536000, immutable', '']),
+  ].join('\n'));
   files.set('LICENSE.txt', await readFile(joined('LICENSE')));
   files.set('.nojekyll', '');
   return files;

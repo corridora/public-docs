@@ -100,7 +100,7 @@ const productOrder = ['corridora', 'cbt', 'freebin', 'design-system'];
 const arrow = '<span aria-hidden="true">↗</span>';
 const statusNote = (info) => info?.status ? `<p class="product-status">${escapeHtml(info.status)}</p>` : '';
 
-export function pageShell({ title, body, base, canonical = '', sidebar = '', toc = '', product = '', kind = 'docs', description = '', home = false }) {
+export function pageShell({ title, body, base, assets = { css: 'site.css', js: 'site.js' }, canonical = '', sidebar = '', toc = '', product = '', kind = 'docs', description = '', home = false }) {
   const info = productInfo[product];
   const productLinks = productOrder.map((key) => `<a href="${base}/docs/${key}/"${key === product ? ' aria-current="true"' : ''}>${productInfo[key].name}</a>`).join('');
   return `<!doctype html>
@@ -112,8 +112,8 @@ export function pageShell({ title, body, base, canonical = '', sidebar = '', toc
 <meta name="description" content="${escapeHtml(description || `Guides and reference for ${info?.name || 'Corridora products'}.`)}">
 <meta name="theme-color" content="#14273f">
 <link rel="icon" href="${base}/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="${base}/site.css">
-<script src="${base}/site.js" defer></script>
+<link rel="stylesheet" href="${base}/${assets.css}">
+<script src="${base}/${assets.js}" defer></script>
 ${canonical ? `<link rel="canonical" href="${escapeHtml(canonical)}">` : ''}
 </head>
 <body data-base="${base}">
@@ -134,13 +134,13 @@ ${home ? `<main id="main" class="home-main">${body}</main>` : `<div class="docs-
 `;
 }
 
-export function renderLanding(catalogs, { base, origin }) {
+export function renderLanding(catalogs, { base, origin, assets }) {
   const cards = productOrder.map((product) => {
     const info = productInfo[product];
     const count = [...catalogs.find((content) => content.product === product).docs.keys()].filter((path) => path.endsWith('.md') && !path.endsWith('/SKILL.md')).length;
     return `<a class="product-card" href="${base}/docs/${product}/"><div class="card-top"><span class="product-icon product-icon-${product}" aria-hidden="true">${info.favicon ? `<img src="${base}/assets/${info.favicon}" alt="" width="38" height="38">` : info.icon}</span><span class="card-label">${info.label}</span>${arrow}</div><h3>${info.name}</h3>${statusNote(info)}<p>${info.description}</p><span class="card-bottom">Explore documentation <span class="guide-count">${count} ${count === 1 ? 'guide' : 'guides'}</span></span></a>`;
   }).join('');
-  return pageShell({ title: 'Corridora Documentation', base, canonical: origin ? `${origin}${base}/` : '', home: true,
+  return pageShell({ title: 'Corridora Documentation', base, assets, canonical: origin ? `${origin}${base}/` : '', home: true,
     description: 'Guides, integration examples, and API reference for Corridora, Cross Browser Test, Freebin, and the Corridora Design System.',
     body: `<section class="hero"><div class="hero-inner"><p class="eyebrow"><span></span> Corridora documentation</p><h1>From your first signal<br>to the <span>full picture.</span></h1><p class="hero-description">Guides, examples, and reference for connecting your stack,<br class="desktop-break"> understanding performance, and debugging what matters.</p><div class="hero-actions"><a class="button button-signal" href="${base}/docs/corridora/start/quick-start/">Get started <span aria-hidden="true">→</span></a></div><div class="hero-art" aria-hidden="true"><img src="${base}/assets/favicon.svg" alt="" width="330" height="300"></div></div></section>
 <section class="home-section" id="products"><div class="section-heading"><div><p class="eyebrow">Pick your product</p><h2>One stack. Four ways in.</h2></div></div><div class="product-grid">${cards}</div></section>
@@ -181,7 +181,7 @@ function tableOfContents(html) {
 const xmlText = (text) => escapeHtml(text);
 const urlset = (routes, origin) => `<?xml version="1.0" encoding="utf-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map((route) => `<url><loc>${xmlText(origin + route)}</loc></url>`).join('')}</urlset>\n`;
 
-export function renderProduct(content, { base, origin }) {
+export function renderProduct(content, { base, origin, assets }) {
   const { product, nav, docs, blog, posts } = content;
   const files = new Map();
   const docsHome = productUrl(base, 'docs', product);
@@ -190,7 +190,7 @@ export function renderProduct(content, { base, origin }) {
   const sitemap = [docsHome, blogHome];
   const writePage = (path, route, title, body) => {
     const kind = path.startsWith('blog/') ? 'blog' : 'docs';
-    files.set(path, pageShell({ title, body, base, canonical: origin ? origin + route : '', product, kind,
+    files.set(path, pageShell({ title, body, base, assets, canonical: origin ? origin + route : '', product, kind,
       sidebar: guideNavigation(content, base, route, kind), toc: tableOfContents(body) }));
   };
   const doctype = (path) => `${sourceSlug(path) ? `${sourceSlug(path)}/` : ''}index.html`;

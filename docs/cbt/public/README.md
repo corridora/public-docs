@@ -32,7 +32,7 @@ CBT pages and APIs use `cbt` in their paths. Previous `telescope` paths are remo
 
 `GET /web/api/v1/cbt/locations` lists configured location slugs and their run access policies without an API key.
 
-Send a valid `X-CORRIDORA-API-KEY` owned by your account or an organization you’re authorized to use. The same workspace allowance applies to its UI and API runs. Use the `testId` returned when a run is scheduled to check progress or cancel it. [Run limits and introductory Pro allowance](../README.md#run-limits)
+Send a valid `X-CORRIDORA-API-KEY` owned by your account or an organization you’re authorized to use. The same workspace allowance applies to its UI and API runs. Use the `testId` returned when a run is scheduled to check progress or cancel it. [Run limits and introductory Pro allowance](../README.md#test-step-limits)
 
 - `POST /web/api/v1/cbt/runs` schedules one or more runs. Send test options as JSON, or send `testId` and `runType` headers to repeat a retained test you own.
 - `GET /web/api/v1/cbt/runs/<testId>` reads the run’s status.
