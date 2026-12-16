@@ -5,7 +5,7 @@ Cross Browser Test (CBT) lets you choose a location, configure a browser test, a
 ## Configure and run
 
 Open [Cross Browser Test](https://app.corridora.ai/cbt), select an available
-location, and configure the test. You can run anonymously after a security check, or sign in for your account allowance. Anonymous tests have 5 daily and 25 monthly run units, limited by browser and network across locations. The test runs from the selected location with your configured options.
+location, and configure the test. You can run anonymously after a security check, or sign in for your account allowance. Anonymous tests have 5 daily and 25 monthly test steps, limited by browser and network across locations. The test runs from the selected location with your configured options.
 
 Use the [run configuration guide](run-configuration.md) for browser settings, request customization, and test variables.
 
