@@ -20,11 +20,6 @@ function requiredText(value, label) {
   if (typeof value !== 'string' || !value.trim()) throw new Error(`Missing ${label}`);
 }
 
-function validDate(value) {
-  return typeof value === 'string' && !Number.isNaN(Date.parse(value))
-    && new Date(value).toISOString() === value;
-}
-
 async function readTree(directory) {
   const files = new Map();
   async function visit(relative) {
@@ -50,44 +45,13 @@ async function readTree(directory) {
 
 export async function readProduct(root, product) {
   if (!products.includes(product)) throw new Error(`Unknown product: ${product}`);
-  for (const section of ['docs', 'blog']) {
-    if (!(await lstat(join(root, section))).isDirectory()) throw new Error(`Invalid content section: ${section}`);
-  }
-  const [docs, blog] = await Promise.all(['docs', 'blog'].map((section) => readTree(join(root, section, product))));
+  const docs = await readTree(join(root, 'docs', product));
   const nav = json(docs, 'navigation.json');
   if (nav.product !== product || nav.home !== 'README.md' || !docs.has(nav.home)) {
     throw new Error(`Invalid navigation for ${product}`);
   }
   requiredText(nav.title, `title for ${product}`);
 
-  const publication = json(blog, 'manifest.json');
-  if (publication.product !== product || !Array.isArray(publication.posts)) {
-    throw new Error(`Invalid blog manifest for ${product}`);
-  }
-  const slugs = new Set();
-  const approvedPosts = new Set();
-  for (const post of publication.posts) {
-    for (const field of ['slug', 'title', 'summary', 'author', 'path']) requiredText(post[field], field);
-    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(post.slug) || slugs.has(post.slug)
-        || post.path !== `${post.slug}.md` || !blog.has(post.path)
-        || post.author.includes('@') || !validDate(post.publishedAt)
-        || Date.parse(post.publishedAt) > Date.now()
-        || (post.updatedAt != null && (!validDate(post.updatedAt)
-          || Date.parse(post.updatedAt) < Date.parse(post.publishedAt)
-          || Date.parse(post.updatedAt) > Date.now()))) {
-      throw new Error(`Invalid publication entry for ${product}/${post.slug}`);
-    }
-    slugs.add(post.slug);
-    approvedPosts.add(post.path);
-  }
-  for (const path of blog.keys()) {
-    if (path !== 'manifest.json' && !approvedPosts.has(path) && !path.startsWith('assets/')) {
-      throw new Error(`Unapproved blog source ${product}/${path}`);
-    }
-    if (path.startsWith('assets/') && !/\.(?:svg|png|jpe?g|webp|avif|gif|ico)$/i.test(path)) {
-      throw new Error(`Unapproved blog asset type ${product}/${path}`);
-    }
-  }
   const docsRoutes = new Set();
   for (const path of docs.keys()) {
     if (!path.endsWith('.md')) continue;
@@ -102,7 +66,7 @@ export async function readProduct(root, product) {
       throw new Error(`Invalid download list for ${product}`);
     }
   }
-  return { product, nav, docs, blog, posts: publication.posts };
+  return { product, nav, docs };
 }
 
 export async function createOutput(root, files) {
@@ -116,9 +80,7 @@ export async function createOutput(root, files) {
 
 export async function exportProduct(content, revision, output, license) {
   const files = new Map();
-  for (const section of ['docs', 'blog']) {
-    for (const [path, data] of content[section]) files.set(`${section}/${path}`, data);
-  }
+  for (const [path, data] of content.docs) files.set(`docs/${path}`, data);
   if (files.has('docs/LICENSE.txt')) throw new Error('docs/LICENSE.txt is reserved for the Corridora license');
   files.set('docs/LICENSE.txt', license);
   const manifest = {

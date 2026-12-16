@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
+import { exportProduct, products, readProduct } from './content.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const origin = 'https://docs.corridora.ai';
@@ -37,6 +38,7 @@ for (const base of ['', '/public-docs']) {
       }
       await visit();
       assert.ok(html.size > 80, 'all product pages were rendered');
+      assert.ok(![...files].some(path => /^(blog|blog-files)\//.test(path)), 'blog content is no longer published by the documentation site');
       const home = html.get('index.html');
       const bundles = {};
       await t.test('content-hashed bundles, cache headers, and server-rendered pages', async () => {
@@ -57,9 +59,14 @@ for (const base of ['', '/public-docs']) {
           assert.ok(source.includes('<article class="prose">') || path === 'index.html', `${path}: content renders without JavaScript`);
         }
       });
+      assert.ok(home.includes('href="https://corridora.ai/blog"'), 'blog links use the EmDash site');
       assert.ok(home.includes(`rel="canonical" href="${origin}${base}/"`));
       for (const [path, source] of html) {
-        assert.ok(source.includes(`src="${base}/${bundles.js}"`), `${path}: shared search script`);
+        const product = path.match(/^docs\/([^/]+)\//)?.[1];
+        if (product) {
+          assert.ok(source.includes(`href="https://corridora.ai/blog?tag=${product}"`),
+            `${path}: blog link selects its product tag`);
+        }
         const pageUrl = `${origin}${base}/${path}`;
         const tags = [...source.matchAll(/<(?:a|link|img|script)\b[^>]*>/g)].map(([tag]) => tag).join('\n');
         for (const [, attribute] of tags.matchAll(/(?:href|src)="([^"]+)"/g)) {
@@ -92,3 +99,24 @@ for (const base of ['', '/public-docs']) {
     }
   });
 }
+
+
+test('product exports contain documentation and licensing without blog content', async () => {
+  const temporary = await mkdtemp(join(tmpdir(), 'corridora-docs-export-test-'));
+  try {
+    const license = await readFile(join(root, 'LICENSE'));
+    for (const product of products) {
+      const content = await readProduct(root, product);
+      const output = join(temporary, product);
+      await exportProduct(content, 'a'.repeat(40), output, license);
+      const manifest = JSON.parse(await readFile(join(output, 'manifest.json'), 'utf8'));
+      assert.equal(manifest.product, product);
+      assert.ok(manifest.files.length > 1);
+      assert.ok(manifest.files.every(file => file.path.startsWith('docs/')));
+      assert.ok(manifest.files.some(file => file.path === 'docs/LICENSE.txt'));
+      assert.deepEqual((await readdir(output)).sort(), ['docs', 'manifest.json']);
+    }
+  } finally {
+    await rm(temporary, { recursive: true, force: true });
+  }
+});
