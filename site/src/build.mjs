@@ -65,7 +65,7 @@ const joined = (path) => resolve(root, path);
 if (command === 'export') {
   const [product, output] = process.argv.slice(3);
   if (!products.includes(product) || !output) throw new Error('Usage: npm run export -- <product> <new-output-directory>');
-  if (git(['status', '--short', '--untracked-files=all', '--', 'LICENSE', `docs/${product}`, `blog/${product}`])) {
+  if (git(['status', '--short', '--untracked-files=all', '--', 'LICENSE', `docs/${product}`])) {
     throw new Error('Commit the selected product sources before creating a revision-pinned export');
   }
   const content = await readProduct(root, product);
