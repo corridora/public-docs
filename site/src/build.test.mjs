@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -11,7 +12,7 @@ const origin = 'https://docs.corridora.ai';
 
 // Exercise the actual publication artifact, including every catalog and its assets.
 for (const base of ['', '/public-docs']) {
-  test(`published links resolve with ${base || 'custom-domain root'}`, async () => {
+  test(`published links resolve with ${base || 'custom-domain root'}`, async t => {
     const temporary = await mkdtemp(join(tmpdir(), 'corridora-docs-test-'));
     const output = join(temporary, 'site');
     try {
@@ -37,9 +38,28 @@ for (const base of ['', '/public-docs']) {
       await visit();
       assert.ok(html.size > 80, 'all product pages were rendered');
       const home = html.get('index.html');
+      const bundles = {};
+      await t.test('content-hashed bundles, cache headers, and server-rendered pages', async () => {
+        for (const extension of ['js', 'css']) {
+          const source = await readFile(join(root, `site/src/site.${extension}`));
+          const digest = createHash('sha256').update(source).digest('hex').slice(0, 16);
+          bundles[extension] = `site.${digest}.${extension}`;
+          assert.deepEqual(await readFile(join(output, bundles[extension])), source);
+        }
+        const headers = await readFile(join(output, '_headers'), 'utf8');
+        assert.ok(headers.includes('Cache-Control: public, max-age=60, s-maxage=300'));
+        for (const bundle of Object.values(bundles)) {
+          assert.ok(headers.includes(`${base}/${bundle}\n  ! Cache-Control\n  Cache-Control: public, max-age=31536000, immutable`));
+        }
+        for (const [path, source] of html) {
+          assert.ok(source.includes(`src="${base}/${bundles.js}" defer`), `${path}: shared deferred search script`);
+          assert.ok(source.includes(`href="${base}/${bundles.css}"`), `${path}: shared stylesheet`);
+          assert.ok(source.includes('<article class="prose">') || path === 'index.html', `${path}: content renders without JavaScript`);
+        }
+      });
       assert.ok(home.includes(`rel="canonical" href="${origin}${base}/"`));
       for (const [path, source] of html) {
-        assert.ok(source.includes(`src="${base}/site.js"`), `${path}: shared search script`);
+        assert.ok(source.includes(`src="${base}/${bundles.js}"`), `${path}: shared search script`);
         const pageUrl = `${origin}${base}/${path}`;
         const tags = [...source.matchAll(/<(?:a|link|img|script)\b[^>]*>/g)].map(([tag]) => tag).join('\n');
         for (const [, attribute] of tags.matchAll(/(?:href|src)="([^"]+)"/g)) {
@@ -63,7 +83,7 @@ for (const base of ['', '/public-docs']) {
           assert.ok(files.has(`${page.url.slice(base.length + 1)}index.html`));
         }
       }
-      const css = await readFile(join(output, 'site.css'), 'utf8');
+      const css = await readFile(join(output, bundles.css), 'utf8');
       for (const [, asset] of css.matchAll(/url\('([^']+)'\)/g)) {
         assert.ok(files.has(asset.replace(/^\.\//, '')), `missing CSS asset: ${asset}`);
       }
