@@ -14,7 +14,7 @@ Try hosted browser tests anonymously, or create and verify a Corridora account f
 New tests run at the available locations listed in CBT. Use the browser workflow
 or the [managed API](#run-a-test-with-the-api) to schedule a test.
 
-**Run Test** supports anonymous testing after a security check: 5 run units per
+**Run Test** supports anonymous testing after a security check: 5 test steps per
 UTC day and 25 per UTC calendar month. Both this browser and its network share
 those limits across locations; people on the same network may share an allowance.
 Keep your browser cookies and the progress/report URL to reopen private anonymous
@@ -71,11 +71,12 @@ For a Chromium-based browser, **CPU slowdown** accepts a factor from `1×` to `1
 when the selected location supports audits. If it is unavailable, choose another
 location. Audits require a starting page without authentication, emulated device
 profiles, custom browser flags, or request modifications.
-CBT audits the starting URL in a separate Chromium browser using Lighthouse's
-desktop preset and simulated throttling. The native capture keeps its selected
-browser and settings. The audit covers the unauthenticated starting page; it does
-not replay your script or repeat view. It adds **one run unit per submitted test
-configuration**, regardless of that configuration's repetitions.
+Choose **First step only** or **Every step** in **Lighthouse steps**. CBT audits
+the selected navigation URLs in a separate Chromium browser using Lighthouse's
+desktop preset and simulated throttling. Every audit adds one test step, per
+repetition and URL. The native capture keeps its selected browser and settings;
+these separate audits visit each unauthenticated URL without replaying its script
+state or warmed cache.
 
 After upload, open **Insights** to see performance, accessibility, best-practices,
 and SEO scores, plus selected actionable findings. A failed or unavailable audit
@@ -91,7 +92,7 @@ When the tab is available, select the location and configure the starting URL,
 then enter one extra URL per line in **Additional URLs for bulk testing**.
 Every URL uses the selected browser, location, repetitions, script,
 viewport, and public/private choice. The batch can contain **20 total runs**
-including repetitions. The run-charge panel totals all URLs, repeat views,
+including repetitions. The test step breakdown totals all URLs, repeat views,
 scripted navigations, and optional Lighthouse audits before submission.
 
 CBT accepts and reserves the entire batch together. If validation, capacity, or
@@ -110,16 +111,16 @@ show **unavailable**. The estimate models captured transfers and their observed
 cache behavior; it does not measure the agent's electricity consumption. Scripted
 aggregate captures have no headline carbon estimate because views may overlap.
 
-## Run limits
+## Test step limits
 
-Anonymous browser tests have 5 daily and 25 monthly run units, limited by both
+Anonymous browser tests have 5 daily and 25 monthly test steps, limited by both
 browser and network (IPv6 addresses share a `/64` allowance). These limits reset
 in UTC and are shared across all locations. The introductory Pro allowance applies
 to registered accounts.
 
-All registered Personal workspaces and Free organizations use Pro CBT run limits through March 31, 2027, New York time. The normal Registered limits take effect at **12:00 a.m. ET on April 1, 2027**. Organizations with active paid subscriptions continue to use their plan limits. The introductory offer applies to CBT run allowances, with billing unchanged.
+All registered Personal workspaces and Free organizations use Pro CBT step limits through March 31, 2027, New York time. The normal Registered limits take effect at **12:00 a.m. ET on April 1, 2027**. Organizations with active paid subscriptions continue to use their plan limits. The introductory offer applies to CBT step allowances, with billing unchanged.
 
-| Plan | Daily run units | Monthly run units | Result retention |
+| Plan | Daily test steps | Monthly test steps | Result retention |
 | --- | ---: | ---: | --- |
 | Free (anonymous) | 5 | 25 | 3 days |
 | Registered | 25 | 100 | 60 days |
@@ -127,11 +128,13 @@ All registered Personal workspaces and Free organizations use Pro CBT run limits
 | Business | 500 | 5,000 | 13 months |
 | Enterprise | Contact us | Contact us | Contact us |
 
-Retention covers saved results and their artifacts. Paid retention uses calendar months. The introductory Pro run allowance does not change retention: anonymous Free results are retained for 3 days and Registered results for 60 days. Contact us for Enterprise allocations and retention. See [CBT plans](https://corridora.ai/cbt/plans) for the current allowances and retention.
+Retention covers saved results and their artifacts. Paid retention uses calendar months. The introductory Pro step allowance does not change retention: anonymous Free results are retained for 3 days and Registered results for 60 days. Contact us for Enterprise allocations and retention. See [CBT plans](https://corridora.ai/cbt/plans) for the current allowances and retention.
 
-The UI and API share the allowance for the Personal or organization workspace you use to run the test. Corridora reserves one unit for each first view, each repeat view, and each explicit **Navigate** step in every view when it accepts the request. Click and wait steps use no additional units. The reservation covers failed or cancelled runs and steps skipped during execution. For example, three runs with repeat view and one **Navigate** step use 12 units, six for the views and six for the scripted navigation. Daily and monthly usage resets at the start of the UTC day and calendar month.
+The UI and API share the step allowance for the Personal or organization workspace you choose. Each first view and repeat view counts as one test step. With scripting enabled, every soft or hard navigation counts as a step, including navigations caused by clicks. Clicks and waits without navigation add no steps. An authentication request also counts as one step per repetition, whether captured or not.
 
-The form shows the breakdown in **Run charge** before you submit the test. Repeating a saved test reserves units for the new request. An optional Lighthouse audit adds one unit per submitted configuration. For bulk tests, sum the charge for every configuration. Carbon calculation consumes no extra units.
+Lighthouse adds one test step per audit. Set `lighthouse: true` and choose `lighthouseMode: "first-step"` (the default) for one audit per repetition and URL, or `"per-step"` to audit every navigation step, including repeat views. For example, three repetitions with repeat view and one explicit navigation use 12 browser steps; Lighthouse adds three steps on first-step mode or 12 on per-step mode, for totals of 15 or 24. Bulk testing multiplies the configuration's step count by the number of URLs.
+
+The **Test step breakdown** shows the configured deduction before submission. Configured steps are reserved when accepted, including steps that later fail or are skipped. Additional navigations discovered during scripting are deducted once when the capture is verified, against the original admission day and month. These additional steps can exceed the remaining allowance; new tests then wait for a reset. Repeating a saved test deducts steps for the new request. Carbon calculation adds no steps.
 
 ## View your saved results
 
@@ -214,7 +217,7 @@ curl --fail-with-body -X POST \
 
 Set `CORRIDORA_API_KEY` in your shell or CI secret store. Select an active managed location using its slug. Submit a public URL on its standard HTTP or HTTPS port and an optional name of up to 120 characters. To choose a browser, add `browser` with an ID available at that location. Omitting the field uses the location’s default browser. Timeout is in milliseconds and defaults to `30000`.
 
-The optional JSON fields `runCount`, `repeatView`, `scriptSteps`, and `publicResult` default to `1`, `false`, `[]`, and `false`. Use an integer from `1` to `10` for `runCount` and a boolean for `repeatView`. Use `type` and `url` for a `navigate` step. Use `type` and `selector` for a `click` or `wait` step. Scripted navigation and extra views count toward the same [run allowance](#run-limits) as the hosted form. Set `publicResult` to `true` to make each eligible published report viewable by URL. [Report sharing](#share-a-public-result)
+The optional JSON fields `runCount`, `repeatView`, `scriptSteps`, and `publicResult` default to `1`, `false`, `[]`, and `false`. Use an integer from `1` to `10` for `runCount` and a boolean for `repeatView`. Use `type` and `url` for a `navigate` step. Use `type` and `selector` for a `click` or `wait` step. Scripted navigation and extra views count toward the same [step allowance](#run-limits) as the hosted form. Set `publicResult` to `true` to make each eligible published report viewable by URL. [Report sharing](#share-a-public-result)
 
 Where custom capture settings are available, pass either or both `width` and `height` as integers from `1` to `8192` in pixels. Omit both to use the default viewport. The optional numeric `cpuThrottle` ranges from `1` to `100` and defaults to `1`. A factor above `1` requires a Chromium-based browser. [Viewport and CPU slowdown](#set-viewport-and-cpu-slowdown)
 
@@ -249,7 +252,7 @@ curl --fail-with-body -X POST \
   https://api.corridora.ai/web/api/v1/cbt/runs
 ```
 
-Both `runType: retry` and `runType: new-run` reuse the saved execution options, including repeat view, script steps, custom viewport, and CPU slowdown. Use the original group `testId` to repeat the full group. The new reports are private. To share a new report, submit explicit JSON options with `publicResult: true`. The saved options must pass current validation. Each accepted request reserves its own run units and returns `202` with a fresh `testId`. Use the fresh ID to track or cancel the new work. When using saved options, an invalid header or a missing partner header returns `400`. JSON submissions with test options do not require these headers.
+Both `runType: retry` and `runType: new-run` reuse the saved execution options, including repeat view, script steps, custom viewport, and CPU slowdown. Use the original group `testId` to repeat the full group. The new reports are private. To share a new report, submit explicit JSON options with `publicResult: true`. The saved options must pass current validation. Each accepted request reserves its own test steps and returns `202` with a fresh `testId`. Use the fresh ID to track or cancel the new work. When using saved options, an invalid header or a missing partner header returns `400`. JSON submissions with test options do not require these headers.
 
 A missing or inaccessible source returns `404`. Finished runs that produced no capture become eligible for queue cleanup after 48 hours. Pending uploads remain available for retry, and verified run receipts remain available for 30 days. A group stays available until every run in it is eligible for cleanup. You can send the JSON options again to start a new run after the source is gone.
 
@@ -261,7 +264,7 @@ See [public CBT routes](public/README.md).
 Send `POST /web/api/v1/cbt/batches` with `X-CORRIDORA-API-KEY` and JSON
 containing `tests`, an array of ordinary run configurations. Include an optional
 UUID `requestId` on the batch for safe retries. Each configuration can set
-`lighthouse`, `runCount`, `repeatView`, and `scriptSteps`. The total physical runs
+`lighthouse`, `lighthouseMode`, `runCount`, `repeatView`, and `scriptSteps`. The total physical runs
 cannot exceed 20. The response includes `batchId`, `testIds`, per-run `runs`, and
 `acceptedCharge`. Read or cancel the batch at `/batches/<batchId>` or
 `/batches/<batchId>/cancel`. Individual test IDs continue to work with the normal

@@ -8,11 +8,11 @@ Only installed browsers and device profiles can run at a managed location.
 
 The **Extra** group beneath the URL contains **Run Lighthouse audit**, **Repeat
 view**, and **Make test public**. Lighthouse is available when the selected
-location supports audits and uses one additional run unit per configuration.
-Repeat view replays the test with a warm browser cache. Public sharing
+location supports audits. Choose **First step only** or **Every step** under **Lighthouse steps**. Each audit deducts one additional test step, per repetition and URL.
+Repeat view replays the test with a warm browser cache and counts as another step. Public sharing
 starts unchecked and requires sign-in. Anonymous tests require a security check and
-have 5 daily and 25 monthly run units, limited by browser and network across
-locations. Review the run charge and daily/monthly balances before submitting.
+have 5 daily and 25 monthly test steps, limited by browser and network across
+locations. Review the test step breakdown and daily/monthly balances before submitting.
 
 ## Advanced settings
 
@@ -145,7 +145,7 @@ with `%name%`. Names are case-sensitive and cannot replace reserved built-ins.
 Mark confidential values **Secret value** to mask their inputs. `%%` escapes a
 literal percent sign. Missing variables and prohibited expanded targets are
 rejected before a run is accepted. Substitution cannot introduce another command.
-Variable binding adds no run units.
+Variable binding adds no test steps.
 
 #### Custom metrics
 
@@ -169,7 +169,7 @@ JSON per metric. A parent watchdog gives each metric up to two seconds. Values
 can be numbers, booleans, strings or bounded JSON. Zero, false and null remain
 distinct from unavailable, error and timeout. Non-finite values, cycles and
 oversized output are errors. Custom page metrics require JavaScript. Step scope
-requires a journey or repeat view. Collection adds no run units.
+requires a journey or repeat view. Collection adds no test steps.
 
 Private `custom-metrics.json` artifacts retain scope, repetition/view, definition
 hash/revision, typed values and failures. Authorized scalar summaries are indexed
@@ -202,8 +202,9 @@ public-sharing consent. Unsupported agents reject new settings before charging
 quota. Upload destinations remain fixed to Corridora.
 
 Lighthouse runs separately with its desktop audit configuration. It requires an
-unauthenticated starting page without request modifications. It adds one run unit
-per submitted test configuration, alongside the existing view/navigation charge.
+unauthenticated starting page without request modifications. Each audit adds one test step. Choose the first step or every navigation with
+`lighthouseMode: "first-step"` or `"per-step"`; the choice applies to every
+repetition and URL.
 
 [Run and results guide](README.md) · [Public API routes](public/README.md)
 
@@ -212,3 +213,22 @@ telemetry permissions are required in the result's organization. Personal result
 without a verified organization association show an unavailable state; selecting
 an unrelated organization never grants access. Trace data is excluded from
 public reports and stays under its own telemetry retention policy.
+
+## Test step deductions
+
+A first view is one step. A repeat view is another step. With scripting enabled,
+each soft or hard navigation is a step, including navigation triggered by clicks;
+a click or wait without navigation adds no step. Authentication requests count
+once per repetition. Lighthouse adds one step per audit on the first step or on
+every navigation step, according to `lighthouseMode` (`first-step` or `per-step`).
+
+Bulk testing applies the same configuration to each URL: configured steps × URL
+count. Repetitions and repeat views apply to every URL. For two repetitions with
+repeat view, a plain test uses four steps per URL; Lighthouse on the first step
+makes six, and Lighthouse on every step makes eight. Three bulk URLs therefore
+use 12, 18, or 24 steps respectively.
+
+The configured deduction is reserved before queueing. Additional navigations
+observed during scripting are deducted once when the capture is verified, even
+when publication is retried. They can exhaust the allowance and block subsequent
+tests until the next reset.
