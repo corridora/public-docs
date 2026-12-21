@@ -1,6 +1,6 @@
 # Corridora public documentation
 
-Published documentation is organized by product. Each product owns its guides, examples, and downloads. Blog articles are managed in the separate [EmDash blog](https://corridora.ai/blog).
+Published documentation is organized by product. Each product owns its guides, examples, and downloads. Blog articles are managed in the separate EmDash site.
 
 - [Corridora](docs/corridora/README.md)
 - [Cross Browser Test](docs/cbt/README.md)
@@ -18,7 +18,7 @@ npm test
 npm run build
 ```
 
-The static site is written to `dist/`. `PUBLIC_DOCS_BASE_PATH` controls a project path such as `/public-docs`. `PUBLIC_DOCS_ORIGIN` controls the HTTPS host for canonical links and sitemaps. Use the actual hosting values for deployment. The site has docs under `/docs/<product>/` and raw guide/example downloads under `/docs-files/<product>/`. The root page links to each product. Each product has a scoped search index and sitemap. Blog links point to the separate EmDash site.
+The static site is written to `dist/`. `PUBLIC_DOCS_BASE_PATH` controls a project path such as `/public-docs`. `PUBLIC_DOCS_ORIGIN` controls the HTTPS host for canonical links and sitemaps. Use the actual hosting values for deployment. The site has docs under `/docs/<product>/` and raw guide/example downloads under `/docs-files/<product>/`. The root page links to each product. Each product has a scoped search index and sitemap.
 
 All page content and navigation render to HTML during the build. JavaScript adds search and menu behavior. Shared CSS and deferred JavaScript use content-hashed filenames for safe caching across releases. The generated `_headers` requests one-minute browser and five-minute shared caching for pages, and one-year immutable caching for those versioned bundles on compatible hosts. GitHub Pages supplies its own cache headers.
 
@@ -72,7 +72,7 @@ Corridora-owned documentation, examples, and site tooling are available under th
 
 ## Provenance
 
-Public guide sources came from the existing Corridora documentation repository. The former `hello` article was migrated to [EmDash](https://corridora.ai/blog/posts/hello) with its original slug, author, and publication date; this repository no longer stores or publishes blog content. The Freebin and Corridora notices and CBT third-party notice remain in their respective product directories. Corridora integration examples retain their canonical upstream source information.
+Public guide sources came from the existing Corridora documentation repository. The former `hello` article was migrated to EmDash with its original slug, author, and publication date; this repository no longer stores or publishes blog content. The Freebin and Corridora notices and CBT third-party notice remain in their respective product directories. Corridora integration examples retain their canonical upstream source information.
 
 Refresh the registered Corridora integration examples by passing a reviewed local integrations checkout to `npm run sync:integrations -- <checkout> --write`. Omit `--write` to check for differences. Review the resulting changes, run the catalog checks, and commit the refreshed guides and downloads together.
 
