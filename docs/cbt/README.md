@@ -7,6 +7,12 @@ Copyright attributions and license acknowledgements are available in [3rd Party 
 The [test workflow](architecture.md) explains configuration, execution locations,
 saved results, and report access.
 
+Playwright gives Telescope and CBT a common way to automate real browser engines,
+isolate test sessions, follow application journeys and collect visual and network
+evidence. Read [why Telescope and CBT use Playwright](architecture.md#why-telescope-and-cbt-use-playwright)
+for the practical benefits and how browser support and emulated devices affect
+your tests.
+
 Start at the CBT landing page. The public route guide lists the landing aliases, location selector, and reference pages. [Open CBT](https://app.corridora.ai/cbt) · [Public Cross Browser Test (CBT) routes](public/README.md)
 
 Try hosted browser tests anonymously, or create and verify a Corridora account for account-owned results and higher allowances. To explore an illustrative report, open the shared read-only demo and select **Try demo**. [Create an account](https://app.corridora.ai/signup?product=cbt) · [Try the CBT demo](https://app.corridora.ai/cbt/demo)
