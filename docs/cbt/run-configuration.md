@@ -232,3 +232,118 @@ The configured deduction is reserved before queueing. Additional navigations
 observed during scripting are deducted once when the capture is verified, even
 when publication is retried. They can exhaust the allowance and block subsequent
 tests until the next reset.
+
+## GitHub Actions
+
+The CBT GitHub Action checks out your repository, installs Node.js and npm
+dependencies, builds and starts your application, installs the requested browsers,
+and runs Telescope against its URL. Reports are uploaded through
+`https://ingest.corridora.ai/v1/cbt/captures` and appear in your organization's
+private [CBT results](https://corridora.ai/cbt/results).
+
+This runs on your GitHub runner. It is a separate capture-ingestion workflow
+from scheduling a test at a Corridora-managed location. CI captures use
+organization history and retention capacity without scheduling or consuming
+managed browser execution steps. Compare reports with matching runner, browser
+version and test settings.
+
+### Store credentials and settings
+
+In GitHub, open **Settings → Secrets and variables → Actions**. Use a repository,
+environment or GitHub organization **secret** for `CORRIDORA_INGEST_KEY`. Supply
+an active **backend ingest key** from the intended Corridora organization, the
+same credential used in `X-CORRIDORA-KEY`. RUM-purpose keys and the query/API
+keys used to schedule managed tests are not accepted by this endpoint.
+
+Use GitHub **variables** for non-secret configuration:
+
+| Variable | Default or purpose |
+| --- | --- |
+| `CORRIDORA_ORGANIZATION_ID` | Recommended organization UUID. Uploads fail if it differs from the organization owning the key. |
+| `CBT_URL` | `http://127.0.0.1:3000` |
+| `CBT_START_COMMAND` | `npm start`; configure your app to listen at `CBT_URL`. |
+| `CBT_BUILD_COMMAND` | `npm run build --if-present` |
+| `CBT_WORKING_DIRECTORY` | `.`; set a package directory for a monorepo. |
+| `CBT_BROWSERS` | `chrome`; a comma-separated list overrides it. |
+
+An ingest key authorizes uploads to its own organization. The organization ID
+is a consistency check; it cannot assign a report to a different organization.
+Reading a private report still requires a signed-in account with access to that
+organization. [GitHub Actions secrets](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets)
+
+### Add the workflow
+
+[Download the example workflow](examples/github-actions.yml) and save it as
+`.github/workflows/cbt.yml` in your application repository. Replace `@main` with
+a reviewed full commit SHA when adopting it in production.
+
+```yaml
+name: Browser performance
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cbt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: corridora/app.cross-browser-test@main
+        id: cbt
+        with:
+          ingest-key: ${{ secrets.CORRIDORA_INGEST_KEY }}
+          organization-id: ${{ vars.CORRIDORA_ORGANIZATION_ID }}
+          url: ${{ vars.CBT_URL || 'http://127.0.0.1:3000' }}
+          start-command: ${{ vars.CBT_START_COMMAND || 'npm start' }}
+          browsers: ${{ vars.CBT_BROWSERS || 'chrome' }}
+```
+
+The action includes checkout and defaults to Node.js 24. Use an Ubuntu runner;
+the default Chrome installation requires x64. Application dependency installation
+defaults to `npm ci`, so commit the npm lockfile. `working-directory`,
+`install-command`, `build-command` and `start-command` adapt the workflow to your
+repository. Set `start-server: 'false'` to capture an existing deployment. Empty
+install/build commands skip those steps.
+
+Secret-bearing workflows should execute trusted code. The example runs on
+pushes to `main` and manual dispatch. Do not use `pull_request_target` to run an
+untrusted pull request with the ingest secret. GitHub does not normally provide
+these secrets to fork pull requests.
+
+### Browsers, capture options and outputs
+
+The default installs **only the latest stable Chrome**, forcing installation of
+the current stable channel. `browsers` also accepts `chrome-beta`, `chromium`,
+`edge`, `firefox`, and `webkit` (alias `safari`). Other browser binaries match the
+action's locked Playwright version. Linux WebKit is an engine test, not Safari
+running on a physical iPhone. Selected browsers run sequentially and produce
+separate reports. A pinned action revision does not freeze the Chrome stable
+channel; check recorded versions when comparing captures.
+
+`wait-timeout` defaults to 120 seconds for application readiness.
+`test-timeout` defaults to 30,000 ms and `frame-rate` to 1 FPS (range 1–10).
+`include-playwright-report: 'true'` enables an optional native Playwright trace;
+it is off by default and follows existing diagnostic artifact permissions.
+
+After verified publication, the GitHub job summary links each report and the
+organization results list. Reports retain the workflow-reported repository and
+commit to identify the captured build; these labels are not a source-code attestation. Links include `workspace=<organization-id>` to select
+the intended organization after sign-in. The action outputs `result-url` for the
+first verified report, `results-url` for the list, `reports` as a JSON array of
+receipts, and `report-path` for the runner-local ZIPs and receipts. Reports start
+private; a workflow does not publish them publicly.
+
+Failed captures upload available intact partial reports while leaving the job
+failed. Temporary upload failures retry the same archive, which reuses its
+verified report instead of creating a duplicate. Failed uploads fail the action
+and preserve local report files for the rest of the job. The upload step receives
+the ingest credential after application commands and browser capture finish.
+
+Uploads accept native Telescope ZIPs up to 32 MiB compressed, 96 MiB expanded,
+and 2,000 entries. Organization and eligible per-key ingest body limits may be
+lower. Reduce capture duration or frame rate, or review authorized key/plan
+settings, if an upload returns 413. The server verifies the manifest, artifact
+sizes and checksums before acknowledging a report. It never uses archive fields
+to select an organization or fetch target URLs.
