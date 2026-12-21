@@ -78,3 +78,25 @@ if (menu) {
   syncMenu();
   mobile.addEventListener('change', syncMenu);
 }
+
+// Keep both desktop and mobile contents aligned with the section being read.
+const headings = [...document.querySelectorAll('.prose h2[id], .prose h3[id]')];
+const contentsLinks = [...document.querySelectorAll('.page-toc a, .mobile-toc a')];
+if (headings.length && contentsLinks.length) {
+  let scheduled = false;
+  function syncContents() {
+    const current = headings.findLast(heading => heading.getBoundingClientRect().top <= 130) || headings[0];
+    for (const link of contentsLinks) {
+      if (decodeURIComponent(link.hash.slice(1)) === current.id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+    scheduled = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!scheduled) {
+      scheduled = true;
+      window.requestAnimationFrame(syncContents);
+    }
+  }, { passive: true });
+  syncContents();
+}

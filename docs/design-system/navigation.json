@@ -1,5 +1,11 @@
 {
   "product": "design-system",
   "title": "Corridora Design System",
-  "home": "README.md"
+  "home": "README.md",
+  "items": [
+    {
+      "label": "Overview",
+      "path": "README.md"
+    }
+  ]
 }

@@ -1,5 +1,43 @@
 {
   "product": "cbt",
   "title": "Cross Browser Test (CBT)",
-  "home": "README.md"
+  "home": "README.md",
+  "items": [
+    {
+      "label": "Overview",
+      "path": "README.md"
+    },
+    {
+      "label": "Get started",
+      "items": [
+        "run-configuration.md",
+        "architecture.md"
+      ]
+    },
+    {
+      "label": "Guides",
+      "items": [
+        "waterfall.md"
+      ]
+    },
+    {
+      "label": "Migration",
+      "items": [
+        "import-webpagetest.md",
+        "migrate-from-webpagetest.md"
+      ]
+    },
+    {
+      "label": "Reference",
+      "items": [
+        "public/README.md"
+      ]
+    },
+    {
+      "label": "Legal",
+      "items": [
+        "3rd-party.md"
+      ]
+    }
+  ]
 }

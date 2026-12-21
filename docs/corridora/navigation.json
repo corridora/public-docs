@@ -1,5 +1,173 @@
 {
   "product": "corridora",
   "title": "Corridora",
-  "home": "README.md"
+  "home": "README.md",
+  "items": [
+    {
+      "label": "Overview",
+      "path": "README.md"
+    },
+    {
+      "label": "Get started",
+      "items": [
+        "start/overview.md",
+        "start/quick-start.md",
+        "start/concepts.md"
+      ]
+    },
+    {
+      "label": "Collect",
+      "items": [
+        "collect/browser-rum.md",
+        "collect/collector.md",
+        {
+          "label": "Instrument your stack",
+          "path": "collect/setup/README.md",
+          "items": [
+            "collect/setup/common.md",
+            {
+              "label": "Backend",
+              "path": "collect/setup/backend/README.md",
+              "items": [
+                {
+                  "label": "Languages",
+                  "path": "collect/setup/backend/languages/README.md",
+                  "items": [
+                    "collect/setup/backend/languages/javascript-typescript.md",
+                    "collect/setup/backend/languages/python.md",
+                    "collect/setup/backend/languages/go.md",
+                    "collect/setup/backend/languages/java.md",
+                    "collect/setup/backend/languages/kotlin.md",
+                    "collect/setup/backend/languages/dotnet.md",
+                    "collect/setup/backend/languages/php.md",
+                    "collect/setup/backend/languages/rust.md",
+                    "collect/setup/backend/languages/cpp.md",
+                    "collect/setup/backend/languages/other-languages.md"
+                  ]
+                },
+                {
+                  "label": "Services",
+                  "path": "collect/setup/backend/services/README.md",
+                  "items": [
+                    "collect/setup/backend/services/postgresql.md",
+                    "collect/setup/backend/services/mongodb.md",
+                    "collect/setup/backend/services/redis.md",
+                    "collect/setup/backend/services/sqlite.md",
+                    "collect/setup/backend/services/sql-server.md",
+                    "collect/setup/backend/services/oracle.md",
+                    "collect/setup/backend/services/clickhouse.md",
+                    "collect/setup/backend/services/kafka.md",
+                    "collect/setup/backend/services/rabbitmq.md",
+                    "collect/setup/backend/services/zeromq.md",
+                    "collect/setup/backend/services/other-services.md"
+                  ]
+                },
+                {
+                  "label": "Infrastructure",
+                  "path": "collect/setup/backend/infrastructure/README.md",
+                  "items": [
+                    "collect/setup/backend/infrastructure/hosts.md",
+                    "collect/setup/backend/infrastructure/docker.md",
+                    "collect/setup/backend/infrastructure/kubernetes.md",
+                    "collect/setup/backend/infrastructure/aws-ec2.md",
+                    "collect/setup/backend/infrastructure/http-probes.md",
+                    "collect/setup/backend/infrastructure/other-orchestrators.md"
+                  ]
+                },
+                {
+                  "label": "Application monitoring",
+                  "path": "collect/setup/backend/apm/README.md",
+                  "items": [
+                    "collect/setup/backend/apm/propagation.md",
+                    "collect/setup/backend/apm/existing-provider.md"
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Cloud platforms",
+              "path": "collect/setup/clouds/README.md",
+              "items": [
+                {
+                  "label": "AWS",
+                  "path": "collect/setup/clouds/aws.md"
+                },
+                {
+                  "label": "Azure",
+                  "path": "collect/setup/clouds/azure.md"
+                },
+                {
+                  "label": "Google Cloud",
+                  "path": "collect/setup/clouds/google-cloud.md"
+                },
+                {
+                  "label": "Cloudflare",
+                  "path": "collect/setup/clouds/cloudflare.md"
+                },
+                {
+                  "label": "Vercel",
+                  "path": "collect/setup/clouds/vercel.md"
+                },
+                {
+                  "label": "Akamai",
+                  "path": "collect/setup/clouds/akamai.md"
+                },
+                {
+                  "label": "Deployment tools",
+                  "items": [
+                    "collect/setup/clouds/terraform.md",
+                    "collect/setup/clouds/ansible.md"
+                  ]
+                },
+                {
+                  "label": "Examples",
+                  "items": [
+                    "collect/setup/clouds/examples/node-api/README.md"
+                  ]
+                }
+              ]
+            },
+            "collect/setup/verification.md"
+          ]
+        },
+        "collect/events.md",
+        "collect/data-privacy.md"
+      ]
+    },
+    {
+      "label": "AI-assisted setup",
+      "path": "ai/README.md",
+      "items": [
+        "ai/instrumentation.md",
+        "ai/node-express.md",
+        "ai/python-fastapi.md"
+      ]
+    },
+    {
+      "label": "Integration examples",
+      "path": "integrations/README.md",
+      "items": [
+        "integrations/python-fastapi/README.md",
+        "integrations/wordpress-php-apache/README.md"
+      ]
+    },
+    {
+      "label": "Reference",
+      "items": [
+        "reference/ingest.md"
+      ]
+    },
+    {
+      "label": "Troubleshooting",
+      "items": [
+        "troubleshoot/missing-data.md"
+      ]
+    },
+    {
+      "label": "Legal",
+      "items": [
+        "3rd-party/corridora.md"
+      ]
+    }
+  ]
 }
