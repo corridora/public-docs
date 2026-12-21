@@ -193,17 +193,29 @@ Open a baseline report and a report captured after the change. Use runs with the
 
 ## Managed agents
 
-CBT runs new tests only on Corridora-managed agents. Select an available location
-in the UI or send its slug in an API request. Corridora operators provision and
+Tests scheduled through the CBT UI or managed API run on Corridora-managed
+agents. Select an available location in the UI or send its slug in an API request. Corridora operators provision and
 maintain the location's browsers, controller and upload credentials. A Corridora
 API key schedules managed work; it does not register an agent or authorize
 native capture uploads from another host.
 
 You do not need to install an agent to use the hosted CBT service.
 The underlying [Telescope CLI and library](https://github.com/corridora/telescope/tree/main/packages/telescope)
-can run independently; that does not connect them to the managed CBT service.
+can run independently. The [GitHub Action](run-configuration.md#github-actions)
+adds a separate, authenticated CI capture upload using an organization backend
+ingest key; it does not enroll the GitHub runner as a managed location.
 [Importing existing WebPageTest results](import-webpagetest.md) is a separate,
 authenticated data-import workflow.
+
+## Test a repository in GitHub Actions
+
+Use the [CBT GitHub Action](run-configuration.md#github-actions) to check out,
+install, build and test an application on an Ubuntu GitHub runner. It defaults
+to the latest stable Chrome and uploads native reports through
+`ingest.corridora.ai` into the organization owning your backend ingest key.
+Keep the key in GitHub Actions **Secrets** and non-secret settings in
+**Variables**. Reports appear in the organization's private
+[CBT results](https://corridora.ai/cbt/results).
 
 ## Run a test with the API
 

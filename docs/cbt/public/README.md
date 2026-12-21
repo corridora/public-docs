@@ -67,3 +67,18 @@ actions. Use the current workspace and a write-capable API key for mutations:
 These authenticated routes are publicly reachable API endpoints, not anonymous
 access. Use `X-CORRIDORA-TENANT-ID` for an organization workspace. See
 [run configuration](../run-configuration.md) for fields and private custom metrics.
+
+## CI capture ingestion
+
+`POST https://ingest.corridora.ai/v1/cbt/captures` accepts a native Telescope ZIP
+as `application/zip`. Authenticate with an active organization backend ingest key
+in `X-CORRIDORA-KEY` (or `Authorization: Bearer <key>`). An optional
+`X-CORRIDORA-TENANT-ID` must match that key's organization. Query/API and RUM-purpose
+keys do not authorize this endpoint. It accepts uploads without granting report
+read access or managed-agent privileges.
+
+A successful response has `verified: true`, `testId`, `organizationId`,
+`resultUrl` and `resultsUrl`. Follow the returned workspace link while signed in
+to an account authorized for that organization. Failed publication returns an
+error; retry the identical ZIP to resume safely. See the
+[GitHub Actions setup guide](../run-configuration.md#github-actions).
