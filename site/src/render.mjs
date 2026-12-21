@@ -97,7 +97,7 @@ const productOrder = ['corridora', 'cbt', 'freebin', 'design-system'];
 const arrow = '<span aria-hidden="true">↗</span>';
 const statusNote = (info) => info?.status ? `<p class="product-status">${escapeHtml(info.status)}</p>` : '';
 
-export function pageShell({ title, body, base, assets = { css: 'site.css', js: 'site.js' }, canonical = '', sidebar = '', toc = '', product = '', description = '', home = false }) {
+export function pageShell({ title, body, base, assets = { css: 'site.css', js: 'site.js' }, canonical = '', sidebar = '', toc = '', mobileToc = '', breadcrumbs = '', pagination = '', product = '', description = '', home = false }) {
   const info = productInfo[product];
   const productLinks = productOrder.map((key) => `<a href="${base}/docs/${key}/"${key === product ? ' aria-current="true"' : ''}>${productInfo[key].name}</a>`).join('');
   return `<!doctype html>
@@ -122,7 +122,7 @@ ${canonical ? `<link rel="canonical" href="${escapeHtml(canonical)}">` : ''}
 </div></header>
 ${home ? `<main id="main" class="home-main">${body}</main>` : `<div class="docs-layout">
 <aside class="sidebar"><details class="sidebar-menu" open><summary>Documentation menu</summary><div class="sidebar-content"><a class="back-link" href="${base}/">← All documentation</a><p class="nav-label">Products</p><nav class="product-nav" aria-label="Products">${productLinks}</nav>${sidebar}</div></details></aside>
-<main id="main" class="doc-main"><div class="breadcrumbs"><a href="${base}/">Docs</a><span aria-hidden="true">/</span><a href="${base}/docs/${product}/">${escapeHtml(info?.name || title)}</a></div>${statusNote(info)}<article class="prose">${body}</article></main>${toc}
+<main id="main" class="doc-main">${breadcrumbs}${statusNote(info)}${mobileToc}<article class="prose">${body}</article>${pagination}</main>${toc}
 </div>`}
 <footer class="site-footer"><div class="footer-inner"><div><a class="brand" href="https://corridora.ai" aria-label="Corridora home"><img src="${base}/assets/wordmark.svg" alt="Corridora" width="356" height="64"></a><p>Full Stack Open Telemetry</p></div><nav aria-label="Footer"><a href="https://corridora.ai">Corridora ${arrow}</a><a href="https://github.com/corridora/public-docs">Source ${arrow}</a><a href="${base}/LICENSE.txt">License</a></nav></div></footer>
 <dialog class="search-dialog" aria-labelledby="search-title"><div class="search-heading"><h2 id="search-title">Search documentation</h2><button type="button" data-search-close aria-label="Close search">Close <kbd>Esc</kbd></button></div><label class="sr-only" for="docs-search">Search all product guides</label><input id="docs-search" type="search" placeholder="Search guides, APIs, and integrations…" autocomplete="off"><p class="search-status" role="status">Search across all four products.</p><ul class="search-results"></ul></dialog>
@@ -144,35 +144,63 @@ export function renderLanding(catalogs, { base, origin, assets }) {
 <section class="resource-section"><div class="resource-strip home-section"><div><p class="eyebrow">Built in the open</p><h2>Good docs get better together.</h2><p>Browse the source, suggest a correction, or follow product updates.</p></div><div class="resource-links"><a href="https://github.com/corridora/public-docs">View on GitHub ${arrow}</a><a href="https://corridora.ai/blog">Read the Corridora blog ${arrow}</a></div></div></section>` });
 }
 
-function guideNavigation(content, base, current) {
-  const info = productInfo[content.product];
-  const groups = new Map();
-  const rootLinks = [];
-  for (const [path, data] of content.docs) {
-    if (!path.endsWith('.md') || path.endsWith('/SKILL.md')) continue;
-    const slug = sourceSlug(path);
-    const route = productUrl(base, content.product, slug);
-    const link = `<a href="${route}"${current === route ? ' aria-current="page"' : ''}>${escapeHtml(slug ? pageTitle(data.toString('utf8'), path) : 'Overview')}</a>`;
-    if (!slug || !slug.includes('/')) rootLinks.push({ slug, link });
-    else {
-      const group = slug.split('/')[0];
-      if (!groups.has(group)) groups.set(group, []);
-      groups.get(group).push({ route, link });
-    }
+function navigationTree(content, base) {
+  function visit(items, ancestors = []) {
+    return items.map(item => {
+      const config = typeof item === 'string' ? { path: item } : item;
+      const node = {
+        label: config.label || pageTitle(content.docs.get(config.path).toString('utf8'), config.path),
+        route: config.path ? productUrl(base, content.product, sourceSlug(config.path)) : '',
+        ancestors,
+      };
+      node.items = config.items ? visit(config.items, [...ancestors, node]) : [];
+      return node;
+    });
   }
-  const labels = { start: 'Get started', collect: 'Collect', ai: 'AI-assisted setup', integrations: 'Integrations', reference: 'Reference', troubleshoot: 'Troubleshooting', examples: 'Examples', public: 'Public routes', '3rd-party': 'Third-party notices' };
-  const rootOrder = ['', 'quickstart', 'authentication', 'capture', 'configuration', 'replay', 'cli', 'mcp', 'api', 'architecture', 'run-configuration', 'limits', '3rd-party'];
-  const groupOrder = Object.keys(labels);
-  const rank = (order, key) => order.includes(key) ? order.indexOf(key) : order.length;
-  rootLinks.sort((left, right) => rank(rootOrder, left.slug) - rank(rootOrder, right.slug));
-  const orderedGroups = [...groups].sort(([left], [right]) => rank(groupOrder, left) - rank(groupOrder, right));
-  return `<div class="nav-section"><p class="nav-label">${escapeHtml(info.name)}</p><nav class="guide-nav" aria-label="${escapeHtml(info.name)} guides">${rootLinks.map(({ link }) => link).join('')}${orderedGroups.map(([key, links]) => `<details${links.some((link) => link.route === current) ? ' open' : ''}><summary>${escapeHtml(labels[key] || key)}</summary><div>${links.map((link) => link.link).join('')}</div></details>`).join('')}<a href="https://corridora.ai/blog?tag=${encodeURIComponent(content.product)}">Blog &amp; updates</a></nav></div>`;
+  return visit(content.nav.items);
 }
 
-function tableOfContents(html) {
+function navigationPages(tree) {
+  return tree.flatMap(node => [...(node.route ? [node] : []), ...navigationPages(node.items)]);
+}
+
+function guideNavigation(content, tree, current) {
+  const info = productInfo[content.product];
+  const link = (node, label = node.label) => `<a href="${node.route}"${current.route === node.route ? ' aria-current="page"' : ''}>${escapeHtml(label)}</a>`;
+  function render(nodes) {
+    return nodes.map(node => {
+      if (!node.items.length) return `<li>${link(node)}</li>`;
+      const active = node === current || current.ancestors.includes(node);
+      return `<li><details${active ? ' open class="active-section"' : ''}><summary>${escapeHtml(node.label)}</summary><ul>${node.route ? `<li>${link(node, 'Overview')}</li>` : ''}${render(node.items)}</ul></details></li>`;
+    }).join('');
+  }
+  return `<div class="nav-section"><p class="nav-label">${escapeHtml(info.name)}</p><nav class="guide-nav" aria-label="${escapeHtml(info.name)} guides"><ul>${render(tree)}</ul><a href="https://corridora.ai/blog?tag=${encodeURIComponent(content.product)}">Blog &amp; updates</a></nav></div>`;
+}
+
+function breadcrumbs(content, base, current) {
+  const home = productUrl(base, content.product);
+  const parts = [
+    { label: 'Docs', route: `${base}/` },
+    { label: productInfo[content.product].name, route: current.route === home ? '' : home },
+    ...(current.route === home ? [] : [...current.ancestors, current].filter(node => node.route !== home)),
+  ];
+  return `<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>${parts.map((node, index) => `<li>${index === parts.length - 1 ? `<span aria-current="page">${escapeHtml(node.label)}</span>` : node.route ? `<a href="${node.route}">${escapeHtml(node.label)}</a>` : `<span>${escapeHtml(node.label)}</span>`}</li>`).join('')}</ol></nav>`;
+}
+
+function pagination(pages, current) {
+  const index = pages.indexOf(current);
+  const previous = pages[index - 1];
+  const next = pages[index + 1];
+  if (!previous && !next) return '';
+  const link = (node, direction, label) => node ? `<a class="page-${direction}" rel="${direction}" href="${node.route}"><span>${label}</span><strong>${escapeHtml(node.label)}</strong></a>` : '';
+  return `<nav class="pagination" aria-label="Guide pages">${link(previous, 'prev', '← Previous')}${link(next, 'next', 'Next →')}</nav>`;
+}
+
+function tableOfContents(html, mobile = false) {
   const headings = [...html.matchAll(/<h([23]) id="([^"]+)">([\s\S]*?)<\/h\1>/g)];
   if (!headings.length) return '';
-  return `<aside class="page-toc"><nav aria-label="On this page"><p class="nav-label">On this page</p>${headings.map(([, depth, id, label]) => `<a class="toc-depth-${depth}" href="#${id}">${sanitizeHtml(label, { allowedTags: [], allowedAttributes: {} })}</a>`).join('')}</nav></aside>`;
+  const links = headings.map(([, depth, id, label]) => `<a class="toc-depth-${depth}" href="#${id}">${sanitizeHtml(label, { allowedTags: [], allowedAttributes: {} })}</a>`).join('');
+  return mobile ? `<details class="mobile-toc"><summary>On this page</summary><nav aria-label="On this page">${links}</nav></details>` : `<aside class="page-toc"><nav aria-label="On this page"><p class="nav-label">On this page</p>${links}</nav></aside>`;
 }
 
 const xmlText = (text) => escapeHtml(text);
@@ -184,9 +212,13 @@ export function renderProduct(content, { base, origin, assets }) {
   const docsHome = productUrl(base, product);
   const search = [];
   const sitemap = [docsHome];
+  const tree = navigationTree(content, base);
+  const pages = navigationPages(tree);
   const writePage = (path, route, title, body) => {
+    const current = pages.find(node => node.route === route);
     files.set(path, pageShell({ title, body, base, assets, canonical: origin ? origin + route : '', product,
-      sidebar: guideNavigation(content, base, route), toc: tableOfContents(body) }));
+      sidebar: guideNavigation(content, tree, current), toc: tableOfContents(body), mobileToc: tableOfContents(body, true),
+      breadcrumbs: breadcrumbs(content, base, current), pagination: pagination(pages, current) }));
   };
   const doctype = (path) => `${sourceSlug(path) ? `${sourceSlug(path)}/` : ''}index.html`;
   for (const [path, data] of docs) {

@@ -470,21 +470,22 @@ kbd {
   max-width: 1440px;
   margin: auto;
   display: grid;
-  grid-template-columns: 245px minmax(0,800px) 200px;
-  gap: 40px;
-  padding: 36px 40px 80px;
+  grid-template-columns: 290px minmax(0,1fr) 190px;
+  gap: 32px;
+  padding: 32px 32px 80px;
   min-height: calc(100vh - 250px);
 }
 
 .sidebar {
+  position: sticky;
+  top: 105px;
+  align-self: start;
   border-right: 1px solid var(--line);
-  padding-right: 24px;
+  padding-right: 16px;
   min-width: 0;
 }
 
 .sidebar-content {
-  position: sticky;
-  top: 105px;
   max-height: calc(100vh - 125px);
   overflow: auto;
   padding: 0 8px 12px 0;
@@ -517,10 +518,10 @@ kbd {
 }
 
 .product-nav a,.guide-nav a {
-  font-size: 12px;
+  font-size: 13px;
   text-decoration: none;
   line-height: 1.5;
-  padding: 7px 10px;
+  padding: 6px 10px;
   border-radius: 4px;
   color: var(--muted);
   display: block;
@@ -540,14 +541,35 @@ kbd {
 
 .guide-nav summary {
   padding: 7px 6px 7px 10px;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.5;
+  font-weight: 600;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
 }
 
-.guide-nav details>div {
-  padding-left: 10px;
+.guide-nav summary:hover {
+  background: var(--surface);
+}
+
+.guide-nav .active-section>summary {
+  color: var(--ink);
+}
+
+.guide-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.guide-nav details>ul {
+  padding-left: 8px;
   border-left: 1px solid var(--line);
-  margin-left: 12px;
+  margin-left: 10px;
+}
+
+.guide-nav li+li {
+  margin-top: 2px;
 }
 
 .nav-section {
@@ -565,12 +587,28 @@ kbd {
 }
 
 .breadcrumbs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
   font-size: 11px;
   color: var(--muted);
   margin: 0 0 28px;
+}
+
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.breadcrumbs li+li:before {
+  content: '/';
+  padding: 0 8px;
+  color: var(--muted);
+}
+
+.breadcrumbs [aria-current] {
+  color: var(--ink);
 }
 
 .breadcrumbs a {
@@ -599,8 +637,8 @@ kbd {
 
 .prose {
   overflow-wrap: anywhere;
-  font-size: 14px;
-  line-height: 1.85;
+  font-size: 16px;
+  line-height: 1.75;
 }
 
 .prose h1 {
@@ -726,6 +764,60 @@ kbd {
   text-decoration: none;
 }
 
+.pagination {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.pagination a {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.pagination a:hover {
+  border-color: var(--blue);
+  background: var(--surface);
+}
+
+.pagination span {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.pagination strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pagination .page-next {
+  grid-column: 2;
+  text-align: right;
+}
+
+.mobile-toc {
+  display: none;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin-bottom: 24px;
+  font-size: 13px;
+}
+
+.mobile-toc summary {
+  padding: 10px 14px;
+  font-weight: 600;
+}
+
+.mobile-toc nav {
+  padding: 0 14px 8px;
+}
+
 .page-toc {
   min-width: 0;
 }
@@ -744,7 +836,7 @@ kbd {
   margin: 0 0 16px;
 }
 
-.page-toc a {
+.page-toc a,.mobile-toc a {
   display: block;
   color: var(--muted);
   text-decoration: none;
@@ -753,11 +845,11 @@ kbd {
   margin: 0 0 12px;
 }
 
-.page-toc .toc-depth-3 {
+.page-toc .toc-depth-3,.mobile-toc .toc-depth-3 {
   padding-left: 10px;
 }
 
-.page-toc a:hover {
+.page-toc a:hover,.page-toc a[aria-current],.mobile-toc a:hover,.mobile-toc a[aria-current] {
   color: var(--blue);
 }
 
@@ -893,11 +985,14 @@ kbd {
 
 @media(max-width:1150px) {
   .docs-layout {
-    grid-template-columns: 220px minmax(0,1fr);
+    grid-template-columns: 270px minmax(0,1fr);
     gap: 30px;
   }
   .page-toc {
     display: none;
+  }
+  .mobile-toc {
+    display: block;
   }
   .hero-art {
     right: 30px;
@@ -1047,6 +1142,7 @@ kbd {
     padding: 0 20px 48px;
   }
   .sidebar {
+    position: static;
     padding: 0;
     border: 0;
     border-bottom: 1px solid var(--line);
@@ -1089,7 +1185,7 @@ kbd {
     font-size: 9px;
   }
   .prose {
-    font-size: 14px;
+    font-size: 15px;
   }
   .prose h1 {
     font-size: 32px;

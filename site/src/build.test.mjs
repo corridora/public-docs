@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
-import { exportProduct, products, readProduct } from './content.mjs';
+import { exportProduct, products, readProduct, validateNavigation } from './content.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const origin = 'https://docs.corridora.ai';
@@ -61,6 +61,36 @@ for (const base of ['', '/public-docs']) {
       });
       assert.ok(home.includes('href="https://corridora.ai/blog"'), 'blog links use the EmDash site');
       assert.ok(home.includes(`rel="canonical" href="${origin}${base}/"`));
+      await t.test('nested guides, breadcrumbs, and reading order', () => {
+        const python = html.get('docs/corridora/collect/setup/backend/languages/python/index.html');
+        const sidebar = python.match(/<aside class="sidebar">([\s\S]*?)<\/aside>/)[1];
+        assert.deepEqual([...sidebar.matchAll(/<details open class="active-section"><summary>([^<]+)<\/summary>/g)].map(match => match[1]),
+          ['Collect', 'Instrument your stack', 'Backend', 'Languages']);
+        assert.ok(sidebar.includes(`<a href="${base}/docs/corridora/collect/setup/backend/languages/python/" aria-current="page">Python</a>`));
+        assert.ok(!sidebar.includes('<details open class="active-section"><summary>Cloud platforms</summary>'));
+        const crumbs = python.match(/<nav class="breadcrumbs"[^>]*>([\s\S]*?)<\/nav>/)[1];
+        assert.ok(crumbs.includes(`<a href="${base}/docs/corridora/collect/setup/backend/">Backend</a>`));
+        assert.ok(crumbs.includes(`<a href="${base}/docs/corridora/collect/setup/backend/languages/">Languages</a>`));
+        assert.ok(crumbs.includes('<span aria-current="page">Python</span>'));
+        assert.ok(python.includes(`rel="prev" href="${base}/docs/corridora/collect/setup/backend/languages/javascript-typescript/"`));
+        assert.ok(python.includes(`rel="next" href="${base}/docs/corridora/collect/setup/backend/languages/go/"`));
+        const terraform = html.get('docs/corridora/collect/setup/clouds/terraform/index.html');
+        assert.ok(terraform.includes('<li><span>Deployment tools</span></li>'), 'categories without landing pages still appear in breadcrumbs');
+        const first = html.get('docs/corridora/index.html');
+        assert.ok(!first.includes('rel="prev"'), 'first guide has no previous link');
+        assert.ok(first.includes(`rel="next" href="${base}/docs/corridora/start/overview/"`));
+        assert.ok(!html.get('docs/corridora/3rd-party/corridora/index.html').includes('rel="next"'), 'last guide has no next link');
+        assert.ok(!html.get('docs/design-system/index.html').includes('class="pagination"'), 'single-page products need no pagination');
+        for (const [path, source] of html) {
+          if (!path.startsWith('docs/')) continue;
+          const nav = source.match(/<nav class="guide-nav"[^>]*>([\s\S]*?)<\/nav>/)[1];
+          assert.equal([...nav.matchAll(/aria-current="page"/g)].length, 1, `${path}: exactly one current guide`);
+          const article = source.match(/<article class="prose">([\s\S]*?)<\/article>/)[1];
+          if (/<h[23] id=/.test(article)) {
+            assert.ok(source.includes('<details class="mobile-toc">'), `${path}: contents available on mobile`);
+          }
+        }
+      });
       for (const [path, source] of html) {
         const product = path.match(/^docs\/([^/]+)\//)?.[1];
         if (product) {
@@ -99,6 +129,22 @@ for (const base of ['', '/public-docs']) {
     }
   });
 }
+
+test('navigation rejects missing, duplicate, and invalid pages or groups', () => {
+  const docs = new Map([['README.md', ''], ['guides/python.md', ''], ['ai/skills/example/SKILL.md', '']]);
+  const valid = { items: ['README.md', { label: 'Languages', items: ['guides/python.md'] }] };
+  assert.doesNotThrow(() => validateNavigation(valid, docs, 'example'));
+  for (const [items, error] of [
+    [['README.md'], /Pages missing/],
+    [['README.md', 'README.md'], /Duplicate navigation page/],
+    [['README.md', '../outside.md'], /Missing navigation page/],
+    [['README.md', 'ai/skills/example/SKILL.md'], /Missing navigation page/],
+    [[{ label: 'Empty', items: [] }], /Invalid navigation items/],
+    [[{ label: 'No target' }], /needs a path or items/],
+    [[{ items: ['README.md'] }], /Missing navigation label/],
+    [[null], /Invalid navigation item/],
+  ]) assert.throws(() => validateNavigation({ items }, docs, 'example'), error);
+});
 
 
 test('product exports contain documentation and licensing without blog content', async () => {

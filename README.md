@@ -38,6 +38,32 @@ Run this from a committed source revision. The export creates `docs/` and `manif
 
 `docs/<product>/navigation.json` identifies the product and guide entry point. Keep downloads and example assets in that product's folder. Cross-product references use published links. Drafts, internal reviews, customer data, and private author metadata belong in the private editing workflow. Use synthetic data in runnable examples. The renderer handles Markdown and escapes inline HTML.
 
+The navigation file's `items` array controls sidebar order and nesting. A string names a Markdown page relative to the product directory. An object supplies a custom `label`, an optional page `path`, and optional nested `items`:
+
+```json
+{
+  "product": "example",
+  "title": "Example",
+  "home": "README.md",
+  "items": [
+    { "label": "Overview", "path": "README.md" },
+    {
+      "label": "Get started",
+      "items": ["quickstart.md"]
+    },
+    {
+      "label": "Guides",
+      "path": "guides/README.md",
+      "items": [
+        { "label": "Languages", "items": ["guides/python.md"] }
+      ]
+    }
+  ]
+}
+```
+
+List every published Markdown page exactly once; downloadable `SKILL.md` files are excluded. The build rejects missing pages, duplicate entries, empty groups, and broken navigation paths. Groups can nest to match the documentation hierarchy. A group with a `path` shows its landing page as an Overview link. The current page's groups open automatically, and breadcrumbs follow the same hierarchy. Previous/next links follow the listed order, visiting each group's landing page before its children. New guide files therefore need a matching navigation entry. On smaller screens, page contents appear in an expandable “On this page” menu above the article.
+
 The Pages workflow builds pull requests targeting `main` with read-only permissions. On a push to `main`, it first verifies through the GitHub API that the exact commit is the merge result of a pull request into this repository's `main` branch. Only then does it build and deploy the validated static artifact. Direct pushes without a matching merged pull request fail this gate; unmerged closed pull requests and manual dispatches do not publish the site. To roll back, open a pull request reverting to the prior source revision.
 
 ## License

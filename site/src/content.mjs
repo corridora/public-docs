@@ -20,6 +20,29 @@ function requiredText(value, label) {
   if (typeof value !== 'string' || !value.trim()) throw new Error(`Missing ${label}`);
 }
 
+export function validateNavigation(nav, docs, product) {
+  const pages = new Set([...docs.keys()].filter(path => path.endsWith('.md') && !path.endsWith('/SKILL.md')));
+  const seen = new Set();
+  function visit(items) {
+    if (!Array.isArray(items) || !items.length) throw new Error(`Invalid navigation items for ${product}`);
+    for (const item of items) {
+      const node = typeof item === 'string' ? { path: item } : item;
+      if (!node || typeof node !== 'object' || Array.isArray(node)) throw new Error(`Invalid navigation item for ${product}`);
+      if (typeof item !== 'string') requiredText(node.label, `navigation label for ${product}`);
+      if (node.path !== undefined) {
+        if (!pages.has(node.path)) throw new Error(`Missing navigation page ${product}/${node.path}`);
+        if (seen.has(node.path)) throw new Error(`Duplicate navigation page ${product}/${node.path}`);
+        seen.add(node.path);
+      }
+      if (node.items !== undefined) visit(node.items);
+      else if (node.path === undefined) throw new Error(`Navigation item needs a path or items for ${product}`);
+    }
+  }
+  visit(nav.items);
+  const missing = [...pages].filter(path => !seen.has(path));
+  if (missing.length) throw new Error(`Pages missing from ${product} navigation: ${missing.join(', ')}`);
+}
+
 async function readTree(directory) {
   const files = new Map();
   async function visit(relative) {
@@ -51,6 +74,7 @@ export async function readProduct(root, product) {
     throw new Error(`Invalid navigation for ${product}`);
   }
   requiredText(nav.title, `title for ${product}`);
+  validateNavigation(nav, docs, product);
 
   const docsRoutes = new Set();
   for (const path of docs.keys()) {
