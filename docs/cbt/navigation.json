@@ -15,6 +15,13 @@
       ]
     },
     {
+      "label": "Features",
+      "items": [
+        "features.md",
+        "reports.md"
+      ]
+    },
+    {
       "label": "Guides",
       "items": [
         "waterfall.md"

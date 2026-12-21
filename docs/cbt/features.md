@@ -1,0 +1,32 @@
+# CBT features
+
+Cross Browser Test (CBT) is built on Telescope by Cloudflare. These implemented
+capabilities link to their usage guides. Availability depends on the deployed
+version, installed location capabilities, captured evidence and your permissions.
+
+- [Real browser testing](architecture.md#why-telescope-and-cbt-use-playwright) — Test Chromium, Firefox, WebKit and supported branded browsers using Playwright.
+- [Managed locations](README.md#run-a-test) — Select an available location, configure a test and follow its progress or cancel unfinished work.
+- [Anonymous testing](public/README.md#open-without-a-personal-account) — Try browser-owned private tests within the anonymous allowance after a security check.
+- [Managed API](README.md#run-a-test-with-the-api) — Schedule tests, read progress and reuse saved settings with an authorized API key.
+- [Repetitions and repeat views](README.md#repeat-a-test-or-measure-a-journey) — Run independent repetitions and compare first visits with a warm browser session.
+- [Emulated devices and throttling](run-configuration.md#throttling) — Configure viewport/device settings and supported Chromium CPU and network profiles.
+- [Request customization](run-configuration.md#requests) — Configure HTTP authentication, headers, cookies, blocking, delays and supported host overrides.
+- [Browser controls](run-configuration.md#browser) — Set JavaScript behavior, user agent and supported Chrome flags or Firefox preferences.
+- [Capture privacy controls](run-configuration.md#general) — Keep bodies off by default and opt into additional capture evidence when needed.
+- [Scripted journeys through the API](run-configuration.md#scripting) — Navigate, click and wait with typed variables; the hosted Scripting tab remains under internal testing.
+- [Custom metrics](run-configuration.md#custom-metrics) — Collect bounded typed page measurements through API configuration and inspect private metric results.
+- [Batch API](run-configuration.md#bulk-testing) — Submit up to 20 total runs atomically; the hosted Bulk testing tab remains in development.
+- [GitHub Actions](run-configuration.md#github-actions) — Capture a repository on a GitHub runner and upload private organization reports, using latest stable Chrome by default.
+- [WebPageTest import](import-webpagetest.md) — Bring supported saved JSON or ZIP captures into private history through the API or operator utility.
+- [Performance measurements](reports.md#performance-measurements) — Inspect recorded navigation, paint, layout-shift, server and user timing evidence.
+- [Interactive waterfall](README.md#inspect-an-individual-request) — Inspect request phases, headers and permitted bodies in expandable rows or movable request panels.
+- [Filmstrip, video and red scrubber](reports.md#filmstrip-and-video) — Play captured media beside a pinned filmstrip above the waterfall and follow the shared time marker.
+- [Resources, bottlenecks and console](reports.md#resources-and-console) — Find large or slow requests, inspect resource breakdowns and filter captured browser messages.
+- [Lighthouse audits](README.md#add-a-lighthouse-audit) — Request separate audits and read performance, accessibility, best-practices and SEO summaries in Insights.
+- [Carbon estimates](README.md#read-the-carbon-estimate) — View a documented emissions model based on complete captured transfer sizes.
+- [Playwright trace reports](reports.md#playwright-report) — Opt into browser-session traces and inspect the embedded Trace Viewer with diagnostic access.
+- [Saved-run comparison](reports.md#compare-saved-runs) — Compare metrics, conditions and timestamped filmstrips from two completed captures.
+- [Associated application traces](reports.md#associated-application-traces) — Inspect explicitly linked Corridora telemetry with independent organization/project authorization.
+- [Private history and sharing](README.md#share-a-public-result) — Keep results private by default and explicitly share approved report content.
+- [Saved-result management](README.md#manage-saved-results) — Change sharing or delete an authorized result with recoverable central cleanup.
+- [Embeddable HAR renderer](waterfall.md) — Use the Corridora Waterfall package, server renderer or CLI in your own tools.
