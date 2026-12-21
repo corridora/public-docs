@@ -141,7 +141,7 @@ export function renderLanding(catalogs, { base, origin, assets }) {
     description: 'Guides, integration examples, and API reference for Corridora, Cross Browser Test, Freebin, and the Corridora Design System.',
     body: `<section class="hero"><div class="hero-inner"><p class="eyebrow"><span></span> Corridora documentation</p><h1>From your first signal<br>to the <span>full picture.</span></h1><p class="hero-description">Guides, examples, and reference for connecting your stack,<br class="desktop-break"> understanding performance, and debugging what matters.</p><div class="hero-actions"><a class="button button-signal" href="${base}/docs/corridora/start/quick-start/">Get started <span aria-hidden="true">→</span></a></div><div class="hero-art" aria-hidden="true"><img src="${base}/assets/favicon.svg" alt="" width="330" height="300"></div></div></section>
 <section class="home-section" id="products"><div class="section-heading"><div><p class="eyebrow">Pick your product</p><h2>One stack. Four ways in.</h2></div></div><div class="product-grid">${cards}</div></section>
-<section class="resource-section"><div class="resource-strip home-section"><div><p class="eyebrow">Built in the open</p><h2>Good docs get better together.</h2><p>Browse the source, suggest a correction, or follow product updates.</p></div><div class="resource-links"><a href="https://github.com/corridora/public-docs">View on GitHub ${arrow}</a><a href="https://corridora.ai/blog">Read the Corridora blog ${arrow}</a></div></div></section>` });
+<section class="resource-section"><div class="resource-strip home-section"><div><p class="eyebrow">Built in the open</p><h2>Good docs get better together.</h2><p>Browse the source or suggest a correction.</p></div><div class="resource-links"><a href="https://github.com/corridora/public-docs">View on GitHub ${arrow}</a></div></div></section>` });
 }
 
 function navigationTree(content, base) {
@@ -174,7 +174,7 @@ function guideNavigation(content, tree, current) {
       return `<li><details${active ? ' open class="active-section"' : ''}><summary>${escapeHtml(node.label)}</summary><ul>${node.route ? `<li>${link(node, 'Overview')}</li>` : ''}${render(node.items)}</ul></details></li>`;
     }).join('');
   }
-  return `<div class="nav-section"><p class="nav-label">${escapeHtml(info.name)}</p><nav class="guide-nav" aria-label="${escapeHtml(info.name)} guides"><ul>${render(tree)}</ul><a href="https://corridora.ai/blog?tag=${encodeURIComponent(content.product)}">Blog &amp; updates</a></nav></div>`;
+  return `<div class="nav-section"><p class="nav-label">${escapeHtml(info.name)}</p><nav class="guide-nav" aria-label="${escapeHtml(info.name)} guides"><ul>${render(tree)}</ul></nav></div>`;
 }
 
 function breadcrumbs(content, base, current) {

@@ -59,7 +59,6 @@ for (const base of ['', '/public-docs']) {
           assert.ok(source.includes('<article class="prose">') || path === 'index.html', `${path}: content renders without JavaScript`);
         }
       });
-      assert.ok(home.includes('href="https://corridora.ai/blog"'), 'blog links use the EmDash site');
       assert.ok(home.includes(`rel="canonical" href="${origin}${base}/"`));
       await t.test('nested guides, breadcrumbs, and reading order', () => {
         const python = html.get('docs/corridora/collect/setup/backend/languages/python/index.html');
@@ -92,11 +91,7 @@ for (const base of ['', '/public-docs']) {
         }
       });
       for (const [path, source] of html) {
-        const product = path.match(/^docs\/([^/]+)\//)?.[1];
-        if (product) {
-          assert.ok(source.includes(`href="https://corridora.ai/blog?tag=${product}"`),
-            `${path}: blog link selects its product tag`);
-        }
+        assert.ok(!source.includes('href="https://corridora.ai/blog'), `${path}: documentation omits blog links`);
         const pageUrl = `${origin}${base}/${path}`;
         const tags = [...source.matchAll(/<(?:a|link|img|script)\b[^>]*>/g)].map(([tag]) => tag).join('\n');
         for (const [, attribute] of tags.matchAll(/(?:href|src)="([^"]+)"/g)) {
