@@ -26,9 +26,15 @@ is disabled with **In development**.
 **Runs** contains **Number of runs**, from 1–10, defaulting to one. Each run
 starts with a fresh browser context and can produce its own report.
 
-**Capture** contains **Capture request bodies**, **Capture response bodies**, and
-**Enable debug logging**. All three start off. Configuration credentials are
-excluded from debug logs.
+**Capture** contains **Capture request bodies**, **Capture response bodies**,
+**Include Playwright report**, and **Enable debug logging**. All start off.
+Configuration credentials are excluded from debug logs.
+
+**Include Playwright report** captures an optional browser-session trace. Its
+tooltip is **Off by default. Capture the default Playwright report**. Open the
+bottom **Playwright report** section of Insights to inspect an available trace
+with diagnostic permission. This uses the Playwright library Trace Viewer,
+separate from a Playwright Test HTML report. [Trace report and access](reports.md#playwright-report)
 
 **Capture request bodies** and **Capture response bodies** are independent
 opt-ins under **General → Capture**. Both are off by default; request payloads and

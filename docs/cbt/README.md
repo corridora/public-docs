@@ -7,6 +7,9 @@ Copyright attributions and license acknowledgements are available in [3rd Party 
 The [test workflow](architecture.md) explains configuration, execution locations,
 saved results, and report access.
 
+Browse [implemented features](features.md) for a short capability list with links
+to the individual guides, or read [how to inspect a report](reports.md).
+
 Playwright gives Telescope and CBT a common way to automate real browser engines,
 isolate test sessions, follow application journeys and collect visual and network
 evidence. Read [why Telescope and CBT use Playwright](architecture.md#why-telescope-and-cbt-use-playwright)
@@ -155,6 +158,7 @@ Public reports can include timing metrics, resource and waterfall details, scree
 ## Explore a report
 
 - **Summary** shows recorded Core Web Vitals and performance metrics, such as Largest Contentful Paint (LCP), Cumulative Layout Shift (CLS), Interaction to Next Paint (INP), First Contentful Paint (FCP), and Time to First Byte (TTFB). The test information and screenshot appear below the metrics when available.
+- **Insights** shows captured Lighthouse summaries, the modeled carbon estimate and the optional Playwright report section, subject to evidence and access.
 - **All Metrics** shows timing details captured by the browser, including navigation, paint, server and user timing, and layout shift events.
 - **Waterfall** displays captured requests in chronological order. Inspect when a request started and how long the recorded phases took.
 - **Filmstrip & Video** shows timestamped frames and plays the recording when one is available. Use the frames to see what changed as the page loaded.
@@ -164,6 +168,9 @@ Public reports can include timing metrics, resource and waterfall details, scree
 - **Configuration** shows the recorded test location and settings.
 
 The available metrics and artifacts depend on what the browser recorded for that test. If a report includes a scripted journey, select a recorded step to inspect its measurements. Reports labeled **Illustrative sample artifacts** show example data.
+
+See the [report guide](reports.md) for pinned filmstrip/video scrubbing,
+measurement availability, saved-run comparisons and trace permissions.
 
 Compare CBT and WebPageTest reports for waterfalls, visual diagnostics, and optional audits. Review the reports and diagnostics currently available for your workflow. [Compare CBT and WebPageTest reports](https://corridora.ai/cbt/features#result-comparison)
 
