@@ -11,4 +11,12 @@ system is MIT licensed; other dependencies retain their respective licenses.
 
 [Read the current 3rd Party Notices](https://github.com/corridora/telescope/blob/main/3rd-party.md)
 
+CrUX field panels attribute the Chrome UX Report. Cloudflare BEACON / RUM Archive
+benchmark adaptations retain [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+attribution, processing descriptions and ShareAlike terms in views and exports.
+The separately maintained central HTTP Archive Wappalyzer worker is GPL-3.0;
+its engine, rules, license and corresponding source accompany covered worker
+distributions. It is not included in the Apache-licensed agent/browser packages.
+See [field and technology insights](field-data-technologies.md) for sources and scope.
+
 Return to the [Cross Browser Test (CBT) documentation](README.md).
