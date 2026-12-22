@@ -9,6 +9,7 @@ version, installed location capabilities, captured evidence and your permissions
 - [Anonymous testing](public/README.md#open-without-a-personal-account) — Try browser-owned private tests within the anonymous allowance after a security check.
 - [Managed API](README.md#run-a-test-with-the-api) — Schedule tests, read progress and reuse saved settings with an authorized API key.
 - [Repetitions and repeat views](README.md#repeat-a-test-or-measure-a-journey) — Run independent repetitions and compare first visits with a warm browser session.
+- [Conservative mobile defaults](run-configuration.md#quick-settings-and-defaults) — Start with a conservative connection and choose lower-powered or flagship emulated Android/iPhone layouts, with explicit performance limits.
 - [Emulated devices and throttling](run-configuration.md#throttling) — Configure viewport/device settings and supported Chromium CPU and network profiles.
 - [Request customization](run-configuration.md#requests) — Configure HTTP authentication, headers, cookies, blocking, delays and supported host overrides.
 - [Browser controls](run-configuration.md#browser) — Set JavaScript behavior, user agent and supported Chrome flags or Firefox preferences.
@@ -21,11 +22,13 @@ version, installed location capabilities, captured evidence and your permissions
 - [Performance measurements](reports.md#performance-measurements) — Inspect recorded navigation, paint, layout-shift, server and user timing evidence.
 - [Interactive waterfall](README.md#inspect-an-individual-request) — Inspect request phases, headers and permitted bodies in expandable rows or movable request panels.
 - [Filmstrip, video and red scrubber](reports.md#filmstrip-and-video) — Play captured media beside a pinned filmstrip above the waterfall and follow the shared time marker.
+- [Visual completeness](reports.md#visual-completeness) — Read measured filmstrip percentages and a versioned RGB Speed Index when the recorded final image settles.
+- [Runtime charts](reports.md#runtime-charts) — Correlate supported page CPU, received bandwidth, main-thread activity and long tasks with the waterfall.
 - [Resources, bottlenecks and console](reports.md#resources-and-console) — Find large or slow requests, inspect resource breakdowns and filter captured browser messages.
 - [Lighthouse audits](README.md#add-a-lighthouse-audit) — Request separate audits and read performance, accessibility, best-practices and SEO summaries in Insights.
 - [Carbon estimates](README.md#read-the-carbon-estimate) — View a documented emissions model based on complete captured transfer sizes.
 - [Playwright trace reports](reports.md#playwright-report) — Opt into browser-session traces and inspect the embedded Trace Viewer with diagnostic access.
-- [Saved-run comparison](reports.md#compare-saved-runs) — Compare metrics, conditions and timestamped filmstrips from two completed captures.
+- [Synchronized saved-run comparison](reports.md#compare-saved-runs) — Play two captures on one elapsed clock with coordinated video, filmstrips and waterfall cursors.
 - [Associated application traces](reports.md#associated-application-traces) — Inspect explicitly linked Corridora telemetry with independent organization/project authorization.
 - [Private history and sharing](README.md#share-a-public-result) — Keep results private by default and explicitly share approved report content.
 - [Saved-result management](README.md#manage-saved-results) — Change sharing or delete an authorized result with recoverable central cleanup.
