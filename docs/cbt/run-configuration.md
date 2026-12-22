@@ -61,9 +61,10 @@ is disabled with **In development**.
 starts with a fresh browser context and can produce its own report.
 
 **Capture** contains **Capture request bodies**, **Capture response bodies**,
-**Visual completeness**, **Runtime charts**, **Include Playwright report**, and
+**Visual completeness**, **Runtime charts**, **Native browser timings**,
+**Browser security checks**, **Include Playwright report**, and
 **Enable debug logging**. Visual completeness and Runtime charts start on for
-new tests at compatible locations; body capture, Playwright reports and debug
+new tests at compatible locations; native timings, security checks, body capture, Playwright reports and debug
 logging start off.
 Configuration credentials are excluded from debug logs.
 
@@ -72,6 +73,13 @@ progress; **Runtime charts** captures supported page diagnostics. API clients us
 `visualMetrics: true` and `browserTelemetry: true`; Telescope CLI users pass
 `--visualMetrics` and `--browserTelemetry`. Old results cannot gain missing evidence.
 [Definitions and limitations](reports.md#visual-completeness)
+
+**Native browser timings** captures supported main-document performance/lifecycle
+evidence and qualified lab summaries. **Browser security checks** performs a
+passive review from observed responses, cookie attributes and CSP events. Both
+start off, require a compatible location and appear in private Insights. API
+clients use `browserTimings: {}` and `securityChecks: true`.
+[Timing definitions](native-timings.md) · [Security scope](security-checks.md)
 
 **Include Playwright report** captures an optional browser-session trace. Its
 tooltip is **Off by default. Capture the default Playwright report**. Open the
@@ -380,6 +388,8 @@ channel; check recorded versions when comparing captures.
 `test-timeout` defaults to 30,000 ms and `frame-rate` to 1 FPS (range 1–10).
 `include-playwright-report: 'true'` enables an optional native Playwright trace;
 it is off by default and follows existing diagnostic artifact permissions.
+`browser-timings: 'true'` and `security-checks: 'true'` independently enable the
+private native timing and passive security artifacts; both default to false.
 
 After verified publication, the GitHub job summary links each report and the
 organization results list. Reports retain the workflow-reported repository and
