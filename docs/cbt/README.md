@@ -43,7 +43,7 @@ saved results. An empty queue shows **No pending tests**.
 1. Select **Run Test**.
 2. On **Select location**, review the available browsers. Choose **Configure test**. You can run anonymously or sign in for your account allowance.
 3. Enter the URL and select a browser. Give the test a name if you want. When signed in, select **Make test public** beneath the URL to let anyone with the report link view the published result. The box starts unchecked.
-4. Expand **Advanced settings** to open the **General**, **Throttling**, **Requests**, **Browser**, **Scripting**, and **Bulk testing** tabs. Leave it collapsed to use the defaults. Scripting is disabled with **Undergoing internal testing**; Bulk testing is disabled with **In development**. [Settings by tab](run-configuration.md#advanced-settings)
+4. Expand **Advanced settings** to open the **General**, **Throttling**, **Requests**, **Browser**, **Scripting**, and **Bulk testing** tabs. Leave it collapsed to use the defaults. Scripting is available on compatible version 8 locations; Bulk testing is disabled with **In development**. [Settings by tab](run-configuration.md#advanced-settings)
 5. If testing anonymously, complete the security check. Select **Run test** and follow its progress. Use **Cancel run** for a single run or **Cancel unfinished runs** for a group.
 
 Each test runs on the agent at the selected location. When a managed run produces a capture, the agent sends it to Corridora. A failed or cancelled run can still produce a partial capture. The agent keeps its raw files while Corridora verifies the upload and retries automatically if publication is unavailable. It deletes those files after verification.
@@ -56,7 +56,7 @@ The run form offers the browsers configured and verified at that location. Cross
 
 In **Advanced settings → General**, set **Number of runs** from 1 to 10 and **Timeout** from 1 to 120 seconds. The defaults are one run and 30 seconds. Each run starts with a fresh browser context and can produce its own report. Turn on **Repeat view** in **Extra** to replay the same journey in that run’s warm browser context. Both views open the test URL at the start of the journey.
 
-The **Advanced settings → Scripting** tab is currently disabled with **Undergoing internal testing**. The following describes the supported journey configuration for API requests and the editor when available. A journey can contain up to 10 actions after the starting URL. Each action takes a value of up to 512 characters. **Navigate** opens a path starting with `/` on the test URL’s origin, or a public HTTP(S) URL on its standard port. **Click** activates the element matched by a CSS selector on the current page. **Wait for an element** waits for a matching element to become visible. The same steps run in order for each view.
+Open **Advanced settings → Scripting** on a version 8 location. Add up to ten actions after the starting URL: navigate, click, wait, fill fields, select options, set checkboxes, and assert visible or exact rendered text. Each selector/value is bounded to 512 characters. Repeat view replays the sequence in the same session. [Scripted journeys](scripted-journeys.md) explains credentials, failure behavior, syntax and accounting.
 
 Use the guided controls or enter the steps in **Script text**. Put one command on each line. Blank lines are allowed.
 

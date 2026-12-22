@@ -14,7 +14,7 @@ version, installed location capabilities, captured evidence and your permissions
 - [Request customization](run-configuration.md#requests) — Configure HTTP authentication, headers, cookies, blocking, delays and supported host overrides.
 - [Browser controls](run-configuration.md#browser) — Set JavaScript behavior, user agent and supported Chrome flags or Firefox preferences.
 - [Capture privacy controls](run-configuration.md#general) — Keep bodies off by default and opt into additional capture evidence when needed.
-- [Scripted journeys through the API](run-configuration.md#scripting) — Navigate, click and wait with typed variables; the hosted Scripting tab remains under internal testing.
+- [Scripted journeys](scripted-journeys.md) — Navigate, fill forms, select options, set checkboxes and assert visible/exact text with synchronized guided/text editors and private parameters.
 - [Custom metrics](run-configuration.md#custom-metrics) — Collect bounded typed page measurements through API configuration and inspect private metric results.
 - [Batch API](run-configuration.md#bulk-testing) — Submit up to 20 total runs atomically; the hosted Bulk testing tab remains in development.
 - [GitHub Actions](run-configuration.md#github-actions) — Capture a repository on a GitHub runner and upload private organization reports, using latest stable Chrome by default.
