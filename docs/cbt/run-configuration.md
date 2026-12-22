@@ -3,7 +3,8 @@
 Choose **Run test**, select an available location, then enter the website
 URL, browser and optional test name. **Chrome** is selected initially and is the
 managed API default. Choose another installed browser explicitly when needed.
-An emulated device does not replace that browser selection.
+The Advanced Emulated device selector preserves your browser choice; Quick settings
+selects a compatible browser for its chosen software layout.
 Only installed browsers and device profiles can run at a managed location.
 
 The **Extra** group beneath the URL contains **Run Lighthouse audit**, **Repeat
@@ -13,6 +14,39 @@ Repeat view replays the test with a warm browser cache and counts as another ste
 starts unchecked and requires sign-in. Anonymous tests require a security check and
 have 5 daily and 25 monthly test steps, limited by browser and network across
 locations. Review the test step breakdown and daily/monthly balances before submitting.
+
+## Quick settings and defaults
+
+**Quick settings** is a collapsible panel above Advanced settings, closed initially.
+A fresh form at a compatible location starts with **Emulated Android · Lower powered**,
+6× host-relative CPU slowdown and **Conservative mobile** networking: **9 Mbps down,
+3 Mbps up, 100 ms RTT**. These are software test conditions, not a physical Galaxy
+A24 benchmark. The summary remains visible when Quick settings is closed.
+
+| Quick select | Layout | CPU and browser |
+| --- | --- | --- |
+| Emulated Android · Lower powered | 360 × 780, DPR 3 | Chromium, 6× host-relative slowdown |
+| Emulated Android · Flagship | 360 × 780, DPR 3 | Chromium, 2× host-relative slowdown |
+| Emulated iPhone · Lower powered · Layout only | 375 × 667, DPR 2 | WebKit; no CPU/network conditioning |
+| Emulated iPhone · Flagship · Layout only | 402 × 681, DPR 3; 402 × 874 screen | WebKit; no CPU/network conditioning |
+
+Android CPU multipliers are **uncalibrated** and depend on the execution host.
+An emulated device does not reproduce a phone's CPU, GPU, memory, thermals, OS
+or radio. iPhone choices test a WebKit layout; they do not run iOS Safari on a
+phone or simulate iPhone performance. Unavailable profiles are disabled.
+
+Android selections preserve your connection choice. **Faster connection** uses
+20/5 Mbps and 40 ms RTT; **Unthrottled** is useful for diagnostics. Selecting an
+iPhone layout explicitly clears unsupported CPU/network settings. **Desktop layout**
+sets 1366 × 768 with normal CPU while preserving the connection. **Use browser defaults**
+clears device, viewport, CPU and connection overrides. Manual changes show **Custom**.
+Preset IDs are versioned; retained captures record their software conditions.
+
+These starting settings apply to new managed UI tests on compatible agents.
+Saved tests keep their settings. Omitted API/library/CLI options retain their
+compatible defaults, including 1 FPS and diagnostics off; they do not silently
+acquire the UI phone preset. For a separate Lighthouse audit, select a compatible
+desktop configuration: the initial audit mode does not accept a custom emulated device.
 
 ## Advanced settings
 
@@ -27,8 +61,17 @@ is disabled with **In development**.
 starts with a fresh browser context and can produce its own report.
 
 **Capture** contains **Capture request bodies**, **Capture response bodies**,
-**Include Playwright report**, and **Enable debug logging**. All start off.
+**Visual completeness**, **Runtime charts**, **Include Playwright report**, and
+**Enable debug logging**. Visual completeness and Runtime charts start on for
+new tests at compatible locations; body capture, Playwright reports and debug
+logging start off.
 Configuration credentials are excluded from debug logs.
+
+**Visual completeness** post-processes captured frames into measured visual
+progress; **Runtime charts** captures supported page diagnostics. API clients use
+`visualMetrics: true` and `browserTelemetry: true`; Telescope CLI users pass
+`--visualMetrics` and `--browserTelemetry`. Old results cannot gain missing evidence.
+[Definitions and limitations](reports.md#visual-completeness)
 
 **Include Playwright report** captures an optional browser-session trace. Its
 tooltip is **Off by default. Capture the default Playwright report**. Open the
@@ -44,13 +87,18 @@ remain available. API clients use `captureRequestBodies: true` and
 `captureResponseBodies: true`. Public reports omit bodies even when a private
 capture includes them.
 
-**Timing** contains **Timeout**, from 1–120 seconds, and **Filmstrip frame rate**,
-from 1–10 FPS. The defaults are 30 seconds and 1 FPS. The frame rate controls
-still images extracted from recorded video: 1 FPS gives one image per second;
-10 FPS gives one every 100 milliseconds. Higher rates create larger results.
-Very long tests or high frame rates can reach capture file/size limits. Reduce
-cadence or duration if a capture exceeds those limits. Failed tests remain in
-run history.
+**Timing** contains **Timeout**, from 1–120 seconds, and **Filmstrip frame rate**.
+Timeout starts at 30 seconds. A fresh managed form uses the smaller of 10 FPS and
+your allowance: anonymous 1 FPS, Free/Personal 4 FPS, Pro 10 FPS, Business 20 FPS,
+and Enterprise's configured allowance (at most 60 FPS; 4 FPS if none is configured).
+A temporary test-step offer does not increase the underlying plan's FPS allowance.
+
+The server enforces this limit before reserving test steps and rejects configurations
+whose estimated filmstrip inventory exceeds 1,800 frames. Reduce FPS, timeout,
+steps or repeat views when asked. Higher FPS and longer captures also use more
+storage and can reach file/size limits. The frame rate controls still images
+extracted from video: 4 FPS gives samples every 250 ms; 10 FPS every 100 ms.
+Changing the displayed cursor cannot create missing frames in older captures.
 
 ### Throttling
 
@@ -58,18 +106,18 @@ run history.
 pixels. Each explicit dimension overrides that device dimension, then the
 browser default.
 
-**Emulation** contains **CPU slowdown**, **Device**, and **Browser Network
-profile**. CPU slowdown ranges from 1–100: 1 is normal speed; 2 is half speed.
-CPU slowdown above 1 and network profiles require Chromium. Network profiles
-are cable, DSL, 4G, 3G, fast/slow 3G, 2G and FiOS; the default is **No
-throttling**. These emulate browser network conditions. Host CPU/RAM budgets
-remain managed by the location.
+**Emulation** contains **CPU slowdown**, **Emulated device**, and **Browser Network
+profile**. CPU slowdown ranges from 1–100: 1 is normal speed; 2 requests a 2×
+host-relative slowdown. Values above 1 and browser network profiles require
+Chromium. The new conservative/faster profiles are distinct from the retained
+cable, DSL, 4G, 3G, fast/slow 3G, 2G and FiOS profiles. Host CPU/RAM budgets remain
+managed by the location.
 
-The Device selector lists installed Playwright profiles and starts at **Browser
-default**. Profiles emulate viewport, pixel ratio, touch and mobile behavior.
-They do not reserve a physical device. Safari uses WebKit on Linux. Firefox
-cannot use mobile emulation. Incompatible settings produce an error; choose a
-compatible browser or change the setting.
+The Emulated device selector lists installed profiles. Profiles configure viewport,
+screen, pixel ratio, touch and mobile behavior; they do not reserve physical devices.
+Independent viewport dimensions mark a preset as customized. Safari uses WebKit on
+Linux at managed locations. Firefox cannot use mobile emulation. Incompatible
+settings produce an error; choose a compatible browser or change the setting.
 
 ### Requests
 

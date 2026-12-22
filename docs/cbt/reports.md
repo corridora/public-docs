@@ -13,9 +13,9 @@ step and view before interpreting measurements. A missing value means there is
 no supported measurement for that selection; it is not a measured zero.
 
 Metric labels do not guarantee every browser collected that metric. In
-particular, native INP, TBT and Speed Index require their respective collectors;
-an imported WebPageTest value retains its source definition. Screenshots and
-filmstrip playback alone do not measure visual completeness.
+particular, native INP and TBT remain unavailable without their collectors.
+The separately labeled RGB Speed Index below uses a different definition from
+WebPageTest or Lighthouse; imported values retain their source definitions.
 
 ## Filmstrip and video
 
@@ -32,9 +32,49 @@ also provides the separate media view.
 Frame rate limits the evidence: a 1 FPS capture provides one frame per second,
 even if you move the cursor more precisely. Unknown media/waterfall alignment is
 shown explicitly; a marker is not guessed from missing timing data. Filmstrip
-frames do not currently include measured visual-completeness percentages.
+frames show percentages only when a measured visual-progress artifact is available.
 
 [Request inspection](README.md#inspect-an-individual-request) · [Capture cadence](run-configuration.md#general)
+
+## Visual completeness
+
+Enable **Visual completeness** before a capture to measure progress from the
+recorded filmstrip. Available percentages appear below each sampled frame; the
+media view also shows completion time and **RGB Speed Index** when supported.
+Missing data stays unavailable, including on older captures.
+
+The versioned `rgb-difference-v1` method downsamples the full recorded viewport to
+32 × 32 RGB pixels, ignores channel differences up to 8, and compares each image
+with the last recorded image relative to the first. The displayed curve retains
+the greatest measured progress so far. RGB Speed Index integrates the remaining
+fraction over actual frame intervals using the preceding sample; completion is
+the first observed sample reaching 99%. It is not interchangeable with WebPageTest's
+or Lighthouse's Speed Index and is kept separate from those headline metrics.
+
+Completion metrics require the last three recorded samples to settle across at
+least 100 ms. Moving final images produce partial evidence; matching initial/final
+images with intervening changes are ambiguous. Animation, video, late changes and
+sampling cadence limit interpretation. The final image is an observed reference,
+not proof that every asset or business task finished. No intermediate frames are
+invented. Timing uncertainty and unavailable navigation/step alignment remain visible.
+
+## Runtime charts
+
+Enable **Runtime charts** before a capture. Supported charts appear with the
+waterfall and share its elapsed cursor; select a chart time to seek the media.
+For journeys, the selected step/view sets the time origin.
+
+- **CPU utilization** measures the captured page's main-thread CPU time as a percentage of elapsed sample time, not whole-browser or host CPU.
+- **Received bandwidth** measures encoded HTTP response-body bytes received by the page target per sample window, in kbit/s; it is not the configured connection speed or complete wire traffic.
+- **Browser main thread** shows wall-clock task busy time per sample window, not every browser process, worker or GPU task.
+- **Long tasks** shows observed main-document tasks lasting at least 50 ms, not a computed TBT or INP score.
+
+Chromium counters are sampled approximately every 250 ms. Portable long-task
+observations depend on browser support; Firefox/WebKit counters remain explicitly
+unsupported. Missing samples, counter resets and query failures create gaps or
+partial states rather than measured zeros. Clock uncertainty is shown; data without
+a verified alignment is retained without drawing a guessed correlation. Optional
+observers and protocol queries add some work to the test; compare like settings.
 
 ## Resources and console
 
@@ -67,14 +107,19 @@ selection is the baseline; **Swap runs** reverses the comparison. Review the
 recorded browser/version, location, viewport and network conditions before
 interpreting differences.
 
-The comparison shows compatible metric changes and advances both filmstrips on
-the same elapsed timeline. Each side holds its latest captured frame until its
-next sample; the displayed frame timestamps preserve sampling differences.
+The comparison shows compatible metric changes and provides shared **Play/Pause**,
+**Reset**, time and playback-speed controls for both videos, filmstrips and
+waterfall cursors. Each side has independent recorded step/view selectors.
+Each side holds its latest captured frame until its next sample; displayed
+frame timestamps preserve sampling differences. A shorter capture is marked
+ended and holds its final frame without stretching its timeline. Missing video
+does not prevent inspecting recorded frames. Switching a capture resets playback.
 Multi-page/repeat-view headline comparisons use the starting page's first view.
 Compatible custom metrics require matching definitions, units and scope.
 
-Comparing saved captures does not launch a controlled A/B experiment. Coordinated
-video playback and dual-waterfall cursors are separate future work.
+Comparing saved captures does not launch a controlled A/B experiment or establish
+statistical significance. Review each side's recorded conditions and emulation
+labels; an unaligned capture does not receive a guessed waterfall cursor.
 
 ## Associated application traces
 
