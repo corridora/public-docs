@@ -28,6 +28,9 @@ version, installed location capabilities, captured evidence and your permissions
 - [Runtime charts](reports.md#runtime-charts) — Correlate supported page CPU, received bandwidth, main-thread activity and long tasks with the waterfall.
 - [Resources, bottlenecks and console](reports.md#resources-and-console) — Find large or slow requests, inspect resource breakdowns and filter captured browser messages.
 - [Lighthouse audits](README.md#add-a-lighthouse-audit) — Request separate audits and read performance, accessibility, best-practices and SEO summaries in Insights.
+- [CrUX field data](field-data-technologies.md#crux-field-data) — View saved origin-level Chrome p75 and histogram data with collection dates and coverage.
+- [Cloudflare BEACON benchmarks](field-data-technologies.md#cloudflare-beacon-benchmarks) — Compare with saved worldwide engine/device cohorts, approximate percentiles and metric counts.
+- [Detected technologies](field-data-technologies.md#detected-technologies) — Review passive retained header/resource fingerprints with private inferred versions and explicit coverage.
 - [Carbon estimates](README.md#read-the-carbon-estimate) — View a documented emissions model based on complete captured transfer sizes.
 - [Playwright trace reports](reports.md#playwright-report) — Opt into browser-session traces and inspect the embedded Trace Viewer with diagnostic access.
 - [Synchronized saved-run comparison](reports.md#compare-saved-runs) — Play two captures on one elapsed clock with coordinated video, filmstrips and waterfall cursors.

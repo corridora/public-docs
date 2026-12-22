@@ -144,3 +144,12 @@ These traces describe instrumented application activity. They are separate from
 the optional Playwright browser-session trace above.
 
 [Run configuration](run-configuration.md) · [Lighthouse](README.md#add-a-lighthouse-audit) · [Sharing and deletion](README.md#manage-saved-results)
+
+## Field data and technologies
+
+Insights includes configured [CrUX, Cloudflare BEACON and passive technology
+snapshots](field-data-technologies.md). Field populations and cohort benchmarks
+remain separate from lab measurements. Dates, scope, revisions, coverage and
+unavailable states are visible. Technology versions/evidence are private; a
+separate JSON export preserves the view's validated snapshots and attribution.
+Opening the report reads stored data and makes no provider requests.
