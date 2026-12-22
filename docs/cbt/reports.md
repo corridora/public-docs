@@ -13,7 +13,9 @@ step and view before interpreting measurements. A missing value means there is
 no supported measurement for that selection; it is not a measured zero.
 
 Metric labels do not guarantee every browser collected that metric. In
-particular, native INP and TBT remain unavailable without their collectors.
+particular, generic indexed INP/TBT remain unavailable; separately qualified
+observed lab INP and windowed blocking are available in private Insights when
+the new collector has sufficient evidence. [Definitions](native-timings.md)
 The separately labeled RGB Speed Index below uses a different definition from
 WebPageTest or Lighthouse; imported values retain their source definitions.
 
@@ -82,6 +84,15 @@ observers and protocol queries add some work to the test; compare like settings.
 type. **Bottlenecks** highlights large files, long requests and recorded
 render-blocking resources. **Console** shows captured browser messages with
 severity filters. Expand a request to investigate its recorded details.
+
+## Native timing and security observations
+
+Private Insights includes [Native browser timings](native-timings.md) and
+[Browser security checks](security-checks.md) when enabled for the capture.
+Timing rows preserve document/activation clocks and supported native evidence;
+security findings retain fixed review guidance and value-free counts. Missing,
+unsupported and partial evidence stays explicit. These artifacts are excluded
+from public reports and remain part of authorized private exports.
 
 ## Playwright report
 

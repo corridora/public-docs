@@ -20,6 +20,8 @@ version, installed location capabilities, captured evidence and your permissions
 - [GitHub Actions](run-configuration.md#github-actions) — Capture a repository on a GitHub runner and upload private organization reports, using latest stable Chrome by default.
 - [WebPageTest import](import-webpagetest.md) — Bring supported saved JSON or ZIP captures into private history through the API or operator utility.
 - [Performance measurements](reports.md#performance-measurements) — Inspect recorded navigation, paint, layout-shift, server and user timing evidence.
+- [Native timing collectors](native-timings.md) — Inspect private interaction, element, task/frame, supported SPA/lifecycle evidence and qualified lab summaries.
+- [Browser security checks](security-checks.md) — Review passive policy, cookie-attribute, mixed-content and CSP findings with explicit coverage.
 - [Interactive waterfall](README.md#inspect-an-individual-request) — Inspect request phases, headers and permitted bodies in expandable rows or movable request panels.
 - [Filmstrip, video and red scrubber](reports.md#filmstrip-and-video) — Play captured media beside a pinned filmstrip above the waterfall and follow the shared time marker.
 - [Visual completeness](reports.md#visual-completeness) — Read measured filmstrip percentages and a versioned RGB Speed Index when the recorded final image settles.

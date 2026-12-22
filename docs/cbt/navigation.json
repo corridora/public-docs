@@ -18,7 +18,9 @@
       "label": "Features",
       "items": [
         "features.md",
-        "reports.md"
+        "reports.md",
+        "native-timings.md",
+        "security-checks.md"
       ]
     },
     {
