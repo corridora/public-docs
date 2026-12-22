@@ -52,7 +52,7 @@ desktop configuration: the initial audit mode does not accept a custom emulated 
 
 Expand the collapsed panel to open **General**, **Throttling**, **Requests**,
 **Browser**, **Scripting**, and **Bulk testing**. Leave it collapsed to use the
-defaults. Scripting is disabled with **Undergoing internal testing**; Bulk testing
+defaults. Scripting requires a compatible version 8 location. Bulk testing
 is disabled with **In development**.
 
 ### General
@@ -191,20 +191,24 @@ Agent override.
 
 ### Scripting
 
-This tab is disabled and marked **Undergoing internal testing**. Its settings
-cover the script text editor, guided **Add step** dialog, typed variables, and
-custom metrics. The following reference covers these settings in API requests.
+Use the script text editor or guided **Add step** dialog on a version 8 location.
+Navigate, click, wait, fill fields, select options, set checkboxes, and assert
+visibility or exact rendered text. The editors stay synchronized. See
+[Scripted journeys](scripted-journeys.md) for syntax, examples, limits and accounting.
+Typed variables and custom metrics are configured below the editor.
 
 #### Script variables
 
 Use `%URL%`, `%HOST%`, `%ORIGIN%` and `%TEST_ID%` in parsed navigation/selector
-values. The URL remains the submitted starting URL, including after redirects.
+and action values. The URL remains the submitted starting URL, including after redirects.
 The test ID is the server-generated execution UUID, not the capture filename or
 group ID. Each repetition and bulk target receives its own execution identity.
 
 Define string, number or boolean parameters in **Variables** and reference them
 with `%name%`. Names are case-sensitive and cannot replace reserved built-ins.
-Mark confidential values **Secret value** to mask their inputs. `%%` escapes a
+Mark confidential values **Secret value** to mask inputs and keep their values
+in the encrypted execution envelope rather than reusable settings or captured
+configuration. Supply them again for a new run. `%%` escapes a
 literal percent sign. Missing variables and prohibited expanded targets are
 rejected before a run is accepted. Substitution cannot introduce another command.
 Variable binding adds no test steps.

@@ -27,8 +27,8 @@ That foundation has several practical advantages:
   interactions. Its actionability checks help actions run when controls are
   ready, reducing failures caused by racing page updates. CBT's
   [supported journey configuration](README.md#repeat-a-test-or-measure-a-journey)
-  defines the actions available through the managed API; the Scripting tab is
-  currently undergoing internal testing. [Playwright auto-waiting](https://playwright.dev/docs/actionability)
+  defines the bounded form, navigation and assertion actions available through
+  the managed API and version 8 Scripting editors. [Playwright auto-waiting](https://playwright.dev/docs/actionability)
 - **Evidence from the session being measured.** Browser request events, HAR
   capture, console messages, screenshots and video give Telescope and CBT a
   basis for connecting network activity with what appeared on screen. Optional
