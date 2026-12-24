@@ -4,6 +4,22 @@ Read saved WebPageTest measurements in CBT without running another browser test
 or consuming test run units. Imports use the selected workspace’s private result
 history and storage. Remote artifact links and imported scripts are never run.
 
+## Choose where processing happens
+
+| Mode | Where files are processed | What is saved |
+| --- | --- | --- |
+| Browser upload or import API | Corridora's server, after workspace authorization | Private CBT reports and exact original input in the selected workspace. |
+| Offline operator conversion | Your machine, using the product-checkout utility | A new local directory containing outcomes and converted artifacts. No upload or account is required for conversion after dependencies are installed. |
+| Operator conversion with `--api-url` | Local conversion, followed by an explicit hosted upload | Local output remains, and a receipt identifies reports saved in Corridora. |
+
+The browser's **Upload WPT result** action sends the file for storage and
+conversion. It does not offer local browser analysis before saving. Hosted imports
+retain original bytes; filtering headers/cookies/bodies from the derived waterfall
+does not redact the original snapshot. Use [offline conversion](#offline-conversion)
+when processing must stay on your machine. The utility writes files and does not
+launch a report viewer. Reports appear in Results only after an explicit
+authorized upload.
+
 ## Upload a saved result
 
 Open **Results → WebPageTest runs**. Select **Personal** or an organization in the
@@ -123,7 +139,8 @@ npm run import:webpagetest --prefix src/web/api -- \
 Inputs may be directories, ZIPs or JSON. The new output directory must be outside
 the input directory. It contains `import.json` with capture/failure outcomes and
 one artifact directory per successful conversion. Files use private permissions.
-The utility makes no network requests unless explicitly given:
+Local output is yours to retain or remove; hosted retention and deletion do not
+remove those files. The utility makes no network requests unless explicitly given:
 
 ```sh
 --api-url https://api.corridora.ai/web/api/v1/cbt/imports/webpagetest
