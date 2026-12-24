@@ -78,6 +78,11 @@ partial states rather than measured zeros. Clock uncertainty is shown; data with
 a verified alignment is retained without drawing a guessed correlation. Optional
 observers and protocol queries add some work to the test; compare like settings.
 
+Version 2 captures also offer collapsible **Memory, DOM and rendering diagnostics**,
+**Capture environment** and **Boundary snapshots**, with sample-query overhead
+and document/reset gaps. [Runtime diagnostics](runtime-diagnostics.md) explains
+the gauges, duration counters, provenance and coverage limits.
+
 ## Resources and console
 
 **Resources** groups request counts, transfer sizes and decoded sizes by file

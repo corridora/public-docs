@@ -26,6 +26,7 @@ version, installed location capabilities, captured evidence and your permissions
 - [Filmstrip, video and red scrubber](reports.md#filmstrip-and-video) — Play captured media beside a pinned filmstrip above the waterfall and follow the shared time marker.
 - [Visual completeness](reports.md#visual-completeness) — Read measured filmstrip percentages and a versioned RGB Speed Index when the recorded final image settles.
 - [Runtime charts](reports.md#runtime-charts) — Correlate supported page CPU, received bandwidth, main-thread activity and long tasks with the waterfall.
+- [Runtime diagnostics](runtime-diagnostics.md) — Inspect browser provenance, supported heap/DOM/rendering counters, document gaps, boundary snapshots and collection overhead.
 - [Resources, bottlenecks and console](reports.md#resources-and-console) — Find large or slow requests, inspect resource breakdowns and filter captured browser messages.
 - [Lighthouse audits](README.md#add-a-lighthouse-audit) — Request separate audits and read performance, accessibility, best-practices and SEO summaries in Insights.
 - [CrUX field data](field-data-technologies.md#crux-field-data) — View saved origin-level Chrome p75 and histogram data with collection dates and coverage.
