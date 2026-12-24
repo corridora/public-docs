@@ -52,7 +52,7 @@ desktop configuration: the initial audit mode does not accept a custom emulated 
 
 Expand the collapsed panel to open **General**, **Throttling**, **Requests**,
 **Browser**, **Scripting**, and **Bulk testing**. Leave it collapsed to use the
-defaults. Scripting requires a compatible version 9 location. Bulk testing
+defaults. Scripting requires a compatible version 10 location. Bulk testing
 is disabled with **In development**.
 
 ### General
@@ -79,8 +79,10 @@ progress; **Runtime charts** captures supported page diagnostics. API clients us
 evidence and qualified lab summaries. **Browser security checks** performs a
 passive review from observed responses, cookie attributes and CSP events. Both
 start off, require a compatible location and appear in private Insights. API
-clients use `browserTimings: {}` and `securityChecks: true`.
-Version 9 structured API/library options also select child frames, workers, detailed attribution, annotation, container, profiling and video-frame modules explicitly; the checkbox keeps those off.
+clients use `browserTimings: {}` and `securityChecks: true`. Structured version 10
+security options separately select exact-origin, SRI, existing service-worker and
+storage-name checks, plus known rule suppressions; the checkbox keeps these off.
+Version 10 structured API/library options also select child frames, workers, detailed attribution, annotation, container, profiling and video-frame modules explicitly; the checkbox keeps those off.
 [Timing definitions](native-timings.md) · [Security scope](security-checks.md)
 
 **Include Playwright report** captures an optional browser-session trace. Its
@@ -193,7 +195,7 @@ Agent override.
 
 ### Scripting
 
-Use the script text editor or guided **Add step** dialog on a version 9 location.
+Use the script text editor or guided **Add step** dialog on a version 10 location.
 Navigate, click, wait, fill fields, select options, set checkboxes, and assert
 visibility or exact rendered text. The editors stay synchronized. See
 [Scripted journeys](scripted-journeys.md) for syntax, examples, limits and accounting.
