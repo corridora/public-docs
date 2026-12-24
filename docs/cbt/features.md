@@ -24,7 +24,7 @@ version, installed location capabilities, captured evidence and your permissions
 - [Native timing collectors](native-timings.md) — Inspect private interaction, element, task/frame, supported SPA/lifecycle evidence and qualified lab summaries.
 - [Browser security checks](security-checks.md) — Review passive policy, cookie-attribute, mixed-content and CSP findings with explicit coverage.
 - [Interactive waterfall](README.md#inspect-an-individual-request) — Inspect request phases, headers and permitted bodies in expandable rows or movable request panels.
-- [Filmstrip, video and red scrubber](reports.md#filmstrip-and-video) — Play captured media beside a pinned filmstrip above the waterfall and follow the shared time marker.
+- [Filmstrip, video and red scrubber](reports.md#filmstrip-and-video) — Play captured media beside a pinned, bounded filmstrip, jump to measured navigation milestones and follow the shared red time marker.
 - [Visual completeness](reports.md#visual-completeness) — Read measured filmstrip percentages and a versioned RGB Speed Index when the recorded final image settles.
 - [Runtime charts](reports.md#runtime-charts) — Correlate supported page CPU, received bandwidth, main-thread activity and long tasks with the waterfall.
 - [Runtime diagnostics](runtime-diagnostics.md) — Inspect browser provenance, supported heap/DOM/rendering counters, document gaps, boundary snapshots and collection overhead.

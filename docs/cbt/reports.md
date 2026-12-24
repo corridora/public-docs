@@ -116,6 +116,29 @@ workspace membership or a public report link does not grant that permission.
 An absent or inaccessible trace shows an unavailable message. Enabling capture
 does not change who can access it, and cannot add a trace to an older result.
 
+Measured **Navigation start**, **FCP**, **LCP**, **DOMContentLoaded** and **Load**
+jump buttons appear in the expanded waterfall media panel when their entries and
+media alignment are available. They use the selected navigation's recorded times;
+action intervals and unknown clocks do not receive guessed navigation milestones.
+The last captured LCP candidate is used. Unset load-event zeroes are omitted.
+Step jumps map the recorded document origin onto the trimmed clip's start;
+missing or inconsistent origin metadata leaves those jumps unavailable.
+
+Large filmstrips mount at most 64 frame buttons at once while retaining the full
+horizontal timeline. Scroll or use Left/Right/Home/End and the time slider to
+reach the retained frames. Changing steps or tabs pauses and resets playback.
+Recordings that end before the waterfall are labeled; later filmstrip playback
+continues through available recorded frames. Missing recordings leave the
+filmstrip available, and unknown frame intervals are never interpolated.
+
+**RGB difference v1** measures progress relative to the last observed image using
+32 × 32 RGB samples. Identical endpoints cannot establish progress; significant
+reverse changes or an unsettled final image withhold completion metrics. Missing
+or reordered source frames are rejected. Actual sample timestamps and maximum
+cadence remain visible in the diagnostic artifact. Motion between samples,
+changes outside the captured crop and changes after recording ends are unknown.
+This metric remains separate from WebPageTest/Lighthouse Speed Index.
+
 ## Compare saved runs
 
 Select two completed runs in **Results**, then choose **Compare runs**. The first
