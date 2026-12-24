@@ -53,7 +53,7 @@ desktop configuration: the initial audit mode does not accept a custom emulated 
 Expand the collapsed panel to open **General**, **Throttling**, **Requests**,
 **Browser**, **Scripting**, and **Bulk testing**. Leave it collapsed to use the
 defaults. Scripting requires a compatible version 10 location. Bulk testing
-is disabled with **In development**.
+is available to signed-in users with a separate lower-priority URL queue.
 
 ### General
 
@@ -134,9 +134,10 @@ settings produce an error; choose a compatible browser or change the setting.
 ### Requests
 
 **Authentication** contains **Use HTTP authentication**, **HTTP username**, and
-**HTTP password**. **Authentication origin** is disabled until Bulk testing is
-finished. When an API request omits the authentication origin, credentials are
-scoped to each target’s origin.
+**HTTP password** for an individual test. Bulk uses its separate shared HTTP
+authentication controls and requires an explicit origin for mixed-origin lists.
+When an individual API request omits the origin, credentials are scoped to that
+target’s origin.
 
 **Request Headers** contains header name/value rows with per-header sensitivity
 controls. **Request** contains **Cookies (JSON)** and **Host overrides (JSON)**.
@@ -256,13 +257,14 @@ for cancellation, document changes, capability evidence and privacy details.
 
 ### Bulk testing
 
-This tab is disabled and marked **In development**. **Additional URLs for bulk
-testing** accepts one HTTP(S) URL per line when available. Every URL uses the
-same browser, location, repetitions, script, viewport, and public/private choice.
-The batch limit is 20 total runs, including repetitions, within the workspace
-allowance. The complete batch is accepted together; failed validation, capacity,
-or quota checks queue and charge nothing. API clients can submit bulk tests
-using the [API configuration examples](README.md#run-a-test-with-the-api).
+Enable **Use bulk queue** to apply one configuration to 1–100 URLs. The starting
+URL counts toward the limit. Bulk excludes scripts, endpoint login flows,
+parameters and executable JavaScript metrics. Shared origin-scoped HTTP
+authentication is available in the Bulk tab. The full estimate must be strictly
+below each finite remaining balance; acceptance reserves no units. Each URL is
+charged normally when admitted from the lower-priority hourly backlog.
+See [Bulk testing](bulk-testing.md) for progress, cancellation, private individual
+retries, expiry and the separate unchanged 20-run atomic batch API.
 
 ## API configuration
 
@@ -299,7 +301,9 @@ repeat view, a plain test uses four steps per URL; Lighthouse on the first step
 makes six, and Lighthouse on every step makes eight. Three bulk URLs therefore
 use 12, 18, or 24 steps respectively.
 
-The configured deduction is reserved before queueing. Additional navigations
+For individual tests and atomic API batches, the configured deduction is reserved
+before queueing. Bulk backlog intake reserves nothing; each URL reserves its
+configured deduction when admitted. Additional navigations
 observed during scripting are deducted once when the capture is verified, even
 when publication is retried. They can exhaust the allowance and block subsequent
 tests until the next reset.
