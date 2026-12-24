@@ -73,6 +73,7 @@ progress; **Runtime charts** captures supported page diagnostics. API clients us
 `visualMetrics: true` and `browserTelemetry: true`; Telescope CLI users pass
 `--visualMetrics` and `--browserTelemetry`. Old results cannot gain missing evidence.
 [Definitions and limitations](reports.md#visual-completeness)
+[Runtime diagnostic sources and bounds](runtime-diagnostics.md)
 
 **Native browser timings** captures supported main-document performance/lifecycle
 evidence and qualified lab summaries. **Browser security checks** performs a

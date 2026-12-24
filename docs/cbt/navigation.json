@@ -19,6 +19,7 @@
       "items": [
         "features.md",
         "reports.md",
+        "runtime-diagnostics.md",
         "scripted-journeys.md",
         "native-timings.md",
         "security-checks.md",
