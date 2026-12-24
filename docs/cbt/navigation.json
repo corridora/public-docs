@@ -21,6 +21,7 @@
         "reports.md",
         "runtime-diagnostics.md",
         "scripted-journeys.md",
+        "bulk-testing.md",
         "custom-metrics.md",
         "mcp.md",
         "native-timings.md",

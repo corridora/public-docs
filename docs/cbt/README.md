@@ -95,20 +95,17 @@ JSON is retained as restricted evidence for system administrators.
 
 ### Run a batch of URLs
 
-The **Advanced settings → Bulk testing** tab is currently disabled with **In
-development**. API clients can submit [batches of URLs](#run-a-test-with-the-api).
-When the tab is available, select the location and configure the starting URL,
-then enter one extra URL per line in **Additional URLs for bulk testing**.
-Every URL uses the selected browser, location, repetitions, script,
-viewport, and public/private choice. The batch can contain **20 total runs**
-including repetitions. The test step breakdown totals all URLs, repeat views,
-scripted navigations, and optional Lighthouse audits before submission.
+Under **Advanced settings → Bulk testing**, enable **Use bulk queue** and add
+one URL per line. Up to **100 URLs** use one shared configuration, with no
+scripts or per-URL overrides. The full estimate must remain strictly below
+each finite daily/monthly balance. Acceptance creates a lower-priority backlog;
+normal units are deducted separately as each URL enters the execution queue.
+The progress page supports per-URL cancellation, saved results and explicit
+private individual retries. [Bulk testing](bulk-testing.md) explains hourly
+eligibility, authentication, charging, recovery and API operations.
 
-CBT accepts and reserves the entire batch together. If validation, capacity, or
-quota checks fail, nothing is queued or charged. The progress page shows each
-run's outcome and saved-result link. **Cancel unfinished runs** stops remaining
-work; the accepted reservation still counts. An interrupted submission can be
-retried without duplicate charges while its idempotency record remains available.
+The existing atomic `/batches` API remains limited to 20 physical runs and reserves
+its full charge at admission.
 
 ### Read the carbon estimate
 
