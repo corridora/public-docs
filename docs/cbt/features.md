@@ -20,6 +20,7 @@ version, installed location capabilities, captured evidence and your permissions
 - [Batch API](run-configuration.md#bulk-testing) — Submit up to 20 total runs atomically; the hosted Bulk testing tab remains in development.
 - [GitHub Actions](run-configuration.md#github-actions) — Capture a repository on a GitHub runner and upload private organization reports, using latest stable Chrome by default.
 - [WebPageTest import](import-webpagetest.md) — Bring supported saved JSON or ZIP captures into private history through the API or operator utility.
+- [WebPageTest imports](import-webpagetest.md) — Upload private saved JSON/ZIP or legacy text results, inspect per-capture outcomes, and reuse supplied timed frames, independent recordings and bounded browser-trace evidence.
 - [Performance measurements](reports.md#performance-measurements) — Inspect recorded navigation, paint, layout-shift, server and user timing evidence.
 - [Native timing collectors](native-timings.md) — Inspect private activation/SPA histories, bounded attribution and optional frame/worker evidence; filter observations and jump to aligned waterfall/media time.
 - [Browser security checks](security-checks.md) — Review private policy/cookie/CSP evidence, explicit origin/SRI/worker/storage-name checks and retained suppressions; compare compatible snapshots offline.
