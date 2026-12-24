@@ -94,7 +94,9 @@ severity filters. Expand a request to investigate its recorded details.
 
 Private Insights includes [Native browser timings](native-timings.md) and
 [Browser security checks](security-checks.md) when enabled for the capture.
-Timing rows preserve document/activation clocks and supported native evidence;
+Timing rows preserve document/activation clocks and supported native evidence. Filter contexts/types, page through records, inspect attribution and follow retained resource references. With bracketed clocks and aligned media, jump to the same red waterfall cursor; unknown clocks remain document-local.
+
+The observations remain private;
 security findings retain fixed review guidance and value-free counts. Missing,
 unsupported and partial evidence stays explicit. These artifacts are excluded
 from public reports and remain part of authorized private exports.
