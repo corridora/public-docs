@@ -21,6 +21,7 @@
         "reports.md",
         "runtime-diagnostics.md",
         "scripted-journeys.md",
+        "custom-metrics.md",
         "native-timings.md",
         "security-checks.md",
         "field-data-technologies.md"
