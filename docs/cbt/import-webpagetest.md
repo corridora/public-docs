@@ -1,16 +1,25 @@
 # Import WebPageTest results into CBT
 
-Import an existing WebPageTest result to read its recorded measurements in the
-Cross Browser Test (CBT) report UI. Imports use your Corridora account and private
-result history. They do not execute another browser test or consume test run
-units. The importer never fetches remote artifact links from the export.
+Read saved WebPageTest measurements in CBT without running another browser test
+or consuming test run units. Imports use the selected workspace’s private result
+history and storage. Remote artifact links and imported scripts are never run.
 
 ## Upload a saved result
 
-Export a finished WebPageTest result as JSON containing `data.runs`, or download
-a ZIP containing its result files. Send the file with an authorized Corridora
-API key. The `X-CORRIDORA-API-KEY` header is required for API-key authentication.
-Bearer authentication is not accepted by this import endpoint.
+Open **Results → WebPageTest runs**. Select **Personal** or an organization in the
+organization selector, check the displayed destination, then choose **Upload WPT
+result**. Choose a finished JSON API export containing individual `data.runs`, or
+a ZIP snapshot containing the result files and any local media. JSON uploads are
+limited to 16 MiB; ZIP uploads to 32 MiB and 50 run/view/step captures.
+
+The receipt lists saved reports and unavailable captures individually. Open a
+saved report directly, use **Retry same file** for recoverable failures, or choose
+**Refresh saved runs** to reload the library. Refreshing or leaving the page clears
+the displayed receipt. Switching organizations clears the selected file and
+outcomes. **Stop waiting** cancels the browser request; some reports may already
+have been published. Keep the original file and retry it to recover saved IDs.
+
+To upload through the API, use an authorized Corridora key:
 
 ```sh
 curl --fail-with-body --request POST \
@@ -20,60 +29,90 @@ curl --fail-with-body --request POST \
   https://api.corridora.ai/web/api/v1/cbt/imports/webpagetest
 ```
 
-For a ZIP, change the content type to `application/zip` and use
-`--data-binary @wpt-results.zip`. Personal keys import into Personal by default.
-Add `X-Corridora-Tenant-Id: <organization-id>` to select an organization you can
-write to. Organization keys use their own organization; view-only keys cannot
-import. Browser-session requests require a trusted Origin and a non-demo account.
+For ZIP, use `application/zip` and `--data-binary @wpt-results.zip`. Personal keys
+import into Personal unless `X-Corridora-Tenant-Id: <organization-id>` selects an
+organization they can write to. Organization keys use their own organization;
+view-only keys cannot import. This endpoint requires `X-CORRIDORA-API-KEY`, rather
+than Bearer authentication. Browser sessions require a trusted Origin and a
+non-demo account.
 
-The response contains `verified: true` and an `imported` list. Each item includes
-`testId`, the original run number, `view` (`first` or `repeat`), step number, and
-a relative `resultUrl`. Open `https://app.corridora.ai` plus that result path,
-or go to **Results** in the same workspace. The report identifies its source as
-**WebPageTest import**. Its Metrics tab shows additional WPT measurements and
-the conversion limitations. There is currently no browser file-picker import form.
+A complete response uses HTTP `200`; partial success uses `207`. Both contain
+`adapterVersion: 1`, `verified`, `complete`, `sourceSha256`, `imported` and `failed`.
+Each imported item has `testId`, `run`, `view` (`first` or `repeat`), `step`, and
+optionally `reused`. Open `/cbt/results/<testId>` in the same workspace; organization
+links include `?workspace=<organization-id>`. No report URL from the input is trusted.
+`verified` means at least one capture was verified and indexed, not that the whole
+batch succeeded. An all-failed response can still contain a structured receipt.
 
-Reports remain private. The importer does not honor ownership, public visibility,
-trace associations, or upload/callback instructions contained in a WPT export.
-Raw originals and adapter manifests are available only to system administrators;
-ordinary report access exposes the approved derived artifacts.
+Reports start private. Exported ownership, visibility, callbacks and application
+trace associations are ignored. Raw originals and conversion manifests require
+system-administrator access. Authorized report readers can view approved derived
+artifacts; imported media and browser-trace projections are excluded from public
+report links.
 
 ## Supported input and measurements
 
-- JSON API exports must contain individual `data.runs` entries. Averages and
-  medians alone are insufficient. Each run's first/repeat views and script steps
-  produce independent CBT reports, rather than an invented continuous session.
-- Result ZIPs and directories support `testinfo.json`,
-  `<run>_[Cached_][<step>_]page_data.json`, the corresponding `_requests.json`
-  (also `_request_data.json`), and `_screen.png`, `_screen.jpg`, or `_screen.jpeg`.
-  JSON files can be gzip compressed. One enclosing directory is allowed.
-  Legacy `IEWPG.txt`/`IEWTR.txt` files alone are not converted.
-- A recorded page `date` or test `completed`/`started` timestamp and an HTTP(S)
-  target URL are required. Run result codes preserve failed captures too.
+- JSON API exports require individual runs. Averages and medians alone are not
+  captures. First/repeat views and script steps become independent reports;
+  continuous scripted sessions are not reconstructed.
+- ZIPs/directories support `testinfo.json`, `<run>_[Cached_][<step>_]page_data.json`,
+  matching `_requests.json` or `_request_data.json`, and `_screen.png`/`.jpg`/`.jpeg`.
+  JSON and supported text files may be gzip compressed. One enclosing result
+  directory is supported; ambiguous or duplicate source identities are rejected.
+- Legacy `<prefix>_IEWPG.txt` and `_IEWTR.txt` are supported independently of JSON
+  page/request files. Their page timings use the IEWPG source fields, and request
+  offsets/durations use IEWTR fields; unknown phases remain unavailable. A
+  recorded epoch in `testinfo.json` or `[test]` `started`/`completed` in
+  `testinfo.ini` supplies a missing page clock. An unzoned legacy date is never
+  assigned an inferred timezone. Unsupported request records leave their
+  waterfall unavailable while preserving the page measurements and originals.
+- A recorded page date or test timestamp, and an HTTP(S) target URL, are required.
+  WPT result codes preserve failed captures. Measured zero and missing values
+  remain distinct.
 - Recorded LCP, FCP, CLS, TTFB, load, DOM Content Loaded, TBT, Speed Index,
-  transfer size, and request count are mapped when supplied. Missing values
-  stay unavailable; measured zero is preserved. Fully Loaded remains a separate
-  WPT measurement and is not substituted for the load event.
-- Imported CLS, TTFB, and load retain source-defined boundaries. CBT does not
-  certify them as native session-window/navigation measurements. TBT and maxFID
-  are never substituted for INP. No native browser event arrays are fabricated.
-- Request data supplies a conservative HAR with recorded request offsets and
-  durations. Unknown HAR phases use `-1`; source TTFB and connection durations
-  remain WPT extension fields. Headers, cookies, and bodies are not copied into
-  this derived HAR. Invalid/incomplete request timing omits the whole waterfall.
-- Local screenshots are displayed. Video, filmstrip timing, traces, custom
-  diagnostics, and unrecognized files remain in the preserved original input.
-  Remote `images`, `rawData`, and video URLs are never fetched.
+  transfer size and request count are mapped when present. Fully Loaded remains
+  separate from load. Imported boundaries are source-defined; TBT/maxFID are
+  never substituted for INP or native browser event arrays.
+- Conservative HARs retain request offsets and durations, use `-1` for unknown
+  HAR phases, and keep reported TTFB/connection values as WPT extension fields.
+  Headers, cookies and bodies are excluded from the derived HAR. Incomplete
+  request timing omits the waterfall instead of filling missing intervals.
+- Named custom values from supported JSON/per-view metrics files are inert,
+  retain their original names and source, and have unknown units/revisions.
+  Values and limits follow [custom metrics](custom-metrics.md).
 
-The original ZIP or JSON bytes are preserved unchanged alongside a SHA-256
-inventory. Directory inputs are packaged with deterministic relative filenames
-and unchanged file contents. The adapter keeps a private conversion manifest.
+The independent legacy mapping uses the documented source-format positions in
+[WPT page data](https://github.com/catchpoint/WebPageTest/blob/master/www/page_data.inc)
+and [request data](https://github.com/catchpoint/WebPageTest/blob/master/www/object_detail.inc).
+No upstream parser or agent code is embedded.
 
-## Convert a local directory or inspect output offline
+## Filmstrip, video and browser traces
 
-The operator utility is part of the Corridora product checkout; it is not an
-option on the published Telescope agent CLI. With the API package's locked
-dependencies installed and its supported Node version, run from the checkout root:
+Supplied PNG/JPEG frames in `video_<prefix>/ms_<timestamp>.jpg` or `.png` retain
+actual millisecond timestamps. A JSON `videoFrames` list can identify matching
+local frames, their WPT-reported step times and `VisuallyComplete` percentages.
+These source percentages are not CBT’s RGB-difference method. The source fields
+are described by [WPT’s JSON result generator](https://github.com/catchpoint/WebPageTest/blob/master/www/include/JsonResultGenerator.php).
+
+The red scrubber can align explicitly timed WPT step frames with the request
+waterfall and compatible saved comparisons. Filename-only frame timestamps have
+an unavailable request-clock alignment. No frame rate, missing frame or offset
+is synthesized. A supplied `<prefix>_rendered_video.mp4` can play in **Filmstrip &
+Video**, independently of the filmstrip, because its recording offset is
+unverified. Remote video/image URLs are not downloaded or reconstructed.
+
+A supplied `_trace.json` can produce a bounded private **Imported browser trace**
+table in Insights. It requires exactly one recorded main-frame navigation origin
+and projects recognized complete events on that renderer thread. Event starts and
+durations are converted from microseconds to milliseconds. Other events, ambiguous
+clocks and unsupported formats remain in the original. Nested events are not
+summed into CPU utilization, native long-task metrics or Corridora trace IDs.
+
+## Offline conversion
+
+The operator utility belongs to the Corridora product checkout, rather than the
+published Telescope CLI. Install the API’s locked dependencies and supported Node
+version, then run from the checkout root:
 
 ```sh
 npm run import:webpagetest --prefix src/web/api -- \
@@ -81,38 +120,53 @@ npm run import:webpagetest --prefix src/web/api -- \
   --output /path/to/new-cbt-import
 ```
 
-`--input` accepts a directory, ZIP, or JSON file. The output directory must not
-already exist and must be outside the input directory. It contains `import.json`
-and one artifact directory per run/view/step. Local conversion makes no network
-requests, uploads nothing, and keeps the source. Files use private permissions.
-It does not start or install a UI.
-
-To explicitly upload the original snapshot after conversion, add:
+Inputs may be directories, ZIPs or JSON. The new output directory must be outside
+the input directory. It contains `import.json` with capture/failure outcomes and
+one artifact directory per successful conversion. Files use private permissions.
+The utility makes no network requests unless explicitly given:
 
 ```sh
 --api-url https://api.corridora.ai/web/api/v1/cbt/imports/webpagetest
 ```
 
-Set `CORRIDORA_API_KEY` in your secret environment. Optionally add
-`--tenant <organization-id>`. HTTPS is required except for loopback HTTP during
-local testing; redirects are rejected. The CLI prints the server-created CBT
-test IDs and saves a private upload receipt. If upload fails, local output remains.
+Set `CORRIDORA_API_KEY` in the secret environment; optionally add
+`--tenant <organization-id>`. HTTPS is required except for loopback testing.
+Redirects are rejected. A bounded `upload-receipt.json` preserves verified IDs and
+failures. Partial conversion/publication returns a nonzero CLI exit status while
+retaining successful output and the receipt. Imported JavaScript is never executed.
 
-## Limits and retries
+## Limits, retries and retention
 
-Limits are 32 MiB input, 96 MiB expanded ZIP data, 2,000 entries, 16 MiB per JSON
-file, 64 MiB total decoded JSON, 50 captures, 8 MiB per screenshot, and 256 MiB
-of total output including preserved originals. The workspace history limit also
-applies. Unsafe paths, links, ambiguous filenames, encrypted ZIPs, unsupported
-compression, failed checksums, and excessive expansion are rejected.
+Limits are 32 MiB input (16 MiB for JSON), 96 MiB expanded ZIP data, 2,000 entries,
+16 MiB per decoded JSON/text file, 64 MiB total decoded JSON/text, 50 captures,
+8 MiB per image and 256 MiB output including originals. Media projects at most
+512 frames per capture and a recognized MP4 of at most 32 MiB. Trace input is
+limited to 50,000 events; at most 2,048 complete events are projected. Timed
+projections are limited to one hour. Workspace history limits also apply.
+Unsafe paths, links, ambiguous files, encrypted/unsupported ZIPs, failed checksums
+and excessive expansion are rejected before publication.
 
-Only one import runs per API process. A busy importer returns `429` and
-`Retry-After`; validation failures return `400` or `413`. Storage/index failures
-return `503`. A multi-capture upload can finish partially. Retry the exact
-original input: the authenticated workspace, source digest, adapter version,
-run, view, and step determine stable CBT IDs. Stored objects are verified and
-never overwritten. A transferred report returns `409` on an import retry from
-its former workspace.
+Only one import runs per API process. Busy imports return `429` with `Retry-After`.
+Whole-input validation/limit failures return `400`/`413`. Per-capture failures
+identify invalid data, interrupted publication, immutable conflicts, deletion or
+workspace moves. All-failed batches use `400`, `409`, `410` or `503`; inspect the
+receipt even when the HTTP status is an error. Retryable failures explicitly say
+so. A malformed archive or JSON envelope is rejected as a whole input.
+
+Retry the exact original file. Stable IDs use the authenticated workspace, source
+digest, identity version 1, run, view and step. Conversion revision 2 adds format
+support without changing those IDs. Committed artifacts are reverified and reused
+unchanged across converter updates; old results are not implicitly migrated.
+Interrupted incompatible staging is never overwritten and requires administrator
+review or staging expiry. Deleted results cannot be restored by replay; moved
+results stay in their current workspace, and replay preserves current visibility.
+
+Original ZIP/JSON bytes and an inventory remain with the saved result until its
+ordinary CBT deletion/lifecycle cleanup. Directory packaging preserves contents
+and deterministic relative names. Abandoned unpublished staging expires after
+seven idle days; retrying touches its expiry. Cleanup preserves every indexed
+result, including transferred results. Explicit deletion can tombstone an owned
+staged-only result as well as a published one.
 
 Return to the [CBT guide](README.md) or the
 [WebPageTest API migration guide](migrate-from-webpagetest.md).
