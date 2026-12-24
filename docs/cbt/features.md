@@ -22,7 +22,7 @@ version, installed location capabilities, captured evidence and your permissions
 - [WebPageTest import](import-webpagetest.md) — Bring supported saved JSON or ZIP captures into private history through the API or operator utility.
 - [Performance measurements](reports.md#performance-measurements) — Inspect recorded navigation, paint, layout-shift, server and user timing evidence.
 - [Native timing collectors](native-timings.md) — Inspect private activation/SPA histories, bounded attribution and optional frame/worker evidence; filter observations and jump to aligned waterfall/media time.
-- [Browser security checks](security-checks.md) — Review passive policy, cookie-attribute, mixed-content and CSP findings with explicit coverage.
+- [Browser security checks](security-checks.md) — Review private policy/cookie/CSP evidence, explicit origin/SRI/worker/storage-name checks and retained suppressions; compare compatible snapshots offline.
 - [Interactive waterfall](README.md#inspect-an-individual-request) — Inspect request phases, headers and permitted bodies in expandable rows or movable request panels.
 - [Filmstrip, video and red scrubber](reports.md#filmstrip-and-video) — Play captured media beside a pinned, bounded filmstrip, jump to measured navigation milestones and follow the shared red time marker.
 - [Visual completeness](reports.md#visual-completeness) — Read measured filmstrip percentages and a versioned RGB Speed Index when the recorded final image settles.

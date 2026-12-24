@@ -2,7 +2,7 @@
 
 Enable **Advanced settings → General → Capture → Native browser timings**, then
 open **Insights → Native browser timings** in the private result. Collection is
-**off by default** and requires a compatible version 9 location. Library/API
+**off by default** and requires a compatible version 10 location. Library/API
 clients use `browserTimings: {}`; CLI users pass `--browserTimings '{}'`.
 The GitHub Action accepts `browser-timings: 'true'` for the passive defaults.
 

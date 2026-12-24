@@ -97,7 +97,7 @@ Private Insights includes [Native browser timings](native-timings.md) and
 Timing rows preserve document/activation clocks and supported native evidence. Filter contexts/types, page through records, inspect attribution and follow retained resource references. With bracketed clocks and aligned media, jump to the same red waterfall cursor; unknown clocks remain document-local.
 
 The observations remain private;
-security findings retain fixed review guidance and value-free counts. Missing,
+security findings retain revisioned review guidance, value-free counts, stable category fingerprints and suppressions. V2 also shows module availability, policy parsing, redirect/failure scope and collector accounting. Missing,
 unsupported and partial evidence stays explicit. These artifacts are excluded
 from public reports and remain part of authorized private exports.
 
