@@ -183,3 +183,17 @@ remain separate from lab measurements. Dates, scope, revisions, coverage and
 unavailable states are visible. Technology versions/evidence are private; a
 separate JSON export preserves the view's validated snapshots and attribution.
 Opening the report reads stored data and makes no provider requests.
+
+## Descriptive saved-run statistics
+
+Select an explicit cohort of up to 20 saved captures for known-condition native
+navigation statistics, observed quartiles and a real median-nearest representative.
+[Saved-run statistics](saved-run-statistics.md) documents definition/condition
+exclusions and current-authorization exports. This adds no test execution.
+
+## Detailed Lighthouse evidence
+
+Authorized private Insights can load bounded rule and node evidence on demand,
+with explicit failed/passed/manual/inapplicable/error results and manual review
+prompts. [Lighthouse and accessibility evidence](lighthouse-accessibility.md)
+documents scope, bounds and privacy; raw audit files remain restricted.

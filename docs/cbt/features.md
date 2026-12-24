@@ -30,12 +30,13 @@ version, installed location capabilities, captured evidence and your permissions
 - [Runtime charts](reports.md#runtime-charts) — Correlate supported page CPU, received bandwidth, main-thread activity and long tasks with the waterfall.
 - [Runtime diagnostics](runtime-diagnostics.md) — Inspect browser provenance, supported heap/DOM/rendering counters, document gaps, boundary snapshots and collection overhead.
 - [Resources, bottlenecks and console](reports.md#resources-and-console) — Find large or slow requests, inspect resource breakdowns and filter captured browser messages.
-- [Lighthouse audits](README.md#add-a-lighthouse-audit) — Request separate audits and read performance, accessibility, best-practices and SEO summaries in Insights.
+- [Lighthouse and accessibility evidence](lighthouse-accessibility.md) — Read separate audit scores, bounded private rule/node evidence, explicit statuses and manual-review prompts in Insights.
 - [CrUX field data](field-data-technologies.md#crux-field-data) — View saved origin-level Chrome p75 and histogram data with collection dates and coverage.
 - [Cloudflare BEACON benchmarks](field-data-technologies.md#cloudflare-beacon-benchmarks) — Compare with saved worldwide engine/device cohorts, approximate percentiles and metric counts.
 - [Detected technologies](field-data-technologies.md#detected-technologies) — Review passive retained header/resource fingerprints with private inferred versions and explicit coverage.
 - [Carbon estimates](README.md#read-the-carbon-estimate) — View a documented emissions model based on complete captured transfer sizes.
 - [Playwright trace reports](reports.md#playwright-report) — Opt into browser-session traces and inspect the embedded Trace Viewer with diagnostic access.
+- [Saved-run statistics](saved-run-statistics.md) — Inspect compatible observations, descriptive quartiles, a real median-nearest capture and reauthorized JSON exports.
 - [Synchronized saved-run comparison](reports.md#compare-saved-runs) — Play two captures on one elapsed clock with coordinated video, filmstrips and waterfall cursors.
 - [Associated application traces](reports.md#associated-application-traces) — Inspect explicitly linked Corridora telemetry with independent organization/project authorization.
 - [Private history and sharing](README.md#share-a-public-result) — Keep results private by default and explicitly share approved report content.
