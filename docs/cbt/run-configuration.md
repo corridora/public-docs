@@ -248,7 +248,8 @@ outputs. Saved/imported code is never executed when reading a result.
 WPT imports preserve named custom values from JSON exports and per-view metrics
 files, as well as the original source bytes. Unknown units/revisions remain
 unknown. WPT metric-block translation and the five `$WPT_*` data objects are
-outside this collector’s supported contract.
+outside this collector’s supported contract. See [Custom metrics](custom-metrics.md)
+for cancellation, document changes, capability evidence and privacy details.
 
 ### Bulk testing
 

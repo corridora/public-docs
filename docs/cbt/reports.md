@@ -131,7 +131,7 @@ frame timestamps preserve sampling differences. A shorter capture is marked
 ended and holds its final frame without stretching its timeline. Missing video
 does not prevent inspecting recorded frames. Switching a capture resets playback.
 Multi-page/repeat-view headline comparisons use the starting page's first view.
-Compatible custom metrics require matching definitions, units and scope.
+Compatible [custom metrics](custom-metrics.md) require matching definitions, units and scope.
 
 Comparing saved captures does not launch a controlled A/B experiment or establish
 statistical significance. Review each side's recorded conditions and emulation
