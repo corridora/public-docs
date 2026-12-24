@@ -19,6 +19,8 @@
       "items": [
         "features.md",
         "reports.md",
+        "saved-run-statistics.md",
+        "lighthouse-accessibility.md",
         "runtime-diagnostics.md",
         "scripted-journeys.md",
         "bulk-testing.md",

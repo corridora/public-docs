@@ -91,7 +91,9 @@ After upload, open **Insights** to see performance, accessibility, best-practice
 and SEO scores, plus selected actionable findings. A failed or unavailable audit
 leaves the native capture available. Accessibility scores describe automated
 checks and require manual evaluation for a full accessibility review. Raw audit
-JSON is retained as restricted evidence for system administrators.
+JSON is retained as restricted evidence for system administrators. Owners can
+load a bounded private rule/element projection in Insights.
+[Detailed audits and accessibility](lighthouse-accessibility.md).
 
 ### Run a batch of URLs
 
@@ -106,6 +108,13 @@ eligibility, authentication, charging, recovery and API operations.
 
 The existing atomic `/batches` API remains limited to 20 physical runs and reserves
 its full charge at admission.
+
+### Analyze saved repetitions
+
+Select up to 20 individual saved captures and choose **Analyze selected runs**.
+The view qualifies recorded conditions and shows observed quartiles and an actual
+median-nearest capture. [Saved-run statistics](saved-run-statistics.md) explains
+selection, exclusions, first/repeat scope and authorized exports.
 
 ### Read the carbon estimate
 
@@ -316,3 +325,7 @@ An associated application trace opens inside the report overlay. Trace access
 requires the existing Corridora organization/project permissions independently
 of result access. A public report does not grant access to a private trace.
 Deleting a CBT result does not delete the associated application trace.
+
+Repeat view keeps the browser session, while actual HTTP-cache reuse depends on
+the location request-routing policy. A view label alone does not establish cache
+hits. See [recorded scope and statistics](saved-run-statistics.md#included-captures).

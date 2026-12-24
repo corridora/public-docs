@@ -10,7 +10,9 @@ Only installed browsers and device profiles can run at a managed location.
 The **Extra** group beneath the URL contains **Run Lighthouse audit**, **Repeat
 view**, and **Make test public**. Lighthouse is available when the selected
 location supports audits. Choose **First step only** or **Every step** under **Lighthouse steps**. Each audit deducts one additional test step, per repetition and URL.
-Repeat view replays the test with a warm browser cache and counts as another step. Public sharing
+Repeat view replays the test in the same browser session and counts as another
+step. HTTP-cache reuse depends on the location request-routing policy; browser
+session state and verified cache hits are different evidence. Public sharing
 starts unchecked and requires sign-in. Anonymous tests require a security check and
 have 5 daily and 25 monthly test steps, limited by browser and network across
 locations. Review the test step breakdown and daily/monthly balances before submitting.
