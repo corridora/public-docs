@@ -16,6 +16,7 @@ version, installed location capabilities, captured evidence and your permissions
 - [Capture privacy controls](run-configuration.md#general) — Keep bodies off by default and opt into additional capture evidence when needed.
 - [Scripted journeys](scripted-journeys.md) — Navigate, fill forms, select options, set checkboxes and assert visible/exact text with synchronized guided/text editors and private parameters.
 - [Custom metrics](custom-metrics.md) — Collect typed page measurements with cancellation, deadlines, private results and explicit data-source capabilities.
+- [Hosted MCP](mcp.md) — Read eligible saved results and, when enabled, manage private tests through an explicit browser review.
 - [Batch API](run-configuration.md#bulk-testing) — Submit up to 20 total runs atomically; the hosted Bulk testing tab remains in development.
 - [GitHub Actions](run-configuration.md#github-actions) — Capture a repository on a GitHub runner and upload private organization reports, using latest stable Chrome by default.
 - [WebPageTest import](import-webpagetest.md) — Bring supported saved JSON or ZIP captures into private history through the API or operator utility.
