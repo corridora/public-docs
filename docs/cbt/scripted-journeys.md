@@ -1,6 +1,10 @@
 # Scripted journeys
 
-Use **Advanced settings → Scripting** on a compatible version 8 location to
+Managed CBT scripted journeys require a system administrator signed in with a
+browser session. Organization-administrator roles and API keys do not grant
+this permission. Saved-script retries and scheduled journeys use the same gate.
+
+Use **Advanced settings → Scripting** on a compatible version 10 location to
 measure a sequence in one browser session. The guided **Add step** dialog and
 **Script text** editor describe the same ordered actions. The starting URL opens
 first; add up to ten actions after it. Each selector targets one element with a

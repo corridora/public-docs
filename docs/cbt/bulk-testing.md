@@ -1,5 +1,11 @@
 # Bulk testing
 
+Bulk submissions and individual bulk retries currently require a system
+administrator signed in with a browser session. Organization-administrator roles
+and API keys do not grant this permission. Unauthorized submissions return HTTP
+403 before work or quota is reserved. Existing workspace progress, results and
+cancellation remain available.
+
 Submit **1–100 literal HTTP(S) URLs** with one configuration. Each URL becomes an
 independent test with ordinary repetitions, repeat views, results and charges.
 Bulk testing requires a registered account or authorized API key and uses the
@@ -87,14 +93,16 @@ saved reports retain their normal sharing, deletion and retention rules.
 
 ## API
 
-Use the same account API key and optional organization header as ordinary tests.
+Use a system-administrator browser session, the trusted app Origin and an
+optional organization header. API keys cannot submit or retry bulk work.
 Send a compact list plus one configuration; do not repeat the configuration per
 URL. The request limit is **256 KiB** and at most ten active lists per workspace.
 The server validates every URL before accepting the list.
 
 ```http
 POST /web/api/v1/cbt/bulk
-X-CORRIDORA-API-KEY: YOUR_KEY
+Cookie: corridora_session=YOUR_SYSTEM_ADMIN_SESSION
+Origin: https://app.corridora.ai
 X-CORRIDORA-TENANT-ID: YOUR_ORGANIZATION_UUID
 Content-Type: application/json
 

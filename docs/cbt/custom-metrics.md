@@ -1,5 +1,10 @@
 # Custom metrics
 
+For managed CBT, executable JavaScript custom metrics require a system
+administrator using a browser session. The Scripting tab is disabled for other
+users. Typed page-value and User Timing API measurements retain their existing
+read-only managed API behavior.
+
 Custom metrics collect typed values from the tested page after native measurements
 have been saved. Enable **Collect custom metrics** under **Advanced settings →
 Scripting**, or pass `customMetrics` through the library/API configuration.
