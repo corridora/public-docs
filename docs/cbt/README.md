@@ -106,7 +106,8 @@ The progress page supports per-URL cancellation, saved results and explicit
 private individual retries. [Bulk testing](bulk-testing.md) explains hourly
 eligibility, authentication, charging, recovery and API operations.
 
-The existing atomic `/batches` API remains limited to 20 physical runs and reserves
+Both bulk URL submission and the atomic batch API require a system-administrator
+browser session. The existing atomic `/batches` API remains limited to 20 physical runs and reserves
 its full charge at admission.
 
 ### Analyze saved repetitions
@@ -292,7 +293,8 @@ See [public CBT routes](public/README.md).
 
 ### Submit a batch with the API
 
-Send `POST /web/api/v1/cbt/batches` with `X-CORRIDORA-API-KEY` and JSON
+System administrators can send `POST /web/api/v1/cbt/batches` with their
+browser session cookie, the trusted app `Origin` and JSON
 containing `tests`, an array of ordinary run configurations. Include an optional
 UUID `requestId` on the batch for safe retries. Each configuration can set
 `lighthouse`, `lighthouseMode`, `runCount`, `repeatView`, and `scriptSteps`. The total physical runs

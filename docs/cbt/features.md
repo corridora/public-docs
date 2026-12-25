@@ -14,11 +14,11 @@ version, installed location capabilities, captured evidence and your permissions
 - [Request customization](run-configuration.md#requests) — Configure HTTP authentication, headers, cookies, blocking, delays and supported host overrides.
 - [Browser controls](run-configuration.md#browser) — Set JavaScript behavior, user agent and supported Chrome flags or Firefox preferences.
 - [Capture privacy controls](run-configuration.md#general) — Keep bodies off by default and opt into additional capture evidence when needed.
-- [Scripted journeys](scripted-journeys.md) — Navigate, fill forms, select options, set checkboxes and assert visible/exact text with synchronized guided/text editors and private parameters.
+- [Scripted journeys](scripted-journeys.md) — System administrators can navigate, fill forms, select options, set checkboxes and assert visible/exact text with synchronized guided/text editors and private parameters.
 - [Custom metrics](custom-metrics.md) — Collect typed page measurements with cancellation, deadlines, private results and explicit data-source capabilities.
 - [Hosted MCP](mcp.md) — Read eligible saved results and, when enabled, manage private tests through an explicit browser review.
-- [Bulk testing](bulk-testing.md) — Queue up to 100 URLs with shared settings, hourly eligibility, individual priority/accounting and per-URL recovery.
-- [Batch API](README.md#run-a-test-with-the-api) — Submit up to 20 physical runs atomically with separate configurations.
+- [Bulk testing](bulk-testing.md) — System administrators can queue up to 100 URLs with shared settings, hourly eligibility, individual priority/accounting and per-URL recovery.
+- [Batch API](README.md#run-a-test-with-the-api) — System administrators can submit up to 20 physical runs atomically with separate configurations.
 - [GitHub Actions](run-configuration.md#github-actions) — Capture a repository on a GitHub runner and upload private organization reports, using latest stable Chrome by default.
 - [WebPageTest imports](import-webpagetest.md) — Upload private saved JSON/ZIP or legacy text results, inspect per-capture outcomes, and reuse supplied timed frames, independent recordings and bounded browser-trace evidence.
 - [Performance measurements](reports.md#performance-measurements) — Inspect recorded navigation, paint, layout-shift, server and user timing evidence.

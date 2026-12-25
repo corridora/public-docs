@@ -54,8 +54,8 @@ desktop configuration: the initial audit mode does not accept a custom emulated 
 
 Expand the collapsed panel to open **General**, **Throttling**, **Requests**,
 **Browser**, **Scripting**, and **Bulk testing**. Leave it collapsed to use the
-defaults. Scripting requires a compatible version 10 location. Bulk testing
-is available to signed-in users with a separate lower-priority URL queue.
+defaults. Scripting requires a system administrator account and a compatible version 10 location. Bulk testing
+also requires a system administrator account and uses a separate lower-priority URL queue.
 
 ### General
 
@@ -198,6 +198,10 @@ Agent override.
 
 ### Scripting
 
+Managed scripting and executable JavaScript custom metrics require a system
+administrator browser session. The Scripting and Bulk testing tabs are disabled
+for other users, including organization administrators.
+
 Use the script text editor or guided **Add step** dialog on a version 10 location.
 Navigate, click, wait, fill fields, select options, set checkboxes, and assert
 visibility or exact rendered text. The editors stay synchronized. See
@@ -270,8 +274,9 @@ retries, expiry and the separate unchanged 20-run atomic batch API.
 
 ## API configuration
 
-Send the same settings as JSON to `POST /web/api/v1/cbt/runs` with the required
-`X-CORRIDORA-API-KEY` header. Existing `testId`/`runType` retry and new-run flows
+For ordinary test automation, send JSON to `POST /web/api/v1/cbt/runs` with
+`X-CORRIDORA-API-KEY`. Scripted journeys and executable JavaScript metrics require
+a system-administrator browser session and the trusted app `Origin` instead. Existing `testId`/`runType` retry and new-run flows
 reuse private accepted settings on the server, rebind execution IDs and reset
 public-sharing consent. Unsupported agents reject new settings before charging
 quota. Upload destinations remain fixed to Corridora.
