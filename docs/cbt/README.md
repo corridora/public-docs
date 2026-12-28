@@ -21,7 +21,8 @@ Start at the CBT landing page. The public route guide lists the landing aliases,
 Try hosted browser tests anonymously, or create and verify a Corridora account for account-owned results and higher allowances. To explore an illustrative report, open the shared read-only demo and select **Try demo**. [Create an account](https://app.corridora.ai/signup?product=cbt) · [Try the CBT demo](https://app.corridora.ai/cbt/demo)
 
 New tests run at the available locations listed in CBT. Use the browser workflow
-or the [managed API](#run-a-test-with-the-api) to schedule a test.
+or the [managed API](#run-a-test-with-the-api) to schedule a test. Signed-in
+accounts can also manage [recurring tests and stored credentials](recurring-tests.md).
 
 **Run Test** supports anonymous testing after a security check: 5 test steps per
 UTC day and 25 per UTC calendar month. Both this browser and its network share

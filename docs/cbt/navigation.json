@@ -19,6 +19,7 @@
       "items": [
         "features.md",
         "reports.md",
+        "recurring-tests.md",
         "saved-run-statistics.md",
         "lighthouse-accessibility.md",
         "runtime-diagnostics.md",

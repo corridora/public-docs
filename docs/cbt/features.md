@@ -5,7 +5,9 @@ capabilities link to their usage guides. Availability depends on the deployed
 version, installed location capabilities, captured evidence and your permissions.
 
 - [Real browser testing](architecture.md#why-telescope-and-cbt-use-playwright) — Test Chromium, Firefox, WebKit and supported branded browsers using Playwright.
-- [Managed locations](README.md#run-a-test) — Select an available location, configure a test and follow its progress or cancel unfinished work.
+- [Managed locations](recurring-tests.md#locations-and-probes) — Select an available location, configure a test and follow its progress or cancel unfinished work.
+- [Recurring tests](recurring-tests.md#create-and-manage-a-schedule) — Create versioned interval/daily schedules, run now, pause/resume, cancel occurrences and follow saved results in the selected workspace.
+- [Stored credential references](recurring-tests.md#stored-credentials-and-parameters) — Encrypt origin-scoped authentication, cookies, login data and secret parameters; resolve current values at execution and revoke/resupply references.
 - [Anonymous testing](public/README.md#open-without-a-personal-account) — Try browser-owned private tests within the anonymous allowance after a security check.
 - [Managed API](README.md#run-a-test-with-the-api) — Schedule tests, read progress and reuse saved settings with an authorized API key.
 - [Repetitions and repeat views](README.md#repeat-a-test-or-measure-a-journey) — Run independent repetitions and compare first visits with a warm browser session.
