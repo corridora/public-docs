@@ -2,7 +2,7 @@
 
 Enable **Advanced settings → General → Capture → Browser security checks**, then
 open **Insights → Browser security checks** in the private result. Collection is
-**off by default** and requires a compatible managed version 10 location.
+**off by default** and requires a compatible managed location.
 API/library clients use `securityChecks: true`; CLI users pass `--securityChecks`.
 The GitHub Action accepts `security-checks: 'true'` for these passive defaults.
 

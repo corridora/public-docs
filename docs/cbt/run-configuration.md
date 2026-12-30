@@ -54,7 +54,7 @@ desktop configuration: the initial audit mode does not accept a custom emulated 
 
 Expand the collapsed panel to open **General**, **Throttling**, **Requests**,
 **Browser**, **Scripting**, and **Bulk testing**. Leave it collapsed to use the
-defaults. Scripting requires a system administrator account and a compatible version 10 location. Bulk testing
+defaults. Scripting requires a system administrator account and a compatible location. Bulk testing
 also requires a system administrator account and uses a separate lower-priority URL queue.
 
 ### General
@@ -64,9 +64,9 @@ starts with a fresh browser context and can produce its own report.
 
 **Capture** contains **Capture request bodies**, **Capture response bodies**,
 **Visual completeness**, **Runtime charts**, **Native browser timings**,
-**Browser security checks**, **Include Playwright report**, and
+**Browser security checks**, **W3C Trace Context**, **Include Playwright report**, and
 **Enable debug logging**. Visual completeness and Runtime charts start on for
-new tests at compatible locations; native timings, security checks, body capture, Playwright reports and debug
+new tests at compatible locations. Native timings, security checks, body capture, W3C Trace Context, Playwright reports and debug
 logging start off.
 Configuration credentials are excluded from debug logs.
 
@@ -86,6 +86,21 @@ security options separately select exact-origin, SRI, existing service-worker an
 storage-name checks, plus known rule suppressions; the checkbox keeps these off.
 Version 10 structured API/library options also select child frames, workers, detailed attribution, annotation, container, profiling and video-frame modules explicitly; the checkbox keeps those off.
 [Timing definitions](native-timings.md) · [Security scope](security-checks.md)
+
+Enable **W3C Trace Context** to link a Chromium-based test to server spans from
+your instrumented application. This requires a location with managed options
+version 11. API and library clients use `traceContext: true`, the CLI accepts
+`--traceContext`, and the GitHub Action accepts `trace-context: true`.
+
+Each run uses one trace ID across steps and repeat views. The browser sends
+`traceparent` with a fresh parent ID and `tracestate: corridora=cbt` only to
+the tested URL’s origin (same scheme, host and port). Redirects to other origins
+receive neither generated header. If you supply either header yourself, your
+custom headers take precedence and can reach other origins.
+
+The private result can link to the matching trace when your application
+exports spans and you have telemetry access. Mark both headers as sensitive to
+exclude them and the trace ID from saved results. Public reports omit them.
 
 **Include Playwright report** captures an optional browser-session trace. Its
 tooltip is **Off by default. Capture the default Playwright report**. Open the
@@ -202,7 +217,7 @@ Managed scripting and executable JavaScript custom metrics require a system
 administrator browser session. The Scripting and Bulk testing tabs are disabled
 for other users, including organization administrators.
 
-Use the script text editor or guided **Add step** dialog on a version 10 location.
+Use the script text editor or guided **Add step** dialog on a compatible location.
 Navigate, click, wait, fill fields, select options, set checkboxes, and assert
 visibility or exact rendered text. The editors stay synchronized. See
 [Scripted journeys](scripted-journeys.md) for syntax, examples, limits and accounting.
